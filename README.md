@@ -69,7 +69,7 @@ The smoke test checks the plugin. Its last KLayout check is `doctor`, the plugin
 ```
 --- KLayout ---
 OK  KLayout technology sky130A
-OK  KLayout library sky130_magic (klayout-magic-pcells v0.6.2)
+OK  KLayout library sky130_magic (klayout-magic-pcells v0.6.3)
 OK  KLayout Magic menu (8 entries)
 OK  Magic built a sky130_fd_pr__nfet_01v8 for KLayout
 OK  klayout-magic-pcells doctor
