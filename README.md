@@ -55,7 +55,7 @@ For later courses, `mod add <course>` clones `github.com/uoftasic/<course>` into
 
 ## KLayout and the Magic menu
 
-KLayout in the workspace loads the [klayout-magic-pcells](https://github.com/uoftasic/klayout-magic-pcells) plugin, which the AD104-K course uses. The plugin adds two things to KLayout:
+KLayout in the workspace loads the [klayout-magic-pcells](https://github.com/uoftasic/klayout-magic-pcells) plugin, which the [AD104-K](https://uoftasic.com/ad104-k/) course uses. The plugin adds two things to KLayout:
 
 - the `sky130_magic` library in the Libraries panel. Magic draws the devices in this library, so a transistor you place from it in KLayout is the one Magic's Devices menu would draw.
 - a Magic menu, between Macros and Help, which runs Magic's design rule check (DRC), Magic's extraction, and a layout-versus-schematic check (LVS) with netgen on the layout you have open.

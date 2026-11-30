@@ -13,6 +13,7 @@ mod add ad101                        # clone github.com/uoftasic/ad101 into modu
 |--------|--------|
 | `ic101_setup/` | [IC101 — Onboarding onto Tools](https://uoftasic.com/ic101/) |
 | `ad101/` | [AD101 — Signals](https://uoftasic.com/ad101/). Not committed in this repo; clone it with `mod add ad101`. |
+| `ad104-k/` | [AD104-K — Layout](https://uoftasic.com/ad104-k/). Not committed in this repo; clone it with `mod add ad104-k`. |
 | `ad104-m/` | [AD104-M — Layout](https://uoftasic.com/ad104-m/). Not committed in this repo; clone it with `mod add ad104-m`. |
 
 You can also clone a course on your own machine (the host) instead of in the container. The result is the same, because the workspace is bind-mounted into the container:
