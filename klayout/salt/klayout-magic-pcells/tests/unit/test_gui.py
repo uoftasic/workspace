@@ -261,6 +261,55 @@ class StageText(unittest.TestCase):
                                 "Magic DRC: cached flattened inv"])
 
 
+class ProgressWindow(unittest.TestCase):
+    """While Magic starts, Return (pressed right after OK in the check's
+    dialog) must not cancel the check, and the window's title must not be
+    the result message's."""
+
+    def test_return_cannot_cancel(self):
+        import types
+        made = {}
+
+        class Widget:
+            def __init__(self, *a):
+                self.calls = []
+
+            def __getattr__(self, name):
+                return lambda *a: self.calls.append((name,) + a)
+
+        class QProgressDialog(Widget):
+            def __init__(self, *a):
+                Widget.__init__(self)
+                made["dialog"] = self
+                self.height = 100
+
+        class QPushButton(Widget):
+            def __init__(self, text, parent):
+                Widget.__init__(self)
+                self.text = text
+                made["button"] = self
+
+        fake = types.SimpleNamespace(QProgressDialog=QProgressDialog, QPushButton=QPushButton, QTimer=Widget,
+                                     Qt=types.SimpleNamespace(NonModal=0, NoFocus="NoFocus"))
+        saved = gui._pya, gui.main_window, gui._prune, gui._dispose_old
+        gui._pya, gui.main_window = (lambda: fake), (lambda: object())
+        gui._prune = gui._dispose_old = lambda: None
+        try:
+            run = gui.Run("Extraction with Magic", _Task(), None, lambda r: None)
+            run.t0 = __import__("time").monotonic()
+            run._show()
+        finally:
+            gui._pya, gui.main_window, gui._prune, gui._dispose_old = saved
+        dlg, btn = made["dialog"], made["button"]
+        self.assertEqual(dlg.windowTitle, "Running: Extraction with Magic")
+        self.assertNotEqual(dlg.windowTitle, "Magic: Extraction with Magic")
+        self.assertIn(("setCancelButton", btn), dlg.calls)
+        self.assertEqual(btn.text, "Cancel")
+        self.assertIn(("setAutoDefault", False), btn.calls)
+        self.assertIn(("setDefault", False), btn.calls)
+        self.assertIn(("setFocusPolicy", "NoFocus"), btn.calls)
+
+
 class PdkQuestion(unittest.TestCase):
     def test_the_dialog_says_why(self):
         from klayout_magic_pcells.pdkchoice import PdkChoiceError

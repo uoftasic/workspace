@@ -260,9 +260,18 @@ a dialog lists the PDKs with the guess preselected and says why, and the
 answer holds for that file until KLayout closes. A cached job ends in the
 first `poll()` and shows no progress dialog, and so does the port check,
 which runs no Magic from the menu. Otherwise a non-modal
-`QProgressDialog`, polled every 200 ms, shows "<title>: <stage> (<s>
-s)", and its Cancel button calls `Task.cancel()` (without Qt,
-`pya.AbsoluteProgress` is used and blocks). A second check in the same
+`QProgressDialog`, polled every 200 ms and titled "Running: <title>"
+(`progress_title`), shows "<title>: <stage> (<s> s)", and its Cancel
+button calls `Task.cancel()` (without Qt, `pya.AbsoluteProgress` is used
+and blocks). The button is the plugin's own (`setCancelButton`), neither
+default nor auto-default and with no focus, so Return and Space don't
+press it. Through 0.6.3 the dialog had the result message's title,
+"Magic: <title>", and Qt's own Cancel button, and Return pressed that
+button whenever the dialog had the focus. Under XFCE on a 1280 × 800
+screen, Return in the focused dialog cancelled an extraction on 0.6.3's
+code; on 0.6.4's code, two Returns let an extraction finish, two Returns
+and a Space left a DRC running, Escape left another running, and a
+click on Cancel stopped a DRC [run]. A second check in the same
 view asks whether to cancel the first. At the end the RDB opens in the
 browser and a message box gives the outcome's `headline`, a first line in
 plain words that each check builds (`drcjob.headline`,
@@ -900,7 +909,8 @@ was typed from the tech file, and each row cites its lines.
 `scripts/test.sh` runs the unit tests and the gap generator's tests, then
 `tests/backend` once per PDK [src]. On 0.6.1's code the 380 unit tests
 and the gap generator's 18 tests passed, on 0.6.2's code 401 unit tests
-and the same 18, and on 0.6.3's code 409 and 18 [run]. Two of the unit
+and the same 18, on 0.6.3's code 409 and 18, and on 0.6.4's code 410 and
+18 [run]. Two of the unit
 tests
 were skipped: they read a folder of saved netgen reports kept outside
 the repository, and run only when `KMP_NETGEN_EVIDENCE` names it. In
@@ -1218,6 +1228,10 @@ All UNVERIFIED:
   `prepare()` blocks KLayout's main thread while it exports a large
   layout. Why KLayout's GUI names the PCell variants of a layout in a view
   by the PCell alone (2.6), and whether that holds for other KLayout
-  versions. The course's build saw the LVS dialog's buttons move by
+  versions. After File > New Layout with sky130A chosen, in a KLayout
+  started with no file, the toolbar's technology button reads
+  "(Default)", also without the plugin on `KLAYOUT_PATH`; the plugin
+  never sets a layout's technology, so the cause is KLayout's or the
+  image's. The course's build saw the LVS dialog's buttons move by
   about 15 px between openings; six openings under XFCE with 0.6.2's code
   gave the same place each time, so the cause was not found.

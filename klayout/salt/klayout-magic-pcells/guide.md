@@ -74,7 +74,7 @@ package under Current Packages:
 ![KLayout's Salt Package Manager, Current Packages tab, with klayout-magic-pcells 0.5.0 selected: its title, description and the licence Apache-2.0](docs/img/guide/salt-package.png)
 
 The screenshot was taken at version 0.5.0. The list shows the version that
-the package's `grain.xml` gives, which is 0.6.3 for this version.
+the package's `grain.xml` gives, which is 0.6.4 for this version.
 
 For this guide the package was installed with the link above and checked
 only in this list. Installing through the Package Manager's Install tab, or
@@ -384,11 +384,14 @@ need Magic and the PDK's rcfile, and LVS also needs netgen and the PDK's
 netgen setup file; when one is missing, the entry says so in a message
 box and runs nothing.
 
-While Magic runs, a progress dialog shows the check, Magic's stage and the
-seconds so far, and KLayout stays usable. Here Magic checks a 250 × 250 µm
-block of sky130A standard cells in flat mode:
+While Magic runs, a progress dialog titled "Running: <check>" shows the
+check, Magic's stage and the seconds so far, and KLayout stays usable.
+A click on its Cancel button stops the check. Return and Space don't
+press that button, so a Return pressed right after OK in the check's
+dialog doesn't cancel it. Here Magic checks a 250 × 250 µm block of
+sky130A standard cells in flat mode:
 
-![A 250 um block of standard cells in KLayout with the dialog "Magic DRC: reading (3 s)", a busy bar and a Cancel button](docs/img/guide/magic-progress.png)
+![A 250 um block of standard cells in KLayout with the dialog "Magic DRC: starting block250 (3 s)", a busy bar and a Cancel button](docs/img/guide/magic-progress.png)
 
 One check runs at a time in a view. If you choose another entry while one
 runs, the package asks first:
@@ -1168,10 +1171,10 @@ picks one PDK, `--quick` sweeps only each generator's defaults, and
 sky130A below, on 2026-11-24 with version 0.6.0, took 6 minutes 57
 seconds, 3 minutes 7 seconds of them in the DRC step. This is its console
 output, without the `[INFO]` lines the image prints when a container
-starts. Version 0.6.3 has 409 unit tests, 96 backend tests and 132
-sky130A gaps cases, so a run of it prints `'ran': 409`, `'ran': 96` and
+starts. Version 0.6.4 has 410 unit tests, 96 backend tests and 132
+sky130A gaps cases, so a run of it prints `'ran': 410`, `'ran': 96` and
 `gaps=132` where this one prints 378, 95 and 130; the README's [Last full run](README.md#last-full-run) lists the
-checks that passed on 0.6.1, 0.6.2 and 0.6.3:
+checks that passed on 0.6.1 to 0.6.4:
 
 ```
 $ scripts/parity.sh --pdk sky130A --quick

@@ -37,7 +37,7 @@ PDK, a generated table lists the DRC rules on which Magic and the PDK's
 KLayout decks differ (see [Where KLayout and Magic
 disagree](#where-klayout-and-magic-disagree)).
 
-Status: version 0.6.3. The repository is on GitHub as
+Status: version 0.6.4. The repository is on GitHub as
 uoftasic/klayout-magic-pcells. It moved there from vproHacks at 0.6.0, and
 GitHub redirects the old URL. The last full run of the parity harness, on
 2026-11-24 on version 0.6.0's code, passed all 10,399 points on the four
@@ -49,11 +49,12 @@ found: findings that the Marker Database Browser cut off, result messages
 that used the plugin's internal terms, a browser hidden behind the main
 window, DRC errors of a top cell filed under the standard cells placed in
 it, false port findings on the foundry's standard cells, and some wrong
-or missing texts. Version 0.6.3 fixes what building that course found:
+or missing texts. Version 0.6.3 fixed what building that course found:
 LVS failed, and Extract named the PCells' subcircuits after the device
 models, on any layout with PCells that KLayout's GUI had loaded or
 saved; the browser covered the Magic menu and kept its maximised state;
-and some messages were wrong or unclear. [Last full
+and some messages were wrong or unclear. In version 0.6.4, Return in the
+progress dialog no longer cancels a check. [Last full
 run](#last-full-run) lists the changes of these versions and the checks
 that passed on their code.
 The libraries load under `klayout -b -rm`, from the Salt autorun under
@@ -329,9 +330,12 @@ unsaved edits included, on the PDK that the command line would choose (see
 the rules below). Where those rules end in a guess, the menu doesn't take
 it: a dialog asks for the PDK, with the guess preselected, and the answer
 holds for that layout until KLayout closes. While Magic runs, a progress
-dialog shows the stage and the seconds elapsed, KLayout stays usable, and
-the dialog's Cancel button stops Magic. One check runs at a time in a
-view; starting another asks whether to cancel the first. When a check
+dialog titled "Running: <check>" shows the stage and the seconds
+elapsed, KLayout stays usable, and a click on the dialog's Cancel button
+stops Magic. Return and Space don't press that button, so a Return
+pressed just after OK in the check's dialog doesn't cancel the check.
+One check runs at a time in a view; starting another asks whether to
+cancel the first. When a check
 ends, the Marker Database Browser opens on its report and a message gives
 the result: a first line in plain words, such as "In a_no_nsdm: 1
 transistor that Magic reads as another device or none; 2 shapes or cuts
@@ -2187,7 +2191,7 @@ container. This list numbers them 1 to 12; `run_sweep.py` and its log
 number the same steps from 0 and join some of them, so the extraction
 check (item 11) is its step 8 and the jobs step (item 12) its step 9:
 
-1. the unit tests (`tests/unit`, 409 tests) and the backend tests for that
+1. the unit tests (`tests/unit`, 410 tests) and the backend tests for that
    PDK (`tests/backend`, 96 tests, each run with the PDK's own devices).
    The unit tests cover:
    - configuration, including the PDK selection and per-PDK settings;
@@ -2257,7 +2261,9 @@ check (item 11) is its step 8 and the jobs step (item 12) its step 9:
      its sheet's 5 nm steps (`test_cases.py`, 15); and the Magic menu
      against a stand-in for KLayout: no menu with `KMP_MENU=0` or without
      a main window, one menu after two installs, `state.json`, the options
-     a Rerun gets, the progress text, the PDK dialog's sentence, job
+     a Rerun gets, the progress text, the progress dialog's title and its
+     Cancel button, which is neither default nor auto-default and takes
+     no focus, the PDK dialog's sentence, job
      directories released once a result is shown, Extract never replacing
      a file the plugin didn't write, the result message's text, the
      browser brought to the front when it closes, windows sized to the
@@ -2265,7 +2271,7 @@ check (item 11) is its step 8 and the jobs step (item 12) its step 9:
      narrow Directory pane, netgen's report shown at its end under a
      title without the job cache's path, the Extract dialog's title, and
      the question about a netlist of the plugin in the LVS dialog
-     (`test_gui.py`, 30).
+     (`test_gui.py`, 31).
 
    The backend tests cover:
    - every generator generated twice in one Magic session with no restart;
@@ -2541,8 +2547,8 @@ check (item 11) is its step 8 and the jobs step (item 12) its step 9:
 Every generator of every PDK is in the sweep; the excluded helpers are listed
 in each report with the reason.
 
-A run of `scripts/test.sh` on 0.6.3's code, on 2026-11-25 in the
-image, ran the 409 unit tests, all of which passed but the two of
+A run of `scripts/test.sh` on 0.6.4's code, on 2026-11-30 in the
+image, ran the 410 unit tests, all of which passed but the two of
 `test_netgen.py` that need `KMP_NETGEN_EVIDENCE`, which were skipped; the
 gap table builder's 18 tests passed.
 The 96 backend tests passed on each PDK, with the tests written for
@@ -2901,6 +2907,39 @@ passed:
   gf180mcuD, 53 on ihp-sg13g2 and 41 on ihp-sg13cmos5l, and the jobs
   step's quick set on each, with the summary `PARITY PASS over 4 PDKs`,
   in 26 minutes.
+
+Version 0.6.4 fixes one more thing that finishing that course found:
+while Magic ran, Return in the progress dialog cancelled the check. The
+dialog had the result message's title, "Magic: <check>", and Qt's own
+Cancel button, which takes Return when the dialog has the focus, so a
+Return pressed right after OK in the check's dialog could cancel the
+check ("Extraction with Magic was cancelled; Magic was stopped."), and
+so could a script that waited for a window with that title and pressed
+Return to close it. The dialog is now titled "Running: <check>", and its
+Cancel button is neither default nor auto-default and takes no focus, so
+Return and Space don't press it. `grain.xml` and `__version__`
+say 0.6.4.
+
+The change is in `gui.py`'s progress dialog, which only the Magic menu
+in KLayout's GUI shows; the autorun macro's import of `gui.py` and
+`register_recipe()` are unchanged, and the command line, the jobs step,
+the parity sweep and the gap tables don't use the dialog. These ran on
+2026-11-30 and passed:
+
+- under XFCE at 1280 × 800, on a 120 × 120 array of a hand-drawn
+  inverter: on 0.6.3's code, Return in the focused progress dialog of
+  Extract with Magic cancelled it; on 0.6.4's code, two Returns there let
+  the extraction finish, two Returns and a Space left a DRC running, and
+  a click on Cancel stopped a DRC;
+- on 0.6.4's code, the screenshot rig's Magic session, which cancels a
+  long flat DRC with the dialog's Cancel button;
+- on 0.6.4's code, `scripts/test.sh`: 410 unit tests (2 skipped), the 409 of 0.6.3 and
+  one added in 0.6.4; the gap table builder's 18 tests; and the 96
+  backend tests on each PDK, with 3, 11, 8 and 10 skipped as written for
+  another PDK.
+
+The gap-table check, the jobs step and the quick parity run were not
+run again; their last runs are 0.6.3's, above.
 
 Version 0.5.0's full run, on 2026-11-23, passed the same 10,399 points.
 It had neither the jobs step nor the checks it tests. The sweep's counts
@@ -3374,7 +3413,10 @@ The checks of [Checking a layout with Magic](#checking-a-layout-with-magic):
   saved again with File > Save As, then LVS and Extract from the menu;
   LVS on a batch-built layout opened in the GUI; Return after Browse...
   in the LVS dialog; the browser maximised, closed, and opened again by
-  Check ports; and netgen's report closed with the browser open. Not
+  Check ports; and netgen's report closed with the browser open. For
+  version 0.6.4: two Returns in the focused progress dialog of an
+  extraction, two Returns and a Space in that of a DRC, and a click on
+  its Cancel button. Not
   tried: the other PDKs; answering Yes
   when a second check asks to cancel the first; Rerun of the other
   checks' reports; the "Selection box" area; a check on a cell entered

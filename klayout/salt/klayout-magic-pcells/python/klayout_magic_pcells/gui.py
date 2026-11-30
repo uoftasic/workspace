@@ -1079,6 +1079,12 @@ def running(view=None):
     return [r for r in _runs if view is None or r.view is view]
 
 
+def progress_title(title):
+    """The progress window's title. It differs from the result message's,
+    "Magic: <title>", so that the two can't be taken for each other."""
+    return "Running: %s" % title
+
+
 class Run:
     """One task with its progress display: a non-modal QProgressDialog
     polled by a QTimer (u2_progress.ProgressDialog over u1_poll.TimerPoll),
@@ -1147,9 +1153,17 @@ class Run:
         mw = main_window()
         dlg = self.dialog = pya.QProgressDialog(mw)
         dlg.objectName = "kmp_progress"
-        dlg.windowTitle = "Magic: %s" % self.title
+        dlg.windowTitle = progress_title(self.title)
         dlg.labelText = self.stage_text()
-        dlg.cancelButtonText = "Cancel"
+        # Return and Space must not cancel: QProgressDialog's own Cancel
+        # button is auto-default and takes the focus, so a Return pressed
+        # right after OK in the check's dialog would press it.
+        cancel = pya.QPushButton("Cancel", dlg)
+        cancel.objectName = "cancel"
+        cancel.setAutoDefault(False)
+        cancel.setDefault(False)
+        cancel.setFocusPolicy(pya.Qt.NoFocus)
+        dlg.setCancelButton(cancel)
         dlg.minimum = 0
         dlg.maximum = 0          # a busy bar: a job has no known length
         dlg.minimumDuration = 0  # Qt's default (4 s) would hide a short job's dialog
