@@ -64,6 +64,16 @@ export DISPLAY="'"${DISPLAY_NUM}"'"
 mkdir -p "$HOME/.local/share/asic-edu" "$HOME/Desktop"
 cp /tmp/asic-edu-wallpaper.png "$HOME/.local/share/asic-edu/wallpaper.png"
 
+# gio (the trust mark on each launcher) and xfconf (the wallpaper) reach the
+# desktop session over D-Bus. docker exec, and the post-start step of the Dev
+# Container, do not inherit its address, so borrow it from the running
+# xfce4-session. Without it, gio set fails with "Setting attribute
+# metadata::xfce-exe-checksum not supported", and a double-click on a launcher
+# opens an "Untrusted application launcher" dialog instead of the tool.
+# (No apostrophes in this script: it is one single-quoted bash -c argument.)
+bus="$(grep -z DBUS_SESSION_BUS_ADDRESS /proc/$(pgrep -f xfce4-session | head -1)/environ 2>/dev/null | tr -d "\0" | cut -d= -f2-)"
+[ -n "$bus" ] && export DBUS_SESSION_BUS_ADDRESS="$bus"
+
 # --- launchers ------------------------------------------------------------
 # Xfce only trusts a .desktop file it considers executable, and only shows one
 # on the desktop if it is marked trusted. Both lines below matter.
@@ -103,12 +113,9 @@ mk docs.desktop      "Course manuals" "edu.uoftasic.com" \
    "xdg-open https://edu.uoftasic.com/" "text-html" false
 
 # --- wallpaper ------------------------------------------------------------
-# xfconf needs a session bus; docker/container exec does not inherit one, so borrow the
-# running xfce session bus if we can, then fall back to a fresh one.
+# Uses the session bus borrowed above; without one, xfconf-query starts a
+# fresh bus of its own.
 set_wallpaper() {
-  local bus
-  bus="$(grep -z DBUS_SESSION_BUS_ADDRESS /proc/$(pgrep -f xfce4-session | head -1)/environ 2>/dev/null | tr -d "\0" | cut -d= -f2-)"
-  [ -n "$bus" ] && export DBUS_SESSION_BUS_ADDRESS="$bus"
   for prop in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E "last-image$"); do
     xfconf-query -c xfce4-desktop -p "$prop" -s "$HOME/.local/share/asic-edu/wallpaper.png" 2>/dev/null || true
   done
