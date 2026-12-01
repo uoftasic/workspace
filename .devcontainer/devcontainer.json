@@ -94,7 +94,23 @@
         // The image's Python shows up twice, as /bin/python3 and /bin/python
         // (the same python3.12). With one of them hidden, a notebook takes
         // /bin/python3 as its kernel without asking which one to use.
-        "jupyter.kernels.excludePythonEnvironments": ["/bin/python"]
+        "jupyter.kernels.excludePythonEnvironments": ["/bin/python"],
+        // Show a cell's whole text output, such as the report from AD101's
+        // checker (36 lines when every check passes), with long lines
+        // wrapped. By default VS Code shows only the first 25 and last 5
+        // lines of an output over 30 lines, with an "Output is truncated"
+        // line and its "scrollable element" link under them, and doesn't
+        // wrap. With these settings, a notebook opened after the window
+        // has connected to the container shows an output of up to 100
+        // lines inline, and a longer one in a 100-line scroll box. For a
+        // notebook tab that VS Code restores when the window starts,
+        // VS Code reads the line limit before these settings arrive, so
+        // that tab keeps the default of 30 and shows the output in a
+        // 30-line scroll box instead, wrapped and scrolled to the end,
+        // with nothing to click.
+        "notebook.output.textLineLimit": 100,
+        "notebook.output.wordWrap": true,
+        "notebook.output.scrolling": true
       }
     }
   }
