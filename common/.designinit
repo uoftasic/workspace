@@ -2,7 +2,44 @@
 # Source it from the container shell:
 #   . /foss/designs/common/.designinit
 
-# Switch the WHOLE environment to SKY130, not just the PDK name.
+# Load sky130A, unless ASIC_EDU_PDK names another PDK in the image.
+#
+# The courses use sky130A. ASIC_EDU_PDK is read only from the environment, and
+# neither the image's login scripts nor the workspace's desktop icons set it, so
+# the desktop's terminal and its icons get sky130A whatever PDK a VS Code
+# terminal is on. The VS Code extension sets it to the PDK picked in its PDK
+# switcher, in each terminal and tool launch it starts, for example:
+#
+#   export ASIC_EDU_PDK=ihp-sg13g2
+#   . /foss/designs/common/.designinit
+#
+# The choice needs a variable of its own. The image's login script sets PDK (to
+# ihp-sg13g2) and STD_CELL_LIBRARY before this file runs, so their values here
+# don't say which PDK anyone asked for.
+#
+# A value is used only if it looks like a folder name (letters, digits, dots,
+# underscores and hyphens, starting with a letter or digit) and
+# $PDK_ROOT/<value>/libs.tech exists. That keeps "..", "../x" and the image's
+# ciel folder, which holds PDK versions but is not a PDK, out of the paths
+# below. Any other value prints one warning on stderr and loads sky130A, so a
+# typo can't stop a script that runs `set -eu`. Unset or empty loads sky130A
+# without checking that its folder exists.
+_asicedu_pdk=sky130A
+if [ -n "${ASIC_EDU_PDK:-}" ]; then
+  case "${ASIC_EDU_PDK}" in
+    [!A-Za-z0-9]* | *[!A-Za-z0-9._-]*) ;;
+    *)
+      if [ -d "${PDK_ROOT:-/foss/pdks}/${ASIC_EDU_PDK}/libs.tech" ]; then
+        _asicedu_pdk=${ASIC_EDU_PDK}
+      fi
+      ;;
+  esac
+  if [ "${_asicedu_pdk}" != "${ASIC_EDU_PDK}" ]; then
+    printf '%s\n' "ASIC-EDU: ASIC_EDU_PDK=${ASIC_EDU_PDK} is not a PDK in ${PDK_ROOT:-/foss/pdks}; loading sky130A" >&2
+  fi
+fi
+
+# Switch the WHOLE environment to that PDK, not just the PDK name.
 #
 # Exporting PDK on its own is not enough. The image derives PDKPATH,
 # SPICE_USERINIT_DIR and KLAYOUT_PATH from the PDK that was selected when the
@@ -29,10 +66,11 @@
 #     [ -n "$KLAYOUT_PYTHONPATH" ] && echo ...
 #     [ -n "$GF_PDK_OPTION" ] && echo ...
 #
-# and it sets neither of those for sky130A. Sourced from a script running
-# `set -u` that is an immediate exit; under `set -e` the falsy test makes the
-# source return non-zero and takes the caller down with it. That is not
-# hypothetical - it silently killed smoke_test.sh, which runs
+# and neither it nor the image's login script sets KLAYOUT_PYTHONPATH, while
+# GF_PDK_OPTION is set only for the two gf180mcu PDKs. Sourced from a script
+# running `set -u` that is an immediate exit; under `set -e` the falsy test
+# makes the source return non-zero and takes the caller down with it. That is
+# not hypothetical - it silently killed smoke_test.sh, which runs
 # `set -euo pipefail`, and the script produced no output at all.
 #
 # So save the caller's shell flags, clear -e and -u across the source, and put
@@ -41,23 +79,47 @@ if command -v sak-pdk-script.sh >/dev/null 2>&1; then
   _asicedu_flags=$-
   set +eu
   # shellcheck source=/dev/null
-  . sak-pdk-script.sh sky130A >/dev/null 2>&1 || true
+  . sak-pdk-script.sh "${_asicedu_pdk}" >/dev/null 2>&1 || true
   case "$_asicedu_flags" in *e*) set -e ;; esac
   case "$_asicedu_flags" in *u*) set -u ;; esac
   unset _asicedu_flags
 fi
 
-# Pin the two the courses depend on directly, after the switcher, so the
-# environment is still coherent if it is ever renamed or absent.
-export PDK=sky130A
+# Pin PDK, STD_CELL_LIBRARY and GF_PDK_OPTION directly, after the switcher, so
+# the environment is still coherent if it is ever renamed or absent.
+export PDK="${_asicedu_pdk}"
+unset _asicedu_pdk
 # The image default for STD_CELL_LIBRARY is the IHP library (sg13g2_stdcell).
 # Leaving it set alongside PDK=sky130A is a combination that does not exist, and
 # LibreLane dies on it in about a second with a glob error naming a path under
-# sky130A/libs.ref/sg13g2_stdcell/.
-export STD_CELL_LIBRARY=sky130_fd_sc_hd
+# sky130A/libs.ref/sg13g2_stdcell/. The table below is the one that the image's
+# login script and sak-pdk-script.sh use. Its rows for the four PDKs in the
+# 2026.08 image were checked against their libs.ref folders. For a PDK the table
+# doesn't know, the variable is unset rather than left naming another PDK's
+# library.
+case "${PDK}" in
+  sky130A | sky130B) export STD_CELL_LIBRARY=sky130_fd_sc_hd ;;
+  ihp-sg13g2) export STD_CELL_LIBRARY=sg13g2_stdcell ;;
+  ihp-sg13cmos5l) export STD_CELL_LIBRARY=sg13cmos5l_stdcell ;;
+  gf180mcuC | gf180mcuD) export STD_CELL_LIBRARY=gf180mcu_fd_sc_mcu7t5v0 ;;
+  *) unset STD_CELL_LIBRARY ;;
+esac
+# KLayout's gf180mcu technology reads GF_PDK_OPTION. The switcher sets it for
+# the two gf180mcu PDKs and never clears it, so this file clears it for every
+# other PDK. Otherwise a shell that sources this file again to move from
+# gf180mcuD to another PDK would keep GF_PDK_OPTION=D.
+case "${PDK}" in
+  gf180mcuC) export GF_PDK_OPTION=C ;;
+  gf180mcuD) export GF_PDK_OPTION=D ;;
+  *) unset GF_PDK_OPTION ;;
+esac
 
 # Default in-container mount; allow override for host-side tests/scripts.
 export DESIGNS="${DESIGNS:-/foss/designs}"
+# XSchem itself never reads XSCHEMRC. The VS Code extension starts XSchem with
+# --rcfile "$XSCHEMRC", and common/xschemrc loads the setup of the PDK in $PDK.
+# XSchem started any other way reads ~/.xschem/xschemrc, which the image points
+# at the same PDK setup.
 export XSCHEMRC="${DESIGNS}/common/xschemrc"
 
 # KLayout and the klayout-magic-pcells plugin, which the workspace keeps in
@@ -75,10 +137,18 @@ case ":${KLAYOUT_PATH:-}:" in
   *":${DESIGNS}/klayout:"*) ;;
   *) export KLAYOUT_PATH="${KLAYOUT_PATH:+${KLAYOUT_PATH}:}${DESIGNS}/klayout" ;;
 esac
-# Register only the sky130A library, sky130_magic. With KMP_PDKS unset, the
-# plugin starts a Magic process for each of the image's four PDKs, and KLayout
-# takes longer to start.
-export KMP_PDKS=sky130A
+# Register only the library of the PDK loaded above (sky130_magic for sky130A).
+# With KMP_PDKS unset, the plugin starts a Magic process for each of the
+# image's four PDKs, and KLayout takes longer to start.
+#
+# The plugin supports sky130A, gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l. For
+# any other PDK, KMP_PDKS is unset, so the plugin registers every supported PDK
+# the image has. Set to a name it doesn't support, the plugin would register no
+# library and log an error each time KLayout starts.
+case "${PDK}" in
+  sky130A | gf180mcuD | ihp-sg13g2 | ihp-sg13cmos5l) export KMP_PDKS="${PDK}" ;;
+  *) unset KMP_PDKS ;;
+esac
 # The plugin's cache of generated cells. Its default folder is under
 # /headless, so each new container starts with an empty cache; under $DESIGNS
 # the cache survives a new container.

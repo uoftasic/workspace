@@ -21,6 +21,13 @@ INHERITED_PDK="${PDK:-unset}"
 INHERITED_KLAYOUT_PATH="${KLAYOUT_PATH:-}"
 INHERITED_KMP_PDKS="${KMP_PDKS:-unset}"
 INHERITED_KMP_DRC_MODE="${KMP_DRC_MODE:-unset}"
+INHERITED_ASIC_EDU_PDK="${ASIC_EDU_PDK:-}"
+
+# The checks below are for sky130A, the PDK the courses use. ASIC_EDU_PDK picks
+# the PDK that .designinit loads, and a terminal that the VS Code extension
+# opened for another PDK has it set, so set it to sky130A here. The caller's
+# shell keeps its own value.
+export ASIC_EDU_PDK=sky130A
 
 # shellcheck source=/dev/null
 [ -f "${REPO_ROOT}/common/.designinit" ] && . "${REPO_ROOT}/common/.designinit"
@@ -74,7 +81,14 @@ else
   done
   # Now report on the shell that called us, which we deliberately snapshotted
   # before sourcing anything.
-  if [ "${INHERITED_PDK}" != "sky130A" ]; then
+  if [ "${INHERITED_PDK}" != "sky130A" ] && [ -n "${INHERITED_ASIC_EDU_PDK}" ] &&
+     [ "${INHERITED_ASIC_EDU_PDK}" != "sky130A" ]; then
+    echo "WARN  your shell is on PDK '${INHERITED_PDK}' and has ASIC_EDU_PDK='${INHERITED_ASIC_EDU_PDK}'."
+    echo "      The VS Code extension sets ASIC_EDU_PDK to the PDK picked in its PDK"
+    echo "      switcher, in each terminal it opens. The checks above ran on sky130A,"
+    echo "      the PDK the courses use. To put this terminal on sky130A, run:"
+    echo "        unset ASIC_EDU_PDK; . ${DESIGNS}/.designinit"
+  elif [ "${INHERITED_PDK}" != "sky130A" ]; then
     echo "WARN  your shell started on PDK '${INHERITED_PDK}', not sky130A."
     echo "      This script fixed its own environment, so the checks above pass,"
     echo "      but tools you launch from that terminal will use the wrong PDK."
