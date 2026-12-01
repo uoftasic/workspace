@@ -6,29 +6,38 @@ Every course's manual, with its troubleshooting and labs, is linked from https:/
 
 ## Quick start
 
-1. Install Docker Desktop. The [IC101 Docker guide](https://uoftasic.com/ic101/guide/install-docker.html) walks you through it.
+The tools run in a Docker container, and there are two ways to work in it. The main one is VS Code with its Dev Containers extension: VS Code itself runs inside the container, and the container's Linux desktop (the EDA desktop, with XSchem, KLayout and Magic) runs alongside. The other is that desktop on its own, in your browser, started with a script.
+
+1. Install Docker Desktop; the [IC101 Docker guide](https://uoftasic.com/ic101/guide/install-docker.html) walks you through it. Then install [VS Code](https://code.visualstudio.com/) and its [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension (`ms-vscode-remote.remote-containers`).
 2. Clone this repo into a folder named `workspace`:
    ```bash
    git clone https://github.com/uoftasic/workspace.git workspace
    cd workspace
    ```
-3. With Docker Desktop running, start the environment. On macOS or Linux, run `./scripts/start_vnc.sh`. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.08`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
-4. Open http://localhost/ in your browser. You get the EDA desktop, a Linux desktop running in the browser through noVNC. If it asks for a password, it's `abc123`.
-5. In a terminal on the desktop, check your tools:
+3. With Docker Desktop running, open the `workspace` folder in VS Code. When VS Code says the folder contains a Dev Container configuration file, click **Reopen in Container**. If you missed that message, run **Dev Containers: Reopen in Container** from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac). The first time, Docker downloads the image, `hpretl/iic-osic-tools-devcontainer:2026.08` (3.8 GB). VS Code then runs inside the container, with this folder at `/foss/designs`. Your files stay in this folder on your computer, so they survive when the container is replaced, for example by **Dev Containers: Rebuild Container**.
+4. The EDA desktop starts with the container. VS Code forwards it to http://localhost:6080/ on your computer, where a browser can open it (password `abc123`); if port 6080 was taken, VS Code's **Ports** panel shows the address it used instead. The [UofT ASIC Workbench](https://github.com/uoftasic/vscode-workspace) extension, which is optional, shows the desktop in a VS Code tab and adds tool and course commands. Until it is on the VS Code Marketplace, download its `.vsix` from the [releases page](https://github.com/uoftasic/vscode-workspace/releases) and install it in VS Code on your computer (**Extensions** view, `...` menu, **Install from VSIX...**). Then, in the window that runs in the container, run **Remote: Install Local Extensions in 'Dev Container: UofT ASIC Workbench'...** from the Command Palette (the name in quotes is this container's), tick **UofT ASIC Workbench** and click **OK**.
+5. In a VS Code terminal (**Terminal > New Terminal**), check your tools:
    ```bash
-   . /foss/designs/common/.designinit   # load the environment: SKY130 PDK and the mod command
    /foss/designs/scripts/smoke_test.sh
    mod                                 # list the course modules under modules/
    ```
    A passing smoke test ends with `=== All checks passed ===`.
 
-New terminals load the environment on their own: the image runs the `.designinit` at the repo root, which sources `common/.designinit`. The first line above is a safety net for a terminal that didn't, and running it twice does no harm.
+New terminals load the environment, the SKY130 PDK and the `mod` command, on their own: the image runs the `.designinit` at the repo root, which sources `common/.designinit`. If `mod` says `command not found`, the terminal didn't; run `. /foss/designs/common/.designinit` in it. Running it twice does no harm.
+
+### Without VS Code: the desktop in your browser
+
+`scripts/start_vnc.sh` starts the same tools and desktop without VS Code.
+
+1. With Docker Desktop running, on macOS or Linux, run `./scripts/start_vnc.sh` from the `workspace` folder. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.08`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
+2. Open http://localhost/ in your browser. You get the EDA desktop, a Linux desktop running in the browser through noVNC. If it asks for a password, it's `abc123`.
+3. In a terminal on the desktop, run the checks from Quick start step 5.
 
 ### Apple silicon Macs: Apple's `container` instead of Docker Desktop
 
 On an M-series Mac with macOS 26 or later, you can use Apple's container runtime, [`apple/container`](https://github.com/apple/container), instead of Docker Desktop. It runs each container in its own lightweight VM; Docker Desktop runs all of them inside one shared Linux VM. On an Intel Mac or an older macOS, use Docker Desktop and the Quick start above.
 
-These steps replace Quick start steps 1, 3 and 4. Clone the repo first (Quick start step 2), and check your tools afterwards (Quick start step 5).
+VS Code's Dev Containers extension doesn't work with Apple's runtime, so with it you use the desktop through TigerVNC or a browser, as below. These steps replace Quick start steps 1, 3 and 4. Clone the repo first (Quick start step 2), and check your tools afterwards in a terminal on the desktop (Quick start step 5).
 
 1. Install the signed `container-<version>-installer-signed.pkg` from the [releases page](https://github.com/apple/container/releases), or run `brew install container`.
 2. Install the TigerVNC viewer: download `TigerVNC-<version>.dmg` from the newest folder of the [TigerVNC downloads](https://sourceforge.net/projects/tigervnc/files/stable/), open it, and drag **TigerVNC** into Applications.
@@ -36,7 +45,7 @@ These steps replace Quick start steps 1, 3 and 4. Clone the repo first (Quick st
    ```bash
    ./scripts/start_vnc_apple.sh
    ```
-   The first run starts Apple's container services, downloads a Linux kernel without asking, and pulls the image, which is about 7 GB. You get the same container as Quick start step 3 gives you: it's named `asic-edu-osic` and has this repo at `/foss/designs`. Running the script again replaces the container with a fresh one.
+   The first run starts Apple's container services, downloads a Linux kernel without asking, and pulls the image, which is about 7 GB. You get the same container as `scripts/start_vnc.sh` gives you (see "Without VS Code" above): it's named `asic-edu-osic` and has this repo at `/foss/designs`. Running the script again replaces the container with a fresh one.
 4. When the desktop is ready, the script opens TigerVNC on `localhost::5901`. Enter the password `abc123`. If no window opens, open TigerVNC from Applications and connect to `localhost::5901` yourself (two colons: `5901` is a port). TigerVNC connects to the container's VNC server directly, without a browser. It also passes text both ways between your Mac's clipboard and the desktop's, so you can paste into a desktop terminal with Ctrl+Shift+V. To use the browser instead, go to http://localhost:8080/ (not port 80, which Apple's runtime can only use with root), or start with `VNC_CLIENT=browser ./scripts/start_vnc_apple.sh` and the script opens it for you.
 
 macOS's own Screen Sharing app can also connect, but it can't paste from your Mac into this desktop, which is why the script uses TigerVNC.
@@ -84,7 +93,7 @@ To move the workspace to a later release of the plugin, a maintainer runs `scrip
 | Path | Purpose |
 |------|---------|
 | `.designinit` | Run by the image in every new terminal; it sources `common/.designinit` |
-| `.devcontainer/` | VS Code Dev Containers config |
+| `.devcontainer/` | VS Code Dev Containers config: the image, the desktop on port 6080, and `scripts/devcontainer/post_start.sh` on every start |
 | `scripts/` | Scripts that launch the container (`start_vnc.sh` with Docker, `start_vnc_apple.sh` with Apple `container`), and helpers (noVNC, X11, clipboard, smoke test, `add_module.sh`) |
 | `common/` | Shared environment: `.designinit` with `mod`, and `xschemrc` |
 | `pdk/` | `volare.lock`, which records the SKY130 PDK and image tag |
