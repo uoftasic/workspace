@@ -28,11 +28,14 @@ docker pull "${IMAGE}"
 
 docker rm -f "${CONTAINER_NAME}" 2>/dev/null || true
 
+# Publish noVNC on 127.0.0.1 only. Without the address Docker listens on every
+# network interface, and anyone on the same Wi-Fi could open the desktop with
+# the default password.
 docker run -d --name "${CONTAINER_NAME}" \
   --shm-size=1g \
   --user "$(id -u):$(id -g)" \
   --security-opt seccomp=unconfined \
-  -p "${HOST_PORT}:80" \
+  -p "127.0.0.1:${HOST_PORT}:80" \
   -e VNC_PW="${VNC_PW}" \
   -e VNC_RESOLUTION="${VNC_RESOLUTION}" \
   -v "${REPO_ROOT}:/foss/designs" \

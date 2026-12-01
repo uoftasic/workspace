@@ -20,7 +20,10 @@ echo   Course manuals are online: https://edu.uoftasic.com/
 
 docker pull %IMAGE%
 docker rm -f %CONTAINER_NAME% 2>nul
-docker run -d --name %CONTAINER_NAME% --shm-size=1g --security-opt seccomp=unconfined -p %HOST_PORT%:80 -e VNC_PW=%VNC_PW% -e VNC_RESOLUTION=%VNC_RESOLUTION% -v "%REPO_ROOT%:/foss/designs" -v "%REPO_ROOT%/docker/novnc-index.html:/usr/share/novnc/index.html:ro" %IMAGE%
+REM Publish noVNC on 127.0.0.1 only. Without the address Docker listens on every
+REM network interface, and anyone on the same Wi-Fi could open the desktop with
+REM the default password.
+docker run -d --name %CONTAINER_NAME% --shm-size=1g --security-opt seccomp=unconfined -p 127.0.0.1:%HOST_PORT%:80 -e VNC_PW=%VNC_PW% -e VNC_RESOLUTION=%VNC_RESOLUTION% -v "%REPO_ROOT%:/foss/designs" -v "%REPO_ROOT%/docker/novnc-index.html:/usr/share/novnc/index.html:ro" %IMAGE%
 echo Container %CONTAINER_NAME% started.
 call "%SCRIPT_DIR%post_start_services.bat"
 endlocal
