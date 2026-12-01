@@ -1,9 +1,17 @@
-# Workbench-wide XSchem configuration (XSCHEMRC points here from .designinit)
-# SKY130 symbol library path — requires sak-pdk sky130A / open_pdks in the container.
-
-set xschem_library    $::env(PDK_ROOT)/$::env(PDK)/libs.tech/xschem
-append XSCHEM_LIBRARY_PATH $xschem_library
-append XSCHEM_LIBRARY_PATH /foss/designs/common
+# Workbench-wide XSchem configuration. common/.designinit points XSCHEMRC here,
+# and the VS Code extension starts XSchem with --rcfile "$XSCHEMRC".
+#
+# Load the xschemrc of the PDK in $PDK first. It sets the symbol library path
+# and the Tcl variables that the PDK's symbols use in their netlists, such as
+# SKYWATER_MODELS for sky130A's corner.sym. Then add the workspace's own
+# common/ folder to the library path and keep netlists inside the workspace.
+# XSCHEM_LIBRARY_PATH is a ":"-separated list and Tcl's append adds no
+# separator, so the appended text starts with ":".
+set pdk_xschemrc $::env(PDK_ROOT)/$::env(PDK)/libs.tech/xschem/xschemrc
+if {[file exists $pdk_xschemrc]} {
+  source $pdk_xschemrc
+}
+append XSCHEM_LIBRARY_PATH :/foss/designs/common
 
 set netlist_dir       /foss/designs/.xschem/simulations
 set netlist_spice     1
