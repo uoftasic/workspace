@@ -78,14 +78,10 @@
 
   "customizations": {
     "vscode": {
-      // Installed in the container: Python, and Jupyter for the course notebooks.
-      // Add "uoftasic.uoft-asic-workbench" here once the UofT ASIC Workbench
-      // extension is on the VS Code Marketplace; before that, Dev Containers
-      // can't find it and only logs an error. Until then, install its .vsix
-      // on your computer (github.com/uoftasic/asic-workspace/releases), and
-      // in the container window run "Remote: Install Local Extensions in
-      // 'Dev Container: UofT ASIC Workbench'..." from the Command Palette.
-      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      // Installed in the container: Python, Jupyter for the course notebooks,
+      // and the UofT ASIC Workbench extension, which shows the EDA desktop in
+      // a VS Code tab and adds the tool and course commands.
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter", "uoftasic.uoft-asic-workbench"],
       "settings": {
         // Save a changed file about a second after you stop typing. The
         // course checkers, such as AD101's src/check.py, read the saved
