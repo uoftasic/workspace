@@ -10,6 +10,10 @@
 #   ./install_desktop.sh                      # defaults to asic-edu-osic
 #   CONTAINER_NAME=my-box ./install_desktop.sh
 #
+# The VS Code Dev Container runs it inside the container instead, from
+# scripts/devcontainer/post_start.sh. There, with CONTAINER_CLI unset, it runs
+# the commands directly rather than through docker exec and docker cp.
+#
 # Idempotent. Safe to call from post_start_services.sh on every launch.
 set -euo pipefail
 
@@ -21,16 +25,40 @@ DISPLAY_NUM="${VNC_DISPLAY:-:1}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WALLPAPER="${HERE}/asic-edu-wallpaper.png"
 
-if ! "${CTR}" exec "${CONTAINER_NAME}" true 2>/dev/null; then
+# Inside the container: CONTAINER_CLI unset and the image's /foss/pdks present.
+IN_CONTAINER=0
+if [ -z "${CONTAINER_CLI:-}" ] && [ -d /foss/pdks ]; then
+  IN_CONTAINER=1
+fi
+
+# ctr_exec CMD...: run CMD in the container.
+ctr_exec() {
+  if [ "${IN_CONTAINER}" = 1 ]; then
+    "$@"
+  else
+    "${CTR}" exec "${CONTAINER_NAME}" "$@"
+  fi
+}
+
+# ctr_cp SRC DST: copy SRC to DST in the container.
+ctr_cp() {
+  if [ "${IN_CONTAINER}" = 1 ]; then
+    cp "$1" "$2"
+  else
+    "${CTR}" cp "$1" "${CONTAINER_NAME}:$2"
+  fi
+}
+
+if ! ctr_exec true 2>/dev/null; then
   echo "WARNING: container ${CONTAINER_NAME} not running — skipping desktop setup."
   exit 0
 fi
 
 [ -f "${WALLPAPER}" ] || { echo "WARNING: ${WALLPAPER} missing — skipping."; exit 0; }
 
-"${CTR}" cp "${WALLPAPER}" "${CONTAINER_NAME}:/tmp/asic-edu-wallpaper.png"
+ctr_cp "${WALLPAPER}" /tmp/asic-edu-wallpaper.png
 
-"${CTR}" exec "${CONTAINER_NAME}" bash -c '
+ctr_exec bash -c '
 set -e
 export DISPLAY="'"${DISPLAY_NUM}"'"
 mkdir -p "$HOME/.local/share/asic-edu" "$HOME/Desktop"

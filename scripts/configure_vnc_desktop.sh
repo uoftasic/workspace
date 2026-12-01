@@ -9,19 +9,51 @@ CONTAINER_NAME="${CONTAINER_NAME:-asic-edu-osic}"
 CTR="${CONTAINER_CLI:-docker}"
 DISPLAY_NUM="${VNC_DISPLAY:-:1}"
 
-if ! "${CTR}" exec "${CONTAINER_NAME}" true 2>/dev/null; then
+# Run on the host, this script reaches the container with "$CTR exec". The VS
+# Code Dev Container runs it inside the container instead
+# (scripts/devcontainer/post_start.sh), where there is no docker to call. With
+# CONTAINER_CLI unset and the image's /foss/pdks present, it runs the commands
+# directly.
+IN_CONTAINER=0
+if [ -z "${CONTAINER_CLI:-}" ] && [ -d /foss/pdks ]; then
+  IN_CONTAINER=1
+fi
+
+# ctr_exec CMD...: run CMD in the container.
+ctr_exec() {
+  if [ "${IN_CONTAINER}" = 1 ]; then
+    "$@"
+  else
+    "${CTR}" exec "${CONTAINER_NAME}" "$@"
+  fi
+}
+
+# ctr_exec_root CMD...: run CMD as root in the container. Inside the container
+# this needs sudo without a password. The designer user of
+# hpretl/iic-osic-tools-devcontainer:2026.08 doesn't have that, so there the
+# function skips CMD and returns 1.
+ctr_exec_root() {
+  if [ "${IN_CONTAINER}" = 1 ]; then
+    sudo -n true 2>/dev/null || return 1
+    sudo -n "$@"
+  else
+    "${CTR}" exec -u root "${CONTAINER_NAME}" "$@"
+  fi
+}
+
+if ! ctr_exec true 2>/dev/null; then
   echo "WARNING: container ${CONTAINER_NAME} not running — skip VNC desktop setup."
   exit 0
 fi
 
-if ! "${CTR}" exec "${CONTAINER_NAME}" bash -lc "command -v autocutsel >/dev/null 2>&1"; then
-  "${CTR}" exec -u root "${CONTAINER_NAME}" bash -lc \
+if ! ctr_exec bash -lc "command -v autocutsel >/dev/null 2>&1"; then
+  ctr_exec_root bash -lc \
     "DEBIAN_FRONTEND=noninteractive apt-get update -qq \
      && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq autocutsel" \
     2>/dev/null || true
 fi
 
-"${CTR}" exec "${CONTAINER_NAME}" bash -lc "
+ctr_exec bash -lc "
 set -e
 export DISPLAY='${DISPLAY_NUM}'
 

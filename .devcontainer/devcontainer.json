@@ -1,10 +1,91 @@
+// VS Code Dev Containers setup for the UofT ASIC workbench. Open this folder in
+// VS Code with the Dev Containers extension (ms-vscode-remote.remote-containers)
+// installed and choose "Reopen in Container". You get VS Code running inside the
+// IIC-OSIC-TOOLS container, with this folder at /foss/designs, and the EDA
+// desktop on port 6080. scripts/start_vnc.sh starts the same desktop without
+// VS Code, for use in a browser.
 {
-  "name": "ASIC-EDU-Workbench",
+  "name": "UofT ASIC Workbench",
+
+  // hpretl/iic-osic-tools (the tools, the PDKs and the desktop) plus a user named
+  // "designer" that Dev Containers can run as. Keep the tag the same as
+  // IMAGE_TAG in pdk/volare.lock and DOCKER_TAG in scripts/start_vnc.sh.
   "image": "hpretl/iic-osic-tools-devcontainer:2026.08",
-  "pullPolicy": "always",
+
+  // Keep the image's own start command, which starts the Linux desktop (an X
+  // server on display :1) and noVNC. Without this line Dev Containers replaces
+  // it with a command that only waits, and there is no desktop.
+  "overrideCommand": false,
+
+  // Mount this folder at /foss/designs, where the workspace scripts and the
+  // course instructions expect it, and nowhere else.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/foss/designs,type=bind",
   "workspaceFolder": "/foss/designs",
   "mounts": [
-    "source=${localWorkspaceFolder},target=/foss/designs,type=bind"
+    // The UofT ASIC start page for noVNC, the same one scripts/start_vnc.sh mounts.
+    "source=${localWorkspaceFolder}/docker/novnc-index.html,target=/usr/share/novnc/index.html,type=bind,readonly"
   ],
-  "postCreateCommand": "bash /foss/designs/scripts/fix_line_endings.sh /foss/designs 2>/dev/null || for f in /foss/designs/common/.designinit /foss/designs/scripts/*.sh; do [ -f \"$f\" ] && sed -i 's/\\r$//' \"$f\"; done; test -f /foss/designs/common/.designinit && . /foss/designs/common/.designinit || true"
+
+  // Run VS Code, the desktop and every tool as the image's "designer" user. On
+  // Linux, Dev Containers gives that user your user ID, so the files the
+  // container writes in this folder belong to you. containerUser applies to the
+  // desktop and what it starts; remoteUser applies to VS Code's terminals and
+  // extensions.
+  "containerUser": "designer",
+  "remoteUser": "designer",
+  "updateRemoteUserUID": true,
+
+  // The docker run options scripts/start_vnc.sh uses: 1 GB of shared memory
+  // instead of Docker's 64 MB, and no seccomp filter.
+  "runArgs": ["--shm-size=1g", "--security-opt", "seccomp=unconfined"],
+
+  "containerEnv": {
+    // Password and initial size of the desktop, as in scripts/start_vnc.sh.
+    "VNC_PW": "abc123",
+    "VNC_RESOLUTION": "1280x800",
+    // noVNC listens on port 80 in the container unless this says otherwise.
+    // VS Code forwards the container's port to the same number on your computer
+    // if it can, and on Linux only root can open a port below 1024, so use 6080.
+    "NO_VNC_PORT": "6080",
+    // The image normally uses nss_wrapper to make up a user entry for whatever
+    // user ID the container runs as. "designer" is a real user in this image,
+    // so turn that off.
+    "IIC_OSIC_TOOLS_DISABLE_NSSWRAPPER": "1"
+  },
+  // DISPLAY tells programs started from VS Code (XSchem, KLayout, a notebook's
+  // plot window) to use the desktop. It must not go in containerEnv: when the
+  // image's start command sees DISPLAY set, it expects your computer's X server
+  // and doesn't start the desktop.
+  "remoteEnv": { "DISPLAY": ":1" },
+
+  // Forward the desktop to port 6080 on your computer (VS Code picks another
+  // port if 6080 is taken; the Ports panel shows which). The UofT ASIC Workbench
+  // extension shows the desktop in a VS Code tab; a browser works too.
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "EDA desktop (noVNC)", "onAutoForward": "silent" },
+    // The UofT ASIC Workbench extension's EDA Desktop tab connects through
+    // this port; VS Code forwards it when the tab opens.
+    "6081": { "label": "EDA Desktop tab", "onAutoForward": "silent" }
+  },
+  // Don't forward or announce the other ports that tools open in the container.
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+
+  // On every start: fix Windows line endings, set up the desktop's clipboard,
+  // wallpaper and launchers. The script is read through tr so that it still runs
+  // if a Windows editor gave it CRLF line endings.
+  "postStartCommand": ["bash", "-c", "bash <(tr -d '\\r' < /foss/designs/scripts/devcontainer/post_start.sh)"],
+
+  "customizations": {
+    "vscode": {
+      // Installed in the container: Python, and Jupyter for the course notebooks.
+      // Add "uoftasic.uoft-asic-workbench" here once the UofT ASIC Workbench
+      // extension is on the VS Code Marketplace; before that, Dev Containers
+      // can't find it and only logs an error. Until then, install its .vsix
+      // on your computer (github.com/uoftasic/vscode-workspace/releases), and
+      // in the container window run "Remote: Install Local Extensions in
+      // 'Dev Container: UofT ASIC Workbench'..." from the Command Palette.
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"]
+    }
+  }
 }
