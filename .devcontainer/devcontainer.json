@@ -117,7 +117,14 @@
         // cell that still has a ___ blank in it with a message such as
         // "Line 13 of this cell has a blank", and VS Code hides cell line
         // numbers by default.
-        "notebook.lineNumbers": "on"
+        "notebook.lineNumbers": "on",
+        // Where the Jupyter extension may load widget code (ipympl's plots,
+        // the sliders) from when a notebook asks for it. A notebook reopened
+        // in the same window asks, and with no source set the extension
+        // stops on a "Widgets require us to download supporting files from
+        // a 3rd party website" dialog first. These are the sources its Ok
+        // button would set.
+        "jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"]
       }
     }
   }
