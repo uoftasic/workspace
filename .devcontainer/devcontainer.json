@@ -72,8 +72,9 @@
   "otherPortsAttributes": { "onAutoForward": "ignore" },
 
   // Once, when the container is created and before VS Code connects: install
-  // ipykernel 7.4.0 for the notebooks (scripts/devcontainer/on_create.sh says
-  // why). It needs the network; without it the script prints a warning and the
+  // ipykernel 7.4.0 for the notebooks, and a print stylesheet for notebooks
+  // exported to HTML (scripts/devcontainer/on_create.sh says why). ipykernel
+  // needs the network; without it the script prints a warning and the
   // container starts anyway.
   "onCreateCommand": ["bash", "-c", "bash <(tr -d '\\r' < /foss/designs/scripts/devcontainer/on_create.sh)"],
 
