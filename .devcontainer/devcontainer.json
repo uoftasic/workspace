@@ -82,7 +82,7 @@
       // Add "uoftasic.uoft-asic-workbench" here once the UofT ASIC Workbench
       // extension is on the VS Code Marketplace; before that, Dev Containers
       // can't find it and only logs an error. Until then, install its .vsix
-      // on your computer (github.com/uoftasic/vscode-workspace/releases), and
+      // on your computer (github.com/uoftasic/asic-workspace/releases), and
       // in the container window run "Remote: Install Local Extensions in
       // 'Dev Container: UofT ASIC Workbench'..." from the Command Palette.
       "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
