@@ -106,7 +106,12 @@
         // with nothing to click.
         "notebook.output.textLineLimit": 100,
         "notebook.output.wordWrap": true,
-        "notebook.output.scrolling": true
+        "notebook.output.scrolling": true,
+        // Number the lines of every code cell. AD101's notebooks stop a
+        // cell that still has a ___ blank in it with a message such as
+        // "Line 13 of this cell has a blank", and VS Code hides cell line
+        // numbers by default.
+        "notebook.lineNumbers": "on"
       }
     }
   }
