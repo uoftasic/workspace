@@ -71,6 +71,12 @@
   // Don't forward or announce the other ports that tools open in the container.
   "otherPortsAttributes": { "onAutoForward": "ignore" },
 
+  // Once, when the container is created and before VS Code connects: install
+  // ipykernel 7.4.0 for the notebooks (scripts/devcontainer/on_create.sh says
+  // why). It needs the network; without it the script prints a warning and the
+  // container starts anyway.
+  "onCreateCommand": ["bash", "-c", "bash <(tr -d '\\r' < /foss/designs/scripts/devcontainer/on_create.sh)"],
+
   // On every start: fix Windows line endings, set up the desktop's clipboard,
   // wallpaper and launchers. The script is read through tr so that it still runs
   // if a Windows editor gave it CRLF line endings.
