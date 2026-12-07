@@ -93,15 +93,17 @@ unset _asicedu_pdk
 # Leaving it set alongside PDK=sky130A is a combination that does not exist, and
 # LibreLane dies on it in about a second with a glob error naming a path under
 # sky130A/libs.ref/sg13g2_stdcell/. The table below is the one that the image's
-# login script and sak-pdk-script.sh use. Its rows for the four PDKs in the
-# 2026.08 and 2026.11 images were checked against their libs.ref folders. For a PDK the table
-# doesn't know, the variable is unset rather than left naming another PDK's
-# library.
+# login script and sak-pdk-script.sh use. Its rows were checked against the
+# libs.ref folders of the four PDKs in the 2026.08 image and the six in the
+# 2026.11 image, which adds asap7 and ics55. For a PDK the table doesn't know,
+# the variable is unset rather than left naming another PDK's library.
 case "${PDK}" in
   sky130A | sky130B) export STD_CELL_LIBRARY=sky130_fd_sc_hd ;;
   ihp-sg13g2) export STD_CELL_LIBRARY=sg13g2_stdcell ;;
   ihp-sg13cmos5l) export STD_CELL_LIBRARY=sg13cmos5l_stdcell ;;
   gf180mcuC | gf180mcuD) export STD_CELL_LIBRARY=gf180mcu_fd_sc_mcu7t5v0 ;;
+  ics55) export STD_CELL_LIBRARY=ICsprout55_SC9T_BASIC_SVT ;;
+  asap7) export STD_CELL_LIBRARY=asap7sc7p5t ;;
   *) unset STD_CELL_LIBRARY ;;
 esac
 # KLayout's gf180mcu technology reads GF_PDK_OPTION. The switcher sets it for
@@ -139,7 +141,7 @@ case ":${KLAYOUT_PATH:-}:" in
 esac
 # Register only the library of the PDK loaded above (sky130_magic for sky130A).
 # With KMP_PDKS unset, the plugin starts a Magic process for each of the
-# image's four PDKs, and KLayout takes longer to start.
+# four PDKs it supports, and KLayout takes longer to start.
 #
 # The plugin supports sky130A, gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l. For
 # any other PDK, KMP_PDKS is unset, so the plugin registers every supported PDK
