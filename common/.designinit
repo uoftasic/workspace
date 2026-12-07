@@ -44,7 +44,7 @@ fi
 # Exporting PDK on its own is not enough. The image derives PDKPATH,
 # SPICE_USERINIT_DIR and KLAYOUT_PATH from the PDK that was selected when the
 # image was built (ihp-sg13g2), and nothing recomputes them when PDK changes.
-# Measured on 2026.04 AND re-confirmed on 2026.08, with only the exports below
+# Measured on 2026.04, re-confirmed on 2026.08 and 2026.11, with only the exports below
 # and no switcher:
 #
 #   PDK                sky130A
@@ -60,7 +60,7 @@ fi
 # Its name is a trap. The script's own usage line calls it "sak-pdk", and there
 # is no sak-pdk on PATH in this image - the file is sak-pdk-script.sh.
 #
-# Sourcing it must not be allowed to kill the caller. On 2026.08 the switcher
+# Sourcing it must not be allowed to kill the caller. On 2026.08 and 2026.11 the switcher
 # ends with:
 #
 #     [ -n "$KLAYOUT_PYTHONPATH" ] && echo ...
@@ -94,7 +94,7 @@ unset _asicedu_pdk
 # LibreLane dies on it in about a second with a glob error naming a path under
 # sky130A/libs.ref/sg13g2_stdcell/. The table below is the one that the image's
 # login script and sak-pdk-script.sh use. Its rows for the four PDKs in the
-# 2026.08 image were checked against their libs.ref folders. For a PDK the table
+# 2026.08 and 2026.11 images were checked against their libs.ref folders. For a PDK the table
 # doesn't know, the variable is unset rather than left naming another PDK's
 # library.
 case "${PDK}" in

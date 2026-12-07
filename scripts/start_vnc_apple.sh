@@ -34,7 +34,7 @@
 #     directories, not of single files.
 set -euo pipefail
 
-DOCKER_TAG="${DOCKER_TAG:-2026.08}"
+DOCKER_TAG="${DOCKER_TAG:-2026.11}"
 IMAGE="docker.io/hpretl/iic-osic-tools:${DOCKER_TAG}"
 CONTAINER_NAME="${CONTAINER_NAME:-asic-edu-osic}"
 VNC_PW="${VNC_PW:-abc123}"

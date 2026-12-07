@@ -7,10 +7,12 @@
 # directory:
 #
 #   - ipykernel 7.4.0, in ~/.local, which Python searches before the image's
-#     site-packages. The image, IIC-OSIC-TOOLS 2026.08, has ipykernel 7.3.0,
-#     which can leave a request from VS Code unread: the kernel sits idle and
-#     a cell stays running, most often during Run All in a notebook with
-#     ipympl plots. ipykernel 7.4.0 fixes that (ipython/ipykernel#1529).
+#     site-packages. IIC-OSIC-TOOLS 2026.08 has ipykernel 7.3.0, which can
+#     leave a request from VS Code unread: the kernel sits idle and a cell
+#     stays running, most often during Run All in a notebook with ipympl
+#     plots. ipykernel 7.4.0 fixes that (ipython/ipykernel#1529). The 2026.11
+#     image already has 7.4.0, so there the install changes nothing; it stays
+#     for anyone who sets the image back to 2026.08.
 #     pip needs the network. If it fails, the script prints a warning, and
 #     the notebooks use the image's ipykernel.
 #

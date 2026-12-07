@@ -14,7 +14,7 @@ The tools run in a Docker container, and there are two ways to work in it. The m
    git clone https://github.com/uoftasic/workspace.git workspace
    cd workspace
    ```
-3. With Docker Desktop running, open the `workspace` folder in VS Code. When VS Code says the folder contains a Dev Container configuration file, click **Reopen in Container**. If you missed that message, run **Dev Containers: Reopen in Container** from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac). The first time, Docker downloads the image, `hpretl/iic-osic-tools-devcontainer:2026.08` (3.8 GB). VS Code then runs inside the container, with this folder at `/foss/designs`. Your files stay in this folder on your computer, so they survive when the container is replaced, for example by **Dev Containers: Rebuild Container**.
+3. With Docker Desktop running, open the `workspace` folder in VS Code. When VS Code says the folder contains a Dev Container configuration file, click **Reopen in Container**. If you missed that message, run **Dev Containers: Reopen in Container** from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac). The first time, Docker downloads the image, `hpretl/iic-osic-tools-devcontainer:2026.11` (3.8 GB). VS Code then runs inside the container, with this folder at `/foss/designs`. Your files stay in this folder on your computer, so they survive when the container is replaced, for example by **Dev Containers: Rebuild Container**.
 4. The EDA desktop starts with the container. VS Code installs the [UofT ASIC Workbench](https://github.com/uoftasic/asic-workspace) extension in the container, which shows the desktop in a VS Code tab (run **UofT ASIC: Open EDA Desktop** from the Command Palette) and adds tool and course commands. VS Code also forwards the desktop to http://localhost:6080/ on your computer, where a browser can open it (password `abc123`); if port 6080 was taken, VS Code's **Ports** panel shows the address it used instead.
 5. In a VS Code terminal (**Terminal > New Terminal**), check your tools:
    ```bash
@@ -29,7 +29,7 @@ New terminals load the environment, the SKY130 PDK and the `mod` command, on the
 
 `scripts/start_vnc.sh` starts the same tools and desktop without VS Code.
 
-1. With Docker Desktop running, on macOS or Linux, run `./scripts/start_vnc.sh` from the `workspace` folder. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.08`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
+1. With Docker Desktop running, on macOS or Linux, run `./scripts/start_vnc.sh` from the `workspace` folder. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.11`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
 2. Open http://localhost/ in your browser. You get the EDA desktop, a Linux desktop running in the browser through noVNC. If it asks for a password, it's `abc123`.
 3. In a terminal on the desktop, run the checks from Quick start step 5.
 
