@@ -10,9 +10,9 @@
    "ihp-sg13g2-drc.tech",
    "ihp-sg13g2-extract.tech"
   ],
-  "tech_sha256": "c402d02442ac11f809be6c892e62411a5d4b005864a06c479019d6a3409e5cc8",
-  "magic_tech_version": "1.0.1",
-  "open_pdks": "7e53c777eb6a8c5eaaf0d6fa5f1b95d8b4512567",
+  "tech_sha256": "dfa330f4d5adccdca086fb2f670e741aaaf2c7f4a78cf64b11f9315155002a01",
+  "magic_tech_version": "1.0.2",
+  "open_pdks": "63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5",
   "lyp": "libs.tech/klayout/tech/sg13g2.lyp",
   "cifoutput_style": "gdsii",
   "cifinput_style": "sg13g2",
@@ -27,12 +27,12 @@
   ],
   "magic_default_style": "drc(fast)",
   "counts": {
-   "rules": 367,
-   "with_why": 358,
+   "rules": 373,
+   "with_why": 364,
    "per_style": {
-    "drc(fast)": 307,
-    "drc(full)": 367,
-    "drc(routing)": 281
+    "drc(fast)": 313,
+    "drc(full)": 373,
+    "drc(routing)": 287
    }
   },
   "rules": [
@@ -155,7 +155,7 @@
     ],
     "types": [
      "dnwell",
-     "allpactive"
+     "allpactivetap"
     ],
     "value_um": 0.5,
     "unit": "um",
@@ -167,7 +167,7 @@
     "block": null,
     "args": [
      "dnwell",
-     "allpactive",
+     "allpactivetap",
      "500",
      "surround_ok"
     ],
@@ -1572,7 +1572,38 @@
     "whole_shape": true
    },
    {
-    "line": 194,
+    "line": 193,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "edge4way",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "(*pdiff,*hvpdiff,*ndiff,*hvpdiff)/a",
+     "(*nsd,*hvnsd,*psd,*hvpsd)/a"
+    ],
+    "value_um": 0.3,
+    "unit": "um",
+    "why": "Diff tap length < 0.30um (pSD.e/f)",
+    "id_text": "pSD.e/f",
+    "ids": [
+     "pSD.e/f"
+    ],
+    "block": null,
+    "args": [
+     "(*pdiff,*hvpdiff,*ndiff,*hvpdiff)/a",
+     "(*nsd,*hvnsd,*psd,*hvpsd)/a",
+     "300",
+     "~(*pdiff,*hvpdiff,*ndiff,*hvndiff)/a",
+     "0",
+     "0"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 197,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1605,7 +1636,7 @@
     "whole_shape": false
    },
    {
-    "line": 196,
+    "line": 199,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1634,7 +1665,7 @@
     "whole_shape": false
    },
    {
-    "line": 197,
+    "line": 200,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1667,7 +1698,7 @@
     "whole_shape": false
    },
    {
-    "line": 199,
+    "line": 202,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1696,7 +1727,7 @@
     "whole_shape": false
    },
    {
-    "line": 201,
+    "line": 204,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1729,7 +1760,7 @@
     "whole_shape": false
    },
    {
-    "line": 203,
+    "line": 206,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1758,7 +1789,7 @@
     "whole_shape": false
    },
    {
-    "line": 205,
+    "line": 208,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1790,7 +1821,7 @@
     "whole_shape": false
    },
    {
-    "line": 209,
+    "line": 212,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1821,7 +1852,7 @@
     "whole_shape": false
    },
    {
-    "line": 210,
+    "line": 213,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1852,7 +1883,7 @@
     "whole_shape": false
    },
    {
-    "line": 212,
+    "line": 215,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1883,7 +1914,7 @@
     "whole_shape": false
    },
    {
-    "line": 213,
+    "line": 216,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1914,7 +1945,7 @@
     "whole_shape": false
    },
    {
-    "line": 216,
+    "line": 219,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1945,7 +1976,7 @@
     "whole_shape": false
    },
    {
-    "line": 221,
+    "line": 224,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1974,7 +2005,7 @@
     "whole_shape": false
    },
    {
-    "line": 223,
+    "line": 226,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2003,7 +2034,7 @@
     "whole_shape": false
    },
    {
-    "line": 225,
+    "line": 228,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2032,7 +2063,7 @@
     "whole_shape": false
    },
    {
-    "line": 227,
+    "line": 230,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2061,7 +2092,7 @@
     "whole_shape": false
    },
    {
-    "line": 235,
+    "line": 238,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2087,7 +2118,7 @@
     "whole_shape": false
    },
    {
-    "line": 236,
+    "line": 239,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2116,7 +2147,7 @@
     "whole_shape": false
    },
    {
-    "line": 238,
+    "line": 241,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2146,7 +2177,7 @@
     "whole_shape": false
    },
    {
-    "line": 241,
+    "line": 244,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "rect_only",
     "styles": [
@@ -2171,7 +2202,7 @@
     "whole_shape": false
    },
    {
-    "line": 244,
+    "line": 247,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -2199,7 +2230,7 @@
     "whole_shape": false
    },
    {
-    "line": 246,
+    "line": 249,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -2227,7 +2258,7 @@
     "whole_shape": false
    },
    {
-    "line": 248,
+    "line": 251,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -2255,7 +2286,7 @@
     "whole_shape": false
    },
    {
-    "line": 252,
+    "line": 255,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -2281,7 +2312,7 @@
     "whole_shape": false
    },
    {
-    "line": 254,
+    "line": 257,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2308,7 +2339,7 @@
     "whole_shape": false
    },
    {
-    "line": 256,
+    "line": 259,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -2335,7 +2366,7 @@
     "whole_shape": false
    },
    {
-    "line": 260,
+    "line": 263,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2361,7 +2392,7 @@
     "whole_shape": false
    },
    {
-    "line": 261,
+    "line": 264,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -2388,7 +2419,7 @@
     "whole_shape": false
    },
    {
-    "line": 262,
+    "line": 265,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2417,7 +2448,7 @@
     "whole_shape": false
    },
    {
-    "line": 265,
+    "line": 268,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2446,7 +2477,7 @@
     "whole_shape": false
    },
    {
-    "line": 267,
+    "line": 270,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2475,7 +2506,7 @@
     "whole_shape": false
    },
    {
-    "line": 269,
+    "line": 272,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2504,7 +2535,7 @@
     "whole_shape": false
    },
    {
-    "line": 271,
+    "line": 274,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2533,7 +2564,7 @@
     "whole_shape": false
    },
    {
-    "line": 273,
+    "line": 276,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2562,7 +2593,7 @@
     "whole_shape": false
    },
    {
-    "line": 275,
+    "line": 278,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2591,7 +2622,7 @@
     "whole_shape": false
    },
    {
-    "line": 277,
+    "line": 280,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -2619,7 +2650,7 @@
     "whole_shape": false
    },
    {
-    "line": 278,
+    "line": 281,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -2645,7 +2676,7 @@
     "whole_shape": false
    },
    {
-    "line": 286,
+    "line": 289,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2671,7 +2702,7 @@
     "whole_shape": false
    },
    {
-    "line": 287,
+    "line": 290,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2697,7 +2728,7 @@
     "whole_shape": false
    },
    {
-    "line": 288,
+    "line": 291,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2723,7 +2754,7 @@
     "whole_shape": false
    },
    {
-    "line": 289,
+    "line": 292,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2749,7 +2780,7 @@
     "whole_shape": false
    },
    {
-    "line": 290,
+    "line": 293,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2775,7 +2806,7 @@
     "whole_shape": false
    },
    {
-    "line": 291,
+    "line": 294,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2801,7 +2832,7 @@
     "whole_shape": false
    },
    {
-    "line": 292,
+    "line": 295,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2827,7 +2858,7 @@
     "whole_shape": false
    },
    {
-    "line": 293,
+    "line": 296,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2853,7 +2884,7 @@
     "whole_shape": false
    },
    {
-    "line": 295,
+    "line": 298,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2879,7 +2910,7 @@
     "whole_shape": false
    },
    {
-    "line": 296,
+    "line": 299,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2905,7 +2936,7 @@
     "whole_shape": false
    },
    {
-    "line": 297,
+    "line": 300,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2931,7 +2962,7 @@
     "whole_shape": false
    },
    {
-    "line": 298,
+    "line": 301,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2957,7 +2988,137 @@
     "whole_shape": false
    },
    {
-    "line": 300,
+    "line": 303,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ptapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "P-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "ptapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 304,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ntapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "N-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "ntapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 305,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "hvptapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "P-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "hvptapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 306,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "hvntapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "N-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "hvntapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 308,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "varc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "Varactor contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "varc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 310,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2983,7 +3144,7 @@
     "whole_shape": false
    },
    {
-    "line": 302,
+    "line": 312,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3012,7 +3173,7 @@
     "whole_shape": false
    },
    {
-    "line": 309,
+    "line": 319,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3041,7 +3202,7 @@
     "whole_shape": false
    },
    {
-    "line": 311,
+    "line": 321,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3070,7 +3231,7 @@
     "whole_shape": false
    },
    {
-    "line": 313,
+    "line": 323,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3099,7 +3260,7 @@
     "whole_shape": false
    },
    {
-    "line": 315,
+    "line": 325,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3128,7 +3289,7 @@
     "whole_shape": false
    },
    {
-    "line": 318,
+    "line": 328,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -3159,7 +3320,7 @@
     "whole_shape": false
    },
    {
-    "line": 321,
+    "line": 331,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3188,7 +3349,7 @@
     "whole_shape": false
    },
    {
-    "line": 323,
+    "line": 333,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3217,7 +3378,7 @@
     "whole_shape": false
    },
    {
-    "line": 327,
+    "line": 337,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3246,7 +3407,7 @@
     "whole_shape": false
    },
    {
-    "line": 329,
+    "line": 339,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3275,7 +3436,7 @@
     "whole_shape": false
    },
    {
-    "line": 331,
+    "line": 341,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3304,151 +3465,6 @@
     "whole_shape": false
    },
    {
-    "line": 334,
-    "file": "ihp-sg13g2-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "ndc/a",
-     "*ndiff,nfet"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "ndc/a",
-     "*ndiff,nfet",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 336,
-    "file": "ihp-sg13g2-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "pdc/a",
-     "*pdiff,pfet"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "pdc/a",
-     "*pdiff,pfet",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 338,
-    "file": "ihp-sg13g2-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "nsc/a",
-     "*nsd,*ntap"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "nsc/a",
-     "*nsd,*ntap",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 340,
-    "file": "ihp-sg13g2-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "ndc/a",
-     "*ndiff,nfet"
-    ],
-    "value_um": 0.07,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "ndc/a",
-     "*ndiff,nfet",
-     "70",
-     "directional"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 342,
-    "file": "ihp-sg13g2-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "pdc/a",
-     "*pdiff,pfet"
-    ],
-    "value_um": 0.07,
-    "unit": "um",
-    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "pdc/a",
-     "*pdiff,pfet",
-     "70",
-     "directional"
-    ],
-    "whole_shape": false
-   },
-   {
     "line": 344,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
@@ -3458,6 +3474,151 @@
      "drc(routing)"
     ],
     "types": [
+     "ndc/a",
+     "*ndiff,nfet"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "ndc/a",
+     "*ndiff,nfet",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 346,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "pdc/a",
+     "*pdiff,pfet"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "pdc/a",
+     "*pdiff,pfet",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 348,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "nsc/a",
+     "*nsd,*ntap"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "nsc/a",
+     "*nsd,*ntap",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 350,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ndc/a",
+     "*ndiff,nfet"
+    ],
+    "value_um": 0.07,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "ndc/a",
+     "*ndiff,nfet",
+     "70",
+     "directional"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 352,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "pdc/a",
+     "*pdiff,pfet"
+    ],
+    "value_um": 0.07,
+    "unit": "um",
+    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "pdc/a",
+     "*pdiff,pfet",
+     "70",
+     "directional"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 354,
+    "file": "ihp-sg13g2-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
      "nsc/a",
      "*nsd,*ntap"
     ],
@@ -3478,7 +3639,7 @@
     "whole_shape": false
    },
    {
-    "line": 348,
+    "line": 358,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3507,7 +3668,7 @@
     "whole_shape": false
    },
    {
-    "line": 350,
+    "line": 360,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3536,7 +3697,7 @@
     "whole_shape": false
    },
    {
-    "line": 352,
+    "line": 362,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3565,7 +3726,7 @@
     "whole_shape": false
    },
    {
-    "line": 355,
+    "line": 365,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3594,7 +3755,7 @@
     "whole_shape": false
    },
    {
-    "line": 357,
+    "line": 367,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3623,7 +3784,7 @@
     "whole_shape": false
    },
    {
-    "line": 359,
+    "line": 369,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3652,7 +3813,7 @@
     "whole_shape": false
    },
    {
-    "line": 361,
+    "line": 371,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3681,7 +3842,7 @@
     "whole_shape": false
    },
    {
-    "line": 364,
+    "line": 374,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3710,7 +3871,7 @@
     "whole_shape": false
    },
    {
-    "line": 367,
+    "line": 377,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3739,7 +3900,7 @@
     "whole_shape": false
    },
    {
-    "line": 369,
+    "line": 379,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3768,7 +3929,7 @@
     "whole_shape": false
    },
    {
-    "line": 371,
+    "line": 381,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3797,7 +3958,7 @@
     "whole_shape": false
    },
    {
-    "line": 373,
+    "line": 383,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3826,7 +3987,7 @@
     "whole_shape": false
    },
    {
-    "line": 375,
+    "line": 385,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3855,7 +4016,7 @@
     "whole_shape": false
    },
    {
-    "line": 377,
+    "line": 387,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3884,7 +4045,7 @@
     "whole_shape": false
    },
    {
-    "line": 380,
+    "line": 390,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -3907,7 +4068,7 @@
     "whole_shape": false
    },
    {
-    "line": 382,
+    "line": 392,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3936,7 +4097,7 @@
     "whole_shape": false
    },
    {
-    "line": 384,
+    "line": 394,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -3967,7 +4128,7 @@
     "whole_shape": false
    },
    {
-    "line": 388,
+    "line": 398,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -3991,7 +4152,7 @@
     "whole_shape": true
    },
    {
-    "line": 389,
+    "line": 399,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -4018,7 +4179,7 @@
     "whole_shape": true
    },
    {
-    "line": 391,
+    "line": 401,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -4046,7 +4207,7 @@
     "whole_shape": true
    },
    {
-    "line": 403,
+    "line": 413,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4075,7 +4236,7 @@
     "whole_shape": false
    },
    {
-    "line": 405,
+    "line": 415,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4104,7 +4265,7 @@
     "whole_shape": false
    },
    {
-    "line": 413,
+    "line": 423,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4130,7 +4291,7 @@
     "whole_shape": false
    },
    {
-    "line": 414,
+    "line": 424,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4159,7 +4320,7 @@
     "whole_shape": false
    },
    {
-    "line": 416,
+    "line": 426,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -4186,7 +4347,7 @@
     "whole_shape": false
    },
    {
-    "line": 418,
+    "line": 428,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4210,7 +4371,7 @@
     "whole_shape": false
    },
    {
-    "line": 420,
+    "line": 430,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4237,7 +4398,7 @@
     "whole_shape": false
    },
    {
-    "line": 426,
+    "line": 436,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4268,7 +4429,7 @@
     "whole_shape": false
    },
    {
-    "line": 428,
+    "line": 438,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4299,7 +4460,7 @@
     "whole_shape": false
    },
    {
-    "line": 431,
+    "line": 441,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4330,7 +4491,7 @@
     "whole_shape": false
    },
    {
-    "line": 433,
+    "line": 443,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4361,7 +4522,7 @@
     "whole_shape": false
    },
    {
-    "line": 437,
+    "line": 447,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4387,7 +4548,7 @@
     "whole_shape": false
    },
    {
-    "line": 438,
+    "line": 448,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -4414,7 +4575,7 @@
     "whole_shape": false
    },
    {
-    "line": 439,
+    "line": 449,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4443,7 +4604,7 @@
     "whole_shape": false
    },
    {
-    "line": 440,
+    "line": 450,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4472,7 +4633,7 @@
     "whole_shape": false
    },
    {
-    "line": 442,
+    "line": 452,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4501,7 +4662,7 @@
     "whole_shape": false
    },
    {
-    "line": 444,
+    "line": 454,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4527,7 +4688,7 @@
     "whole_shape": false
    },
    {
-    "line": 447,
+    "line": 457,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -4552,7 +4713,7 @@
     "whole_shape": false
    },
    {
-    "line": 448,
+    "line": 458,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -4576,7 +4737,7 @@
     "whole_shape": true
    },
    {
-    "line": 455,
+    "line": 465,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4603,7 +4764,7 @@
     "whole_shape": false
    },
    {
-    "line": 456,
+    "line": 466,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4633,7 +4794,7 @@
     "whole_shape": false
    },
    {
-    "line": 457,
+    "line": 467,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4663,7 +4824,7 @@
     "whole_shape": false
    },
    {
-    "line": 459,
+    "line": 469,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4693,7 +4854,7 @@
     "whole_shape": false
    },
    {
-    "line": 461,
+    "line": 471,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4723,7 +4884,7 @@
     "whole_shape": false
    },
    {
-    "line": 464,
+    "line": 474,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -4746,7 +4907,7 @@
     "whole_shape": false
    },
    {
-    "line": 466,
+    "line": 476,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4772,7 +4933,7 @@
     "whole_shape": false
    },
    {
-    "line": 472,
+    "line": 482,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4798,7 +4959,7 @@
     "whole_shape": false
    },
    {
-    "line": 473,
+    "line": 483,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4827,7 +4988,7 @@
     "whole_shape": false
    },
    {
-    "line": 474,
+    "line": 484,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -4854,7 +5015,7 @@
     "whole_shape": false
    },
    {
-    "line": 476,
+    "line": 486,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4878,7 +5039,7 @@
     "whole_shape": false
    },
    {
-    "line": 478,
+    "line": 488,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4905,7 +5066,7 @@
     "whole_shape": false
    },
    {
-    "line": 484,
+    "line": 494,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4936,7 +5097,7 @@
     "whole_shape": false
    },
    {
-    "line": 486,
+    "line": 496,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4967,7 +5128,7 @@
     "whole_shape": false
    },
    {
-    "line": 489,
+    "line": 499,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4998,7 +5159,7 @@
     "whole_shape": false
    },
    {
-    "line": 491,
+    "line": 501,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5029,7 +5190,7 @@
     "whole_shape": false
    },
    {
-    "line": 495,
+    "line": 505,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5055,7 +5216,7 @@
     "whole_shape": false
    },
    {
-    "line": 496,
+    "line": 506,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5082,7 +5243,7 @@
     "whole_shape": false
    },
    {
-    "line": 497,
+    "line": 507,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5111,7 +5272,7 @@
     "whole_shape": false
    },
    {
-    "line": 498,
+    "line": 508,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5140,7 +5301,7 @@
     "whole_shape": false
    },
    {
-    "line": 500,
+    "line": 510,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5169,7 +5330,7 @@
     "whole_shape": false
    },
    {
-    "line": 502,
+    "line": 512,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5195,7 +5356,7 @@
     "whole_shape": false
    },
    {
-    "line": 505,
+    "line": 515,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5220,7 +5381,7 @@
     "whole_shape": false
    },
    {
-    "line": 506,
+    "line": 516,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -5244,7 +5405,7 @@
     "whole_shape": true
    },
    {
-    "line": 513,
+    "line": 523,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5271,7 +5432,7 @@
     "whole_shape": false
    },
    {
-    "line": 515,
+    "line": 525,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5301,7 +5462,7 @@
     "whole_shape": false
    },
    {
-    "line": 517,
+    "line": 527,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5331,7 +5492,7 @@
     "whole_shape": false
    },
    {
-    "line": 519,
+    "line": 529,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5361,7 +5522,7 @@
     "whole_shape": false
    },
    {
-    "line": 522,
+    "line": 532,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -5384,7 +5545,7 @@
     "whole_shape": false
    },
    {
-    "line": 524,
+    "line": 534,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5410,7 +5571,7 @@
     "whole_shape": false
    },
    {
-    "line": 530,
+    "line": 540,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5436,7 +5597,7 @@
     "whole_shape": false
    },
    {
-    "line": 531,
+    "line": 541,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5465,7 +5626,7 @@
     "whole_shape": false
    },
    {
-    "line": 532,
+    "line": 542,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -5492,7 +5653,7 @@
     "whole_shape": false
    },
    {
-    "line": 534,
+    "line": 544,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5516,7 +5677,7 @@
     "whole_shape": false
    },
    {
-    "line": 536,
+    "line": 546,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5543,7 +5704,7 @@
     "whole_shape": false
    },
    {
-    "line": 542,
+    "line": 552,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5574,7 +5735,7 @@
     "whole_shape": false
    },
    {
-    "line": 544,
+    "line": 554,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5605,7 +5766,7 @@
     "whole_shape": false
    },
    {
-    "line": 547,
+    "line": 557,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5636,7 +5797,7 @@
     "whole_shape": false
    },
    {
-    "line": 549,
+    "line": 559,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5667,7 +5828,7 @@
     "whole_shape": false
    },
    {
-    "line": 553,
+    "line": 563,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5693,7 +5854,7 @@
     "whole_shape": false
    },
    {
-    "line": 554,
+    "line": 564,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5720,7 +5881,7 @@
     "whole_shape": false
    },
    {
-    "line": 555,
+    "line": 565,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5749,7 +5910,7 @@
     "whole_shape": false
    },
    {
-    "line": 556,
+    "line": 566,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5778,7 +5939,7 @@
     "whole_shape": false
    },
    {
-    "line": 558,
+    "line": 568,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5807,7 +5968,7 @@
     "whole_shape": false
    },
    {
-    "line": 560,
+    "line": 570,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5833,7 +5994,7 @@
     "whole_shape": false
    },
    {
-    "line": 563,
+    "line": 573,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5858,7 +6019,7 @@
     "whole_shape": false
    },
    {
-    "line": 564,
+    "line": 574,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -5882,7 +6043,7 @@
     "whole_shape": true
    },
    {
-    "line": 571,
+    "line": 581,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5909,7 +6070,7 @@
     "whole_shape": false
    },
    {
-    "line": 573,
+    "line": 583,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5939,7 +6100,7 @@
     "whole_shape": false
    },
    {
-    "line": 575,
+    "line": 585,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5969,7 +6130,7 @@
     "whole_shape": false
    },
    {
-    "line": 577,
+    "line": 587,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5999,7 +6160,7 @@
     "whole_shape": false
    },
    {
-    "line": 580,
+    "line": 590,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -6022,7 +6183,7 @@
     "whole_shape": false
    },
    {
-    "line": 582,
+    "line": 592,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6048,7 +6209,7 @@
     "whole_shape": false
    },
    {
-    "line": 588,
+    "line": 598,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6074,7 +6235,7 @@
     "whole_shape": false
    },
    {
-    "line": 589,
+    "line": 599,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6103,7 +6264,7 @@
     "whole_shape": false
    },
    {
-    "line": 590,
+    "line": 600,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -6130,7 +6291,7 @@
     "whole_shape": false
    },
    {
-    "line": 592,
+    "line": 602,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -6154,7 +6315,7 @@
     "whole_shape": false
    },
    {
-    "line": 594,
+    "line": 604,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6181,7 +6342,7 @@
     "whole_shape": false
    },
    {
-    "line": 600,
+    "line": 610,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6212,7 +6373,7 @@
     "whole_shape": false
    },
    {
-    "line": 602,
+    "line": 612,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6243,7 +6404,7 @@
     "whole_shape": false
    },
    {
-    "line": 605,
+    "line": 615,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6274,7 +6435,7 @@
     "whole_shape": false
    },
    {
-    "line": 607,
+    "line": 617,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6305,7 +6466,7 @@
     "whole_shape": false
    },
    {
-    "line": 611,
+    "line": 621,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6331,7 +6492,7 @@
     "whole_shape": false
    },
    {
-    "line": 612,
+    "line": 622,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -6358,7 +6519,7 @@
     "whole_shape": false
    },
    {
-    "line": 613,
+    "line": 623,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6387,7 +6548,7 @@
     "whole_shape": false
    },
    {
-    "line": 614,
+    "line": 624,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6416,7 +6577,7 @@
     "whole_shape": false
    },
    {
-    "line": 616,
+    "line": 626,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6445,7 +6606,7 @@
     "whole_shape": false
    },
    {
-    "line": 618,
+    "line": 628,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -6471,7 +6632,7 @@
     "whole_shape": false
    },
    {
-    "line": 621,
+    "line": 631,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -6496,7 +6657,7 @@
     "whole_shape": false
    },
    {
-    "line": 622,
+    "line": 632,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -6520,7 +6681,7 @@
     "whole_shape": true
    },
    {
-    "line": 629,
+    "line": 639,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6547,7 +6708,7 @@
     "whole_shape": false
    },
    {
-    "line": 631,
+    "line": 641,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6577,7 +6738,7 @@
     "whole_shape": false
    },
    {
-    "line": 633,
+    "line": 643,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -6607,7 +6768,7 @@
     "whole_shape": false
    },
    {
-    "line": 635,
+    "line": 645,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -6637,7 +6798,7 @@
     "whole_shape": false
    },
    {
-    "line": 638,
+    "line": 648,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -6660,7 +6821,7 @@
     "whole_shape": false
    },
    {
-    "line": 640,
+    "line": 650,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6686,7 +6847,7 @@
     "whole_shape": false
    },
    {
-    "line": 646,
+    "line": 656,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6712,7 +6873,7 @@
     "whole_shape": false
    },
    {
-    "line": 647,
+    "line": 657,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6741,7 +6902,7 @@
     "whole_shape": false
    },
    {
-    "line": 649,
+    "line": 659,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -6768,7 +6929,7 @@
     "whole_shape": false
    },
    {
-    "line": 651,
+    "line": 661,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -6792,7 +6953,7 @@
     "whole_shape": false
    },
    {
-    "line": 653,
+    "line": 663,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6819,7 +6980,7 @@
     "whole_shape": false
    },
    {
-    "line": 659,
+    "line": 669,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6850,7 +7011,7 @@
     "whole_shape": false
    },
    {
-    "line": 661,
+    "line": 671,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6881,7 +7042,7 @@
     "whole_shape": false
    },
    {
-    "line": 664,
+    "line": 674,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6912,7 +7073,7 @@
     "whole_shape": false
    },
    {
-    "line": 666,
+    "line": 676,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -6943,7 +7104,7 @@
     "whole_shape": false
    },
    {
-    "line": 670,
+    "line": 680,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6969,7 +7130,7 @@
     "whole_shape": false
    },
    {
-    "line": 671,
+    "line": 681,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -6996,7 +7157,7 @@
     "whole_shape": false
    },
    {
-    "line": 672,
+    "line": 682,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7025,7 +7186,7 @@
     "whole_shape": false
    },
    {
-    "line": 673,
+    "line": 683,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7054,7 +7215,7 @@
     "whole_shape": false
    },
    {
-    "line": 675,
+    "line": 685,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7083,7 +7244,7 @@
     "whole_shape": false
    },
    {
-    "line": 677,
+    "line": 687,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -7109,7 +7270,7 @@
     "whole_shape": false
    },
    {
-    "line": 682,
+    "line": 692,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -7133,7 +7294,7 @@
     "whole_shape": true
    },
    {
-    "line": 689,
+    "line": 699,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7160,7 +7321,7 @@
     "whole_shape": false
    },
    {
-    "line": 691,
+    "line": 701,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7190,7 +7351,7 @@
     "whole_shape": false
    },
    {
-    "line": 693,
+    "line": 703,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -7220,7 +7381,7 @@
     "whole_shape": false
    },
    {
-    "line": 696,
+    "line": 706,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -7243,7 +7404,7 @@
     "whole_shape": false
    },
    {
-    "line": 698,
+    "line": 708,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7269,7 +7430,7 @@
     "whole_shape": false
    },
    {
-    "line": 704,
+    "line": 714,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7295,7 +7456,7 @@
     "whole_shape": false
    },
    {
-    "line": 705,
+    "line": 715,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7324,7 +7485,7 @@
     "whole_shape": false
    },
    {
-    "line": 707,
+    "line": 717,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -7348,7 +7509,7 @@
     "whole_shape": false
    },
    {
-    "line": 709,
+    "line": 719,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7374,7 +7535,7 @@
     "whole_shape": false
    },
    {
-    "line": 710,
+    "line": 720,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -7401,7 +7562,7 @@
     "whole_shape": false
    },
    {
-    "line": 711,
+    "line": 721,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7430,7 +7591,7 @@
     "whole_shape": false
    },
    {
-    "line": 712,
+    "line": 722,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7459,7 +7620,7 @@
     "whole_shape": false
    },
    {
-    "line": 714,
+    "line": 724,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7488,7 +7649,7 @@
     "whole_shape": false
    },
    {
-    "line": 716,
+    "line": 726,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -7514,7 +7675,7 @@
     "whole_shape": false
    },
    {
-    "line": 719,
+    "line": 729,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -7539,7 +7700,7 @@
     "whole_shape": false
    },
    {
-    "line": 720,
+    "line": 730,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -7563,7 +7724,7 @@
     "whole_shape": true
    },
    {
-    "line": 727,
+    "line": 737,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7590,7 +7751,7 @@
     "whole_shape": false
    },
    {
-    "line": 729,
+    "line": 739,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7620,7 +7781,7 @@
     "whole_shape": false
    },
    {
-    "line": 731,
+    "line": 741,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -7643,7 +7804,7 @@
     "whole_shape": false
    },
    {
-    "line": 733,
+    "line": 743,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7669,7 +7830,7 @@
     "whole_shape": false
    },
    {
-    "line": 739,
+    "line": 749,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7695,7 +7856,7 @@
     "whole_shape": false
    },
    {
-    "line": 742,
+    "line": 752,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7724,7 +7885,7 @@
     "whole_shape": false
    },
    {
-    "line": 748,
+    "line": 758,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -7755,7 +7916,7 @@
     "whole_shape": false
    },
    {
-    "line": 752,
+    "line": 762,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -7779,7 +7940,7 @@
     "whole_shape": false
    },
    {
-    "line": 755,
+    "line": 765,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7805,7 +7966,7 @@
     "whole_shape": false
    },
    {
-    "line": 756,
+    "line": 766,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -7832,7 +7993,7 @@
     "whole_shape": false
    },
    {
-    "line": 757,
+    "line": 767,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7861,7 +8022,7 @@
     "whole_shape": false
    },
    {
-    "line": 758,
+    "line": 768,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7890,7 +8051,7 @@
     "whole_shape": false
    },
    {
-    "line": 760,
+    "line": 770,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7919,7 +8080,7 @@
     "whole_shape": false
    },
    {
-    "line": 762,
+    "line": 772,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -7945,7 +8106,7 @@
     "whole_shape": false
    },
    {
-    "line": 765,
+    "line": 775,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -7972,7 +8133,7 @@
     "whole_shape": false
    },
    {
-    "line": 767,
+    "line": 777,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -7999,7 +8160,7 @@
     "whole_shape": false
    },
    {
-    "line": 769,
+    "line": 779,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -8026,7 +8187,7 @@
     "whole_shape": false
    },
    {
-    "line": 776,
+    "line": 786,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -8052,7 +8213,7 @@
     "whole_shape": false
    },
    {
-    "line": 778,
+    "line": 788,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -8076,7 +8237,7 @@
     "whole_shape": false
    },
    {
-    "line": 788,
+    "line": 798,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8107,7 +8268,7 @@
     "whole_shape": false
    },
    {
-    "line": 791,
+    "line": 801,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -8136,7 +8297,7 @@
     "whole_shape": false
    },
    {
-    "line": 797,
+    "line": 807,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8167,7 +8328,7 @@
     "whole_shape": false
    },
    {
-    "line": 800,
+    "line": 810,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8198,7 +8359,7 @@
     "whole_shape": false
    },
    {
-    "line": 806,
+    "line": 816,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8229,7 +8390,7 @@
     "whole_shape": false
    },
    {
-    "line": 808,
+    "line": 818,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8260,7 +8421,7 @@
     "whole_shape": false
    },
    {
-    "line": 810,
+    "line": 820,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8291,7 +8452,7 @@
     "whole_shape": false
    },
    {
-    "line": 812,
+    "line": 822,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8322,7 +8483,7 @@
     "whole_shape": false
    },
    {
-    "line": 819,
+    "line": 829,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -8348,7 +8509,7 @@
     "whole_shape": false
    },
    {
-    "line": 820,
+    "line": 830,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8377,7 +8538,7 @@
     "whole_shape": false
    },
    {
-    "line": 822,
+    "line": 832,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -8405,7 +8566,7 @@
     "whole_shape": false
    },
    {
-    "line": 824,
+    "line": 834,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8436,7 +8597,7 @@
     "whole_shape": false
    },
    {
-    "line": 826,
+    "line": 836,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8467,7 +8628,7 @@
     "whole_shape": false
    },
    {
-    "line": 834,
+    "line": 844,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -8493,7 +8654,7 @@
     "whole_shape": false
    },
    {
-    "line": 835,
+    "line": 845,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8522,7 +8683,7 @@
     "whole_shape": false
    },
    {
-    "line": 837,
+    "line": 847,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -8550,7 +8711,7 @@
     "whole_shape": false
    },
    {
-    "line": 839,
+    "line": 849,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -8576,7 +8737,7 @@
     "whole_shape": false
    },
    {
-    "line": 840,
+    "line": 850,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8605,7 +8766,7 @@
     "whole_shape": false
    },
    {
-    "line": 842,
+    "line": 852,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -8633,7 +8794,7 @@
     "whole_shape": false
    },
    {
-    "line": 844,
+    "line": 854,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8663,7 +8824,7 @@
     "whole_shape": false
    },
    {
-    "line": 846,
+    "line": 856,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8694,7 +8855,7 @@
     "whole_shape": false
    },
    {
-    "line": 852,
+    "line": 862,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -8719,7 +8880,7 @@
     "whole_shape": true
    },
    {
-    "line": 863,
+    "line": 873,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8749,7 +8910,7 @@
     "whole_shape": false
    },
    {
-    "line": 865,
+    "line": 875,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8779,7 +8940,7 @@
     "whole_shape": false
    },
    {
-    "line": 868,
+    "line": 878,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8809,7 +8970,7 @@
     "whole_shape": false
    },
    {
-    "line": 870,
+    "line": 880,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8840,7 +9001,7 @@
     "whole_shape": false
    },
    {
-    "line": 873,
+    "line": 883,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8870,7 +9031,7 @@
     "whole_shape": false
    },
    {
-    "line": 875,
+    "line": 885,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8902,7 +9063,7 @@
     "whole_shape": false
    },
    {
-    "line": 878,
+    "line": 888,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -8933,7 +9094,7 @@
     "whole_shape": false
    },
    {
-    "line": 881,
+    "line": 891,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8963,7 +9124,7 @@
     "whole_shape": false
    },
    {
-    "line": 883,
+    "line": 893,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -8993,7 +9154,7 @@
     "whole_shape": false
    },
    {
-    "line": 890,
+    "line": 900,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9019,7 +9180,7 @@
     "whole_shape": false
    },
    {
-    "line": 891,
+    "line": 901,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -9048,7 +9209,7 @@
     "whole_shape": false
    },
    {
-    "line": 892,
+    "line": 902,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "rect_only",
     "styles": [
@@ -9071,7 +9232,7 @@
     "whole_shape": false
    },
    {
-    "line": 894,
+    "line": 904,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -9100,7 +9261,7 @@
     "whole_shape": false
    },
    {
-    "line": 897,
+    "line": 907,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -9127,7 +9288,7 @@
     "whole_shape": false
    },
    {
-    "line": 903,
+    "line": 913,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9154,7 +9315,7 @@
     "whole_shape": false
    },
    {
-    "line": 906,
+    "line": 916,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -9177,7 +9338,7 @@
     "whole_shape": false
    },
    {
-    "line": 907,
+    "line": 917,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "no_overlap",
     "styles": [
@@ -9202,7 +9363,7 @@
     "whole_shape": false
    },
    {
-    "line": 908,
+    "line": 918,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -9233,7 +9394,7 @@
     "whole_shape": false
    },
    {
-    "line": 913,
+    "line": 923,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -9262,7 +9423,7 @@
     "whole_shape": false
    },
    {
-    "line": 917,
+    "line": 927,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -9287,7 +9448,7 @@
     "whole_shape": true
    },
    {
-    "line": 920,
+    "line": 930,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -9312,7 +9473,7 @@
     "whole_shape": true
    },
    {
-    "line": 929,
+    "line": 939,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9336,7 +9497,7 @@
     "whole_shape": false
    },
    {
-    "line": 930,
+    "line": 940,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9361,7 +9522,7 @@
     "whole_shape": false
    },
    {
-    "line": 931,
+    "line": 941,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9388,7 +9549,7 @@
     "whole_shape": false
    },
    {
-    "line": 932,
+    "line": 942,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -9415,7 +9576,7 @@
     "whole_shape": false
    },
    {
-    "line": 935,
+    "line": 945,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9439,7 +9600,7 @@
     "whole_shape": false
    },
    {
-    "line": 936,
+    "line": 946,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9464,7 +9625,7 @@
     "whole_shape": false
    },
    {
-    "line": 937,
+    "line": 947,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9491,7 +9652,7 @@
     "whole_shape": false
    },
    {
-    "line": 938,
+    "line": 948,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -9518,7 +9679,7 @@
     "whole_shape": false
    },
    {
-    "line": 941,
+    "line": 951,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9542,7 +9703,7 @@
     "whole_shape": false
    },
    {
-    "line": 942,
+    "line": 952,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9567,7 +9728,7 @@
     "whole_shape": false
    },
    {
-    "line": 943,
+    "line": 953,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9594,7 +9755,7 @@
     "whole_shape": false
    },
    {
-    "line": 944,
+    "line": 954,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -9621,7 +9782,7 @@
     "whole_shape": false
    },
    {
-    "line": 947,
+    "line": 957,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -9648,7 +9809,7 @@
     "whole_shape": true
    },
    {
-    "line": 949,
+    "line": 959,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -9675,7 +9836,7 @@
     "whole_shape": true
    },
    {
-    "line": 951,
+    "line": 961,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -9702,7 +9863,7 @@
     "whole_shape": true
    },
    {
-    "line": 953,
+    "line": 963,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -9725,7 +9886,7 @@
     "whole_shape": true
    },
    {
-    "line": 961,
+    "line": 971,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9751,7 +9912,7 @@
     "whole_shape": false
    },
    {
-    "line": 962,
+    "line": 972,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9778,7 +9939,7 @@
     "whole_shape": false
    },
    {
-    "line": 963,
+    "line": 973,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9805,7 +9966,7 @@
     "whole_shape": false
    },
    {
-    "line": 964,
+    "line": 974,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "area",
     "styles": [
@@ -9832,7 +9993,7 @@
     "whole_shape": false
    },
    {
-    "line": 966,
+    "line": 976,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -9861,7 +10022,7 @@
     "whole_shape": false
    },
    {
-    "line": 973,
+    "line": 983,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9887,7 +10048,7 @@
     "whole_shape": false
    },
    {
-    "line": 974,
+    "line": 984,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -9916,7 +10077,7 @@
     "whole_shape": false
    },
    {
-    "line": 978,
+    "line": 988,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -9940,7 +10101,7 @@
     "whole_shape": false
    },
    {
-    "line": 979,
+    "line": 989,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -9965,7 +10126,7 @@
     "whole_shape": false
    },
    {
-    "line": 980,
+    "line": 990,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -9992,7 +10153,7 @@
     "whole_shape": false
    },
    {
-    "line": 981,
+    "line": 991,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -10019,7 +10180,7 @@
     "whole_shape": false
    },
    {
-    "line": 983,
+    "line": 993,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -10043,7 +10204,7 @@
     "whole_shape": false
    },
    {
-    "line": 984,
+    "line": 994,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -10068,7 +10229,7 @@
     "whole_shape": false
    },
    {
-    "line": 985,
+    "line": 995,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -10095,7 +10256,7 @@
     "whole_shape": false
    },
    {
-    "line": 986,
+    "line": 996,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -10122,7 +10283,7 @@
     "whole_shape": false
    },
    {
-    "line": 989,
+    "line": 999,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "width",
     "styles": [
@@ -10146,7 +10307,7 @@
     "whole_shape": false
    },
    {
-    "line": 990,
+    "line": 1000,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -10171,7 +10332,7 @@
     "whole_shape": false
    },
    {
-    "line": 991,
+    "line": 1001,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -10198,7 +10359,7 @@
     "whole_shape": false
    },
    {
-    "line": 992,
+    "line": 1002,
     "file": "ihp-sg13g2-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -10730,8 +10891,7 @@
    "decides": [
     "npolyres",
     "ppolyres",
-    "xpolyres",
-    "ndiodecont"
+    "xpolyres"
    ],
    "in_lyp": true,
    "line": "ihp-sg13g2-cifin.tech:1367"

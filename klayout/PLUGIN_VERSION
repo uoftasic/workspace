@@ -1,4 +1,4 @@
-tag v0.6.4
-commit 252c2ddbf2a9a0816d839254db9e369ed869519b
-tag-object 1e1afaa2fd202cfe3f3233a8ce96ba3746385265
-source https://github.com/uoftasic/klayout-magic-pcells (git archive v0.6.4)
+tag v0.6.5
+commit 2fddc3f5ffa05d24e9fabed9b8be7303abcb6408
+tag-object 1932a23d4c85b1c82703bf608da4b131541e082b
+source https://github.com/uoftasic/klayout-magic-pcells (git archive v0.6.5)

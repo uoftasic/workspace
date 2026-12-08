@@ -4,7 +4,7 @@ This table compares Magic's DRC rules for gf180mcuD with the PDK's KLayout DRC d
 
 - **What a row is.** One rule, under the rule ID that Magic's why-text gives it (the why-text is the message Magic's DRC gives an error box, and the ID is the text in its last parentheses), under a name from `tests/gaps/aliases-gf180mcuD.json` where the two tools name the rule differently, under the KLayout name where Magic has no such rule, or under Magic's whole message where the message has no ID. The row gives the statements of Magic's tech file that check the rule, each KLayout deck's outputs for it (the report categories the deck writes), and what both engines reported on the test cases that target it.
 - **How it is made.** Magic's rules come from `python/klayout_magic_pcells/data/pdk-gf180mcuD.json`. Each KLayout run below checked a layout of one box. Its report has a category for every rule the deck ran under its switches, and those categories are the deck's side of the table; a text scan of the deck gives each output's line and the switches it sits under. The two sides are joined on rule ID, with the mappings made by hand in `tests/gaps/aliases-gf180mcuD.json`. The test cases are the `gaps` set of the case suite (`tests/cases`): a clean control layout, and cases that each change one thing in it. Magic checked each case cell alone in all three styles, at most 15 cells per process; KLayout checked them on one sheet, 40 µm apart. A case's results are the rules reported on it and not on its control.
-- **Image.** The pinned Docker image `hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7`, with Magic 8.3.681 and KLayout 0.30.11; open_pdks 026824c7 (Magic tech 1.0.588-56-g026824c).
+- **Image.** The pinned Docker image `hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`, with Magic 8.3.706 and KLayout 0.30.14; open_pdks 1689ac3f (Magic tech 1.0.588-62-g1689ac3).
 - **Rebuild.** `scripts/gaps.sh --pdk gf180mcuD` rewrites this page; `scripts/gaps.sh --pdk gf180mcuD --check` fails if it would change.
 
 Each row has one status. The status and the value comparison take `gf180mcu.drc` as the KLayout side; the other decks have their own columns.
@@ -26,8 +26,8 @@ In the Magic column each statement reads `value [styles] :line`, with the styles
 |---|---|---|---|---|---|---|---|---|
 | Grid and angle checks | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
 | Upper metals, vias and MIM | 34 | 3 | 6 | 0 | 0 | 1 | 60 | 104 |
-| Wells to via1 | 71 | 4 | 2 | 2 | 3 | 13 | 344 | 439 |
-| all | 105 | 7 | 8 | 2 | 3 | 14 | 406 | 545 |
+| Wells to via1 | 71 | 4 | 2 | 2 | 3 | 13 | 345 | 440 |
+| all | 105 | 7 | 8 | 2 | 3 | 14 | 407 | 546 |
 
 ## KLayout runs
 
@@ -35,7 +35,7 @@ Each run checked a layout of one box; the last column counts the categories in i
 
 | Run | What | Categories on one box |
 |---|---|---|
-| harness | gf180mcu.drc with the harness's switches (decks=all,-density, run_mode=deep, threads=1, variant=D) | 763 |
+| harness | gf180mcu.drc with the harness's switches (decks=all,-density, run_mode=deep, threads=1, variant=D) | 764 |
 
 Cases: 69 in the `gaps` set.
 
@@ -203,16 +203,17 @@ Cases: 69 in the `gaps` set.
 | CO.11 | KLayout only | – | CO.11 – :235 | CO11_cont_field: Magic no, KLayout harness |
 | CUP.2 | KLayout only | – | CUP.2 1 :45 |  |
 | CUP.3 | KLayout only | – | CUP.3 1 :50 |  |
-| DCF.2b | KLayout only | – | DCF.2b 1.9 :36 |  |
-| DCF.4 | KLayout only | – | DCF.4 3.5 :42 |  |
-| DCF.5 | KLayout only | – | DCF.5 1.5 :48 |  |
-| DCF.6a | KLayout only | – | DCF.6a 1.3 :54 |  |
-| DCF.6b | KLayout only | – | DCF.6b 4 :60 |  |
-| DCF.6c | KLayout only | – | DCF.6c 1.3 :66 |  |
-| DCF.6d | KLayout only | – | DCF.6d 1.3 :72 |  |
-| DCF.8a | KLayout only | – | DCF.8a 3.5 :78 |  |
-| DCF.11a | KLayout only | – | DCF.11a 3.5 :84 |  |
-| DCF.12 | KLayout only | – | DCF.12 3 :90 |  |
+| DCF.1a | KLayout only | – | DCF.1a 20 :47 |  |
+| DCF.2b | KLayout only | – | DCF.2b 1.9 :62 |  |
+| DCF.4 | KLayout only | – | DCF.4 3.5 :68 |  |
+| DCF.5 | KLayout only | – | DCF.5 1.5 :74 |  |
+| DCF.6a | KLayout only | – | DCF.6a 1.3 :80 |  |
+| DCF.6b | KLayout only | – | DCF.6b 4 :86 |  |
+| DCF.6c | KLayout only | – | DCF.6c 1.3 :92 |  |
+| DCF.6d | KLayout only | – | DCF.6d 1.3 :98 |  |
+| DCF.8a | KLayout only | – | DCF.8a 3.5 :104 |  |
+| DCF.11a | KLayout only | – | DCF.11a 3.5 :110 |  |
+| DCF.12 | KLayout only | – | DCF.12 3 :116 |  |
 | DE.2 | KLayout only | – | DE.2 0.8 :35 |  |
 | DE.3 | KLayout only | – | DE.3 80 :44 |  |
 | DE.4 | KLayout only | – | DE.4 20 :53 |  |
@@ -632,6 +633,7 @@ Each line gives a rule and the cases, controls left out, on which one engine rep
 - `CO.9`: BUTT_straddle
 - `CO.10`: CO10_cont_on_gate
 - `CO.11`: CO11_cont_field
+- `DCF.1a`: BUTT_ok, CO2b_4x4_s026, DF13_nwnotap, DF14_tap25, DG_small, DV9_lvmv_nwell, NPPP_both, NP_flush and 2 more
 - `DF.3b`: NPPP_both
 - `DF.6`: DF6_lv_0235, DF6_mv_030
 - `DF.12`: DF12_noimp, NP_missing

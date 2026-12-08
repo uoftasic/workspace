@@ -28,7 +28,10 @@ Claims carry a tag, as in `docs/design.md`:
   (Magic 8.3.681, KLayout 0.30.11, Netgen 1.5.323), either while the 0.6
   code was being written (*the build* below), on 0.6.0, 0.6.1, 0.6.2 or
   0.6.3, as the text says; a quoted command output is from 0.6.0 unless
-  the text says otherwise.
+  the text says otherwise. A claim marked 0.6.5 was run on 0.6.5 in the
+  image that version pins,
+  `hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`
+  (Magic 8.3.706, KLayout 0.30.14, Netgen 1.5.332).
 - **[src]**: read from the code.
 - **UNVERIFIED**: neither. Section 7 collects these.
 
@@ -680,6 +683,16 @@ lvs: inv_open_drain against inv_open_drain in out/cases/sky130A/inverters/inv_op
   netgen/nets that differ: Y, Magic type li at (2.250, 2.600): layout sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1; schematic sky130_fd_pr__nfet_01v8 pin 1|3 x1, sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1
 ```
 
+Netgen 1.5.332 also lists, in the pin table, the pins of the nets it
+could not pair, so on 0.6.5 the same command gives 4 markers: the two
+above, then "layout pin Y has no partner among the pins of
+inv_open_drain" and "schematic pin Y has no partner among the layout's
+pins; the layout's pin Y is on a net that netgen could not pair with the
+schematic's" [run, 0.6.5]. With 0.6.4's code and netgen 1.5.332, the
+second of these said that Magic had made no port of Y, which was wrong,
+since the layout has a port Y; 0.6.5 looks for the pin among the
+layout's pins first [run].
+
 **PCells through Magic's GDS reader.** Every job reads the plugin's PCells
 from GDS, and for some devices that loses the device: Magic's own cell
 extracts as the device, but the same cell, written to GDS and read back,
@@ -853,6 +866,11 @@ as `file:line` (schema 2). On 0.6.1 the tables count [run]:
 | ihp-sg13g2 | 203 | 0 | 12 | 0 | 1 | 4 | 12 | 130 | 362 |
 | ihp-sg13cmos5l | 146 | 0 | 10 | 0 | 1 | 3 | 8 | 114 | 282 |
 
+On 0.6.5, in the 2026.11 image, sky130A has 77 "both" and 6 "did not
+fire" (Magic 8.3.706 reports met1.7), and gf180mcuD 407 "KLayout only"
+and 546 rows (the deck's fill rule DCF.1a); the IHP counts are the same
+[run, 0.6.5].
+
 For 0.6.1, the rows on which the two tools disagreed were checked against
 the foundries' published rules (`tests/cases/README.md` names the
 sources). The check added aliases on all four PDKs, for rules that the
@@ -889,7 +907,8 @@ layer (ihp-sg13cmos5l 16/0 reads as `digisub`). The data file holds:
 - the grid (0.005 µm on all four PDKs);
 - every DRC rule statement, with its line, styles, types, value and
   why-text (sky130A 286, gf180mcuD 202, ihp-sg13g2 367, ihp-sg13cmos5l
-  262 [run]);
+  262 [run]; with IHP tech 1.0.2, on 0.6.5, ihp-sg13g2 has 373 and
+  ihp-sg13cmos5l 268 [run, 0.6.5]);
 - each GDS layer's role and how Magic reads it (`paint`, `device-only`,
   `pin`, `text`, `ignored`, `reads-as:<type>`);
 - the layers that each Magic type is written on;
@@ -909,14 +928,14 @@ was typed from the tech file, and each row cites its lines.
 `scripts/test.sh` runs the unit tests and the gap generator's tests, then
 `tests/backend` once per PDK [src]. On 0.6.1's code the 380 unit tests
 and the gap generator's 18 tests passed, on 0.6.2's code 401 unit tests
-and the same 18, on 0.6.3's code 409 and 18, and on 0.6.4's code 410 and
-18 [run]. Two of the unit
-tests
-were skipped: they read a folder of saved netgen reports kept outside
+and the same 18, on 0.6.3's code 409 and 18, on 0.6.4's code 410 and 18
+[run], and on 0.6.5's code the same 410 and 18 [run, 0.6.5]. Two of the
+unit tests were skipped: they read a folder of saved netgen reports kept outside
 the repository, and run only when `KMP_NETGEN_EVIDENCE` names it. In
 0.6.1's run the backend tests ran 95 tests on sky130A in 144 s, 3 of them
 skipped, in 0.6.2's run the same 95 in 150 s, and in 0.6.3's run 96 in
-146 s [run]. The backend files for the 0.6 checks build their cases
+146 s [run]; in 0.6.5's run they ran the same 96 in 189 s, beside a
+parity run [run, 0.6.5]. The backend files for the 0.6 checks build their cases
 with the case suite, in a temporary folder:
 
 | File | Tests | What they check |

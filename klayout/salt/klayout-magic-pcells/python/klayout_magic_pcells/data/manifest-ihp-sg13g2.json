@@ -3,18 +3,18 @@
  "pdk": "ihp-sg13g2",
  "namespace": "sg13g2",
  "built_with": {
-  "magic": "8.3.681",
-  "magic_banner": "Version 8.3 revision 681.  Compiled on Tue Aug 25 11:50:23 AM CEST 2026.",
-  "tech": "1.0.1",
+  "magic": "8.3.706",
+  "magic_banner": "Version 8.3 revision 706.  Compiled on Mon Nov 23 04:18:12 PM CET 2026.",
+  "tech": "1.0.2",
   "tech_name": "ihp-sg13g2",
   "tcl": "8.6.14",
   "open_pdks": "",
-  "pdk_commit": "7e53c777eb6a8c5eaaf0d6fa5f1b95d8b4512567",
-  "klayout_module": "0.30.11"
+  "pdk_commit": "63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5",
+  "klayout_module": "0.30.14"
  },
  "defaults_digest": "b0bf99d8bebba2a908322be286d7ffebf10ca6e29b47ab4eae6a4394bb36901b",
- "code_digest": "0281371907611bf27b7925caa3389a42fc3c09a58d4186f9be9627bc409411a2",
- "techfile_digest": "0a0e1666da3fa38d7faefe340576102ddc558727a3f6f7f666e92f50a1dc568d",
+ "code_digest": "48adbe44f0429ef0a65906e3931771e4fc1fd6b470f7fffcde58bd2533012e3a",
+ "techfile_digest": "ff3a83b15365d6362885d4d58dd8daa9e7aa3b3de934f7546fc729ab47730803",
  "counts": {
   "draw_proc_definitions_in_source": 60,
   "duplicate_draw_definitions": [],

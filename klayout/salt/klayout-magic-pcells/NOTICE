@@ -50,7 +50,7 @@ manifests do; the project lead decided this.
 The files these are read from, with the licence statements that their
 headers give in the installed PDKs:
 
-  sky130A (open_pdks 026824c7)
+  sky130A (open_pdks 1689ac3f)
     libs.tech/magic/sky130A.tech: Copyright (c) 2020 R. Timothy Edwards;
       "The file may be distributed under the terms of the Apache 2.0
       license agreement."
@@ -60,7 +60,7 @@ headers give in the installed PDKs:
       Corporation, Apache License, Version 2.0.
     libs.tech/klayout/drc/sky130A_mr.drc and sky130A.lydrc: "Distributed
       under GNU GPLv3".
-  gf180mcuD (open_pdks 026824c7)
+  gf180mcuD (open_pdks 1689ac3f)
     libs.tech/magic/gf180mcuD.tech: Copyright (c) 2022 Efabless, Inc.;
       states no licence.
     libs.tech/klayout/tech/gf180mcu.lyp: Copyright 2022 GlobalFoundries
@@ -71,7 +71,7 @@ headers give in the installed PDKs:
     libs.tech/klayout/tech/drc/gf180mcu.drc and drc/rule_decks/*.rb:
       Copyright 2022 to 2026 GlobalFoundries PDK Authors, Apache License,
       Version 2.0.
-  ihp-sg13g2 (commit 7e53c777)
+  ihp-sg13g2 (commit 63b8b4c4)
     libs.tech/magic/ihp-sg13g2.tech and the ihp-sg13g2-cifout, -cifin,
       -drc and -extract tech files it includes: Copyright 2025 IHP PDK
       Authors, Apache License, Version 2.0.
@@ -83,7 +83,7 @@ headers give in the installed PDKs:
     libs.tech/klayout/tech/drc/: run_drc.py and every .drc file in that
       folder and below it: Copyright 2025 and 2026 IHP PDK Authors,
       Apache License, Version 2.0.
-  ihp-sg13cmos5l (commit ff32f48c)
+  ihp-sg13cmos5l (commit 63b8b4c4)
     libs.tech/magic/ihp-sg13cmos5l.tech and the ihp-sg13cmos5l-cifout,
       -cifin, -drc and -extract tech files it includes: Copyright 2026
       IHP PDK Authors (2025 on ihp-sg13cmos5l-drc.tech), Apache License,

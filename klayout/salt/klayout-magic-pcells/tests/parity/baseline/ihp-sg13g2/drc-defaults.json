@@ -1,9 +1,9 @@
 {
  "comment": "Rule IDs that each tool reports on each device's default point (Magic drc(full) with catchup; KLayout: run_drc.py --no_density --mp=1 --density_thr=1). Written by run_sweep.py --update-baseline.",
- "magic": "8.3.681",
- "tech": "1.0.1",
+ "magic": "8.3.706",
+ "tech": "1.0.2",
  "open_pdks": "",
- "klayout": "0.30.11",
+ "klayout": "0.30.14",
  "devices": {
   "SVaricap": {
    "klayout": [
@@ -23,15 +23,11 @@
   },
   "cap_cmim": {
    "klayout": [],
-   "magic": [
-    "MIM.e"
-   ]
+   "magic": []
   },
   "cap_rfcmim": {
    "klayout": [],
-   "magic": [
-    "MIM.e"
-   ]
+   "magic": []
   },
   "dantenna": {
    "klayout": [
@@ -84,7 +80,9 @@
    "klayout": [
     "Act.e"
    ],
-   "magic": []
+   "magic": [
+    "Act.e"
+   ]
   },
   "hvsubconn": {
    "klayout": [
@@ -99,7 +97,9 @@
    "klayout": [
     "Act.e"
    ],
-   "magic": []
+   "magic": [
+    "Act.e"
+   ]
   },
   "inductor2": {
    "klayout": [],
@@ -150,7 +150,9 @@
    "klayout": [
     "Act.e"
    ],
-   "magic": []
+   "magic": [
+    "Act.e"
+   ]
   },
   "pnpMPA": {
    "klayout": [],
@@ -158,7 +160,8 @@
   },
   "rhigh": {
    "klayout": [
-    "M2.d"
+    "M2.d",
+    "Rhi.b"
    ],
    "magic": [
     "M2.d"
@@ -328,7 +331,9 @@
    "klayout": [
     "Act.e"
    ],
-   "magic": []
+   "magic": [
+    "Act.e"
+   ]
   },
   "via": {
    "klayout": [

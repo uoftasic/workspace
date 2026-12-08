@@ -3,18 +3,18 @@
  "pdk": "sky130A",
  "namespace": "sky130",
  "built_with": {
-  "magic": "8.3.681",
-  "magic_banner": "Version 8.3 revision 681.  Compiled on Tue Aug 25 11:50:23 AM CEST 2026.",
-  "tech": "1.0.588-56-g026824c",
+  "magic": "8.3.706",
+  "magic_banner": "Version 8.3 revision 706.  Compiled on Mon Nov 23 04:18:12 PM CET 2026.",
+  "tech": "1.0.588-62-g1689ac3",
   "tech_name": "sky130A",
   "tcl": "8.6.14",
-  "open_pdks": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
-  "pdk_commit": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
-  "klayout_module": "0.30.11"
+  "open_pdks": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+  "pdk_commit": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+  "klayout_module": "0.30.14"
  },
  "defaults_digest": "76417a631d9ec8e29bcd36c4dca3ef2dfc26d1157286a15d6e420f7157f7348e",
- "code_digest": "ef5fc6ac147aaecc194d70b196fefb77a9ba307c102d648d88f81028281c23a5",
- "techfile_digest": "1883e688dfa20e92ad0c33d74b21cd5def056688ad389de5cb81ab6961464cbd",
+ "code_digest": "9efa8a02a06694422146222276de9200c990a604bef7f35e153b9333d0a4e869",
+ "techfile_digest": "55fdebfa329544c1cb1e22a3817461603f1dea9a41638b26af8c7751b3e0cc6a",
  "counts": {
   "draw_proc_definitions_in_source": 81,
   "duplicate_draw_definitions": [

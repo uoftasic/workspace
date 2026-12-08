@@ -37,11 +37,13 @@ PDK, a generated table lists the DRC rules on which Magic and the PDK's
 KLayout decks differ (see [Where KLayout and Magic
 disagree](#where-klayout-and-magic-disagree)).
 
-Status: version 0.6.4. The repository is on GitHub as
+Status: version 0.6.5. The repository is on GitHub as
 uoftasic/klayout-magic-pcells. It moved there from vproHacks at 0.6.0, and
 GitHub redirects the old URL. The last full run of the parity harness, on
-2026-11-24 on version 0.6.0's code, passed all 10,399 points on the four
-PDKs. Version 0.6.1 fixed the gap tables and their test cases: rules
+2026-12-07 on version 0.6.5's code in the 2026.11 image, passed all
+10,399 points on the four PDKs, as did the one before it, on 0.6.0's
+code in the 2026.08 image.
+Version 0.6.1 fixed the gap tables and their test cases: rules
 that Magic and the KLayout decks name differently share a row, and
 test cases that didn't break the rule they target were redrawn. Version
 0.6.2 fixed what a trial of the Magic menu for a sky130A layout course
@@ -54,9 +56,11 @@ LVS failed, and Extract named the PCells' subcircuits after the device
 models, on any layout with PCells that KLayout's GUI had loaded or
 saved; the browser covered the Magic menu and kept its maximised state;
 and some messages were wrong or unclear. In version 0.6.4, Return in the
-progress dialog no longer cancels a check. [Last full
-run](#last-full-run) lists the changes of these versions and the checks
-that passed on their code.
+progress dialog no longer cancels a check. Version 0.6.5 moves to the
+2026.11 release of the IIC-OSIC-TOOLS image (Magic 8.3.706, KLayout
+0.30.14, netgen 1.5.332, IHP tech 1.0.2), with the manifests, gap tables
+and DRC baselines rebuilt there. [Last full run](#last-full-run) lists
+the changes of these versions and the checks that passed on their code.
 The libraries load under `klayout -b -rm`, from the Salt autorun under
 `klayout -zz`, and in the full KLayout GUI under Xvfb, where the Magic
 menu's entries have also run, on sky130A. [guide.md](guide.md) walks
@@ -122,22 +126,32 @@ harness keeps that as a second reference where it applies (see
 
 ## Requirements
 
-- KLayout 0.30.5 or later, with Python. Only 0.30.11 has been tested.
-- Magic with Tcl. Tested with 8.3.681.
+- KLayout 0.30.5 or later, with Python. Tested with 0.30.14 (version 0.6.5)
+  and 0.30.11 (versions 0.6.0 to 0.6.4).
+- Magic with Tcl. Tested with 8.3.706 (version 0.6.5) and 8.3.681 (0.6.0
+  to 0.6.4).
 - At least one of the PDKs, as the iic-osic-tools image installs them under
-  `/foss/pdks`. Tested: sky130A and gf180mcuD from open_pdks 026824c7,
-  ihp-sg13g2 at commit 7e53c777 (tech version 1.0.1), ihp-sg13cmos5l at
-  commit ff32f48c (tech version 1.0.0). Other gf180mcu variants (A, B, C, E,
-  F) and sky130B are not supported.
+  `/foss/pdks`. Tested with version 0.6.5: sky130A and gf180mcuD from
+  open_pdks 1689ac3f, and ihp-sg13g2 and ihp-sg13cmos5l at IHP-Open-PDK
+  commit 63b8b4c4 (tech version 1.0.2 for both). Versions 0.6.0 to 0.6.4
+  were tested with open_pdks 026824c7, ihp-sg13g2 at commit 7e53c777 (tech
+  version 1.0.1) and ihp-sg13cmos5l at commit ff32f48c (tech version
+  1.0.0). Other gf180mcu variants (A, B, C, E, F) and sky130B are not
+  supported, and neither are asap7 and ics55, which the 2026.11 image also
+  installs: the default selection leaves them out (see
+  [Configuration](#configuration)), and `doctor` names them in a `PROBLEM:`
+  line when `KMP_PDKS` lists them.
 - Linux. Windows and macOS are out of scope.
-- For use from plain `python3`, the `klayout` pip module (0.30.11 tested).
+- For use from plain `python3`, the `klayout` pip module (0.30.14 tested).
   The command line's checks (`drc`, `extract`, `lvs`, `layers`, `ports`)
   read the layout with it, so they need it too; the image has it.
 - For LVS, netgen with the PDK's netgen setup file
   (`$PDK_ROOT/<pdk>/libs.tech/netgen/<pdk>_setup.tcl`). Tested with netgen
-  1.5.323. The other checks don't use netgen.
+  1.5.332 (version 0.6.5) and 1.5.323 (0.6.0 to 0.6.4). The other checks
+  don't use netgen.
 
-The image `hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7`
+The image `hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`
+(the 2026.11 release)
 has all of these. The IHP rcfiles in that image end with
 `source /foss/tools/osic-multitool/iic-magic-bindkeys`, a file of the image.
 In a test of version 0.3 with that line pointing at a file that doesn't
@@ -781,7 +795,7 @@ extract: Magic extracted inv (netlist only, sky130A) into /repo/out/cases/sky130
 netlist: /repo/out/cases/sky130A/inverters/inv.magic.spice
   Export/Magic does not read this layer: 1 item
 $ head -3 inv.magic.spice
-* Written by klayout_magic_pcells 0.6.3: Magic's netlist of inv (netlist only, sky130A) from /repo/out/cases/sky130A/inverters/inv.gds
+* Written by klayout_magic_pcells 0.6.5: Magic's netlist of inv (netlist only, sky130A) from /repo/out/cases/sky130A/inverters/inv.gds
 * NGSPICE file created from inv.ext - technology: sky130A
 
 $ python3 -m klayout_magic_pcells extract inv.gds --pdk sky130A -o inv_extracted.spice
@@ -789,7 +803,7 @@ extract: Magic extracted inv (netlist only, sky130A) into inv_extracted.spice. T
 netlist: inv_extracted.spice
   Export/Magic does not read this layer: 1 item
 $ cat inv_extracted.spice
-* Written by klayout_magic_pcells 0.6.3: Magic's netlist of inv (netlist only, sky130A) from /repo/out/cases/sky130A/inverters/inv.gds
+* Written by klayout_magic_pcells 0.6.5: Magic's netlist of inv (netlist only, sky130A) from /repo/out/cases/sky130A/inverters/inv.gds
 * NGSPICE file created from inv.ext - technology: sky130A
 
 .subckt inv A Y VPWR VGND
@@ -808,7 +822,8 @@ error: /repo/out/cases/sky130A/inverters/inv.magic.pex.spice exists and klayout_
 ```
 
 The schematic `inv.spice` kept its MD5 sum through these runs. With `--caps` the same
-cell's netlist has 5 capacitors. In the image, the first `extract` of such
+cell's netlist has 6 capacitors with Magic 8.3.706 and had 5 with 8.3.681,
+which gave no capacitor between A and VGND. In the image, the first `extract` of such
 an inverter took 0.6 s, Python's start included.
 
 **Devices Magic's GDS reader doesn't keep.** Every check reads the PCells
@@ -892,9 +907,11 @@ $ python3 -m klayout_magic_pcells lvs inv.gds --pdk sky130A --schematic inv.spic
 lvs: inv against inv in inv.spice (sky130A): netgen: Circuits match uniquely. The layout matches.
   Export/Magic does not read this layer: 1 item
 $ python3 -m klayout_magic_pcells lvs inv_open_drain.gds --pdk sky130A --schematic inv_open_drain.spice -o od.lyrdb --report od.txt --json od.json
-lvs: inv_open_drain against inv_open_drain in inv_open_drain.spice (sky130A): netgen: Netlists do not match. The layout does not match. 2 markers in the report.
+lvs: inv_open_drain against inv_open_drain in inv_open_drain.spice (sky130A): netgen: Netlists do not match. The layout does not match. 4 markers in the report.
   netgen/net only in the layout: a_300_260#, Magic type ndif at (1.500, 1.300): layout sky130_fd_pr__nfet_01v8 pin 1|3 x1; netgen found no schematic net to pair it with
   netgen/nets that differ: Y, Magic type li at (2.250, 2.600): layout sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1; schematic sky130_fd_pr__nfet_01v8 pin 1|3 x1, sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1
+  netgen/pins: layout pin Y has no partner among the pins of inv_open_drain
+  netgen/pins: schematic pin Y has no partner among the layout's pins; the layout's pin Y is on a net that netgen could not pair with the schematic's
   Export/Magic does not read this layer: 1 item
 $ python3 -m klayout_magic_pcells lvs inv_w036.gds --pdk sky130A --schematic inv_w036.spice
 lvs: inv_w036 against inv_w036 in inv_w036.spice (sky130A): netgen: Circuits match uniquely. netgen: Property errors were found. The layout does not match. 1 marker in the report.
@@ -904,7 +921,10 @@ lvs: inv_w036 against inv_w036 in inv_w036.spice (sky130A): netgen: Circuits mat
 
 The first exits 0, the other two 1. In the open drain, the marker on
 `a_300_260#` is the NMOS drain's diffusion, to the right of the gate;
-`klayout inv_open_drain.gds -m od.lyrdb` shows it. `--report`
+`klayout inv_open_drain.gds -m od.lyrdb` shows it. netgen 1.5.332 also
+lists, in its pin table, the pins of nets it could not pair: the two
+`netgen/pins` items mark pin Y on both sides. netgen 1.5.323 listed no
+pin there, and the report had only the first two items. `--report`
 copies netgen's text report and `--json` writes the verdict, netgen's
 reasons, the findings with their boxes in µm, and the paths of the files;
 `-o` saves the report also when the job fails. The job directory keeps the
@@ -1194,7 +1214,7 @@ sources, and [Last full run](#last-full-run) lists what changed), and
 the notes beside some rows' statuses cite those rules. This check found
 problems in the PDKs' Magic tech files, in their KLayout decks and in Magic
 itself; [docs/upstream-issues.md](docs/upstream-issues.md) lists them, with
-the upstream file and line of each, and none of the 18 issues it
+the upstream file and line of each, and none of the 19 issues it
 describes has been filed yet.
 
 The status compares Magic with `sky130A_mr.drc` on sky130A (with the parity
@@ -1217,8 +1237,8 @@ The counts, from `docs/gaps/README.md`:
 
 | PDK | both | both, values differ | folded | measured on other shapes | same name for another check | in the deck, did not fire on its case | Magic only | KLayout only | rules | cases |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sky130A | 76 | 1 | 5 | 0 | 3 | 7 | 93 | 205 | 390 | 132 |
-| gf180mcuD | 105 | 7 | 8 | 2 | 0 | 3 | 14 | 406 | 545 | 69 |
+| sky130A | 77 | 1 | 5 | 0 | 3 | 6 | 93 | 205 | 390 | 132 |
+| gf180mcuD | 105 | 7 | 8 | 2 | 0 | 3 | 14 | 407 | 546 | 69 |
 | ihp-sg13g2 | 203 | 0 | 12 | 0 | 1 | 4 | 12 | 130 | 362 | 151 |
 | ihp-sg13cmos5l | 146 | 0 | 10 | 0 | 1 | 3 | 8 | 114 | 282 | 49 |
 
@@ -1228,19 +1248,20 @@ and writes `docs/gaps/` and
 reads for its category descriptions. `--pdk P` rebuilds one. `--check`
 rebuilds the tables without writing them, and exits 1 with
 `GAPS DIFFER <file>` and a diff when one would change, for example after
-a PDK or Magic update. On 0.6.1's code, `scripts/gaps.sh --check` took
-249 s for the four PDKs; its output, without the `[INFO]` lines that the
-image prints when a container starts:
+a PDK or Magic update. On 0.6.5's code, `scripts/gaps.sh --check` took
+433 s for the four PDKs, while a parity run went on beside it; its
+output, without the `[INFO]` lines that the image prints when a
+container starts:
 
 ```
 $ scripts/gaps.sh --check
-sky130A: 390 rules (both 76, both, values differ 1, folded 5, same name for another check 3, in the deck, did not fire on its case 7, Magic only 93, KLayout only 205), 132 cases, 75 s
+sky130A: 390 rules (both 77, both, values differ 1, folded 5, same name for another check 3, in the deck, did not fire on its case 6, Magic only 93, KLayout only 205), 132 cases, 121 s
 GAPS OK sky130A
-gf180mcuD: 545 rules (both 105, both, values differ 7, folded 8, measured on other shapes 2, in the deck, did not fire on its case 3, Magic only 14, KLayout only 406), 69 cases, 42 s
+gf180mcuD: 546 rules (both 105, both, values differ 7, folded 8, measured on other shapes 2, in the deck, did not fire on its case 3, Magic only 14, KLayout only 407), 69 cases, 75 s
 GAPS OK gf180mcuD
-ihp-sg13g2: 362 rules (both 203, folded 12, same name for another check 1, in the deck, did not fire on its case 4, Magic only 12, KLayout only 130), 151 cases, 98 s
+ihp-sg13g2: 362 rules (both 203, folded 12, same name for another check 1, in the deck, did not fire on its case 4, Magic only 12, KLayout only 130), 151 cases, 177 s
 GAPS OK ihp-sg13g2
-ihp-sg13cmos5l: 282 rules (both 146, folded 10, same name for another check 1, in the deck, did not fire on its case 3, Magic only 8, KLayout only 114), 49 cases, 32 s
+ihp-sg13cmos5l: 282 rules (both 146, folded 10, same name for another check 1, in the deck, did not fire on its case 3, Magic only 8, KLayout only 114), 49 cases, 52 s
 GAPS OK ihp-sg13cmos5l
 ```
 
@@ -1641,8 +1662,8 @@ Parity means these come out of the PCells exactly as Magic has them:
   no labels at all (its Tcl has no `label` command); its fixed devices carry
   vendor texts on 34/0. The IHP PDKs write texts on datatype 25, pin shapes
   on datatype 2 for some devices, and device-name texts on 63/0.
-  `npn13g2l` and `npn13g2v` call `label E c +m2`, which Magic 8.3.681
-  rejects (`Unknown layer: +m2`), so they have no emitter label; `npn13g2`
+  `npn13g2l` and `npn13g2v` call `label E c +m2`, which Magic 8.3.681 and
+  8.3.706 reject (`Unknown layer: +m2`), so they have no emitter label; `npn13g2`
   loses its `+comment` text the same way.
 - Coordinates finer than 5 nm: four sky130A fixed devices
   (`pnp_05v5_W0p68L0p68`, `rf_test_coil1` to `3`) have shapes on 83/44 off
@@ -1952,9 +1973,9 @@ $ env KMP_JOB_KEEP=1 python3 -m klayout_magic_pcells lvs inv.gds --pdk sky130A -
 lvs: inv against inv in inv.spice (sky130A): netgen: Circuits match uniquely. The layout matches.
   Export/Magic does not read this layer: 1 item
 $ find /repo/out/docs2/cache-ex/jobs -maxdepth 3 -name 'tmp-*'
-/repo/out/docs2/cache-ex/jobs/sky130A/extract/tmp-2n7hg3t5
+/repo/out/docs2/cache-ex/jobs/sky130A/extract/tmp-rcmpug2h
 $ python3 -m klayout_magic_pcells cache prune --pdk sky130A
-removed /repo/out/docs2/cache-ex/jobs/sky130A/extract/tmp-2n7hg3t5
+removed /repo/out/docs2/cache-ex/jobs/sky130A/extract/tmp-rcmpug2h
 ...
 ```
 
@@ -1965,7 +1986,7 @@ no `tmp-*` directory.
 ## Stamps and audit
 
 Every variant carries two stamps of the form
-`kmp1;magic=8.3.681;tech=1.0.588-56-g026824c;pdk=sky130A;digest=<12 hex>`.
+`kmp1;magic=8.3.706;tech=1.0.588-62-g1689ac3;pdk=sky130A;digest=<12 hex>`.
 The digest is a SHA-256 over the PDK name, the Magic version, the PDK's
 commit, the tech version, the proc text, the tech file, the files of
 `libs.tech/magic` and the vendor files, the same inputs as the cache key, so
@@ -2539,15 +2560,15 @@ check (item 11) is its step 8 and the jobs step (item 12) its step 9:
     `scripts/in_image.sh 'python3 tests/jobs/run_jobs.py --pdk sky130A
     --out out/jobs/sky130A [--quick]'`, with `KMP_IMAGE_PDK` set to the
     PDK (`scripts/in_image.sh` sets the image's `PDK` variable from it).
-    In the last full run the full step took 454.6 s on sky130A,
-    306.2 s on gf180mcuD, 249.8 s on ihp-sg13g2 and 172.1 s on
-    ihp-sg13cmos5l, on 2 workers each, with the four PDKs running at the
-    same time (see [Last full run](#last-full-run)).
+    In the last full run the full step took 444.8 s on sky130A,
+    301.1 s on gf180mcuD, 298.4 s on ihp-sg13g2 and 218.8 s on
+    ihp-sg13cmos5l, on 2 workers each, while other runs went on beside
+    them (see [Last full run](#last-full-run)).
 
 Every generator of every PDK is in the sweep; the excluded helpers are listed
 in each report with the reason.
 
-A run of `scripts/test.sh` on 0.6.4's code, on 2026-11-30 in the
+A run of `scripts/test.sh` on 0.6.5's code, on 2026-12-07 in the
 image, ran the 410 unit tests, all of which passed but the two of
 `test_netgen.py` that need `KMP_NETGEN_EVIDENCE`, which were skipped; the
 gap table builder's 18 tests passed.
@@ -2585,21 +2606,31 @@ builds for this README printed, for example,
 
 ### Last full run
 
-The last full run was on 2026-11-24, on version 0.6.0's code before the
-changes listed below, with Magic 8.3.681 and KLayout 0.30.11 in the image
-listed under [Requirements](#requirements). Each PDK ran in its own
-container as
+The last full run was on 2026-12-07, on version 0.6.5's code, with Magic
+8.3.706, KLayout 0.30.14 and netgen 1.5.332 in the image listed under
+[Requirements](#requirements). Each PDK ran in its own container as
 `scripts/parity.sh --pdk <pdk> --jobs 2`, and the four containers ran at
-the same time on a machine with 6 CPUs, started within one minute of each
-other; `run_sweep.py --summary` then wrote the summary. It printed
-`PARITY PASS over 4 PDKs`: 10,399 of 10,399 points passed, the jobs step
-passed on every PDK, and every PDK's run exited 0. The whole run took 66
-minutes of wall time. The time given for each PDK below is that PDK's own
-run, measured while the other three ran beside it, so it can't be
-compared with version 0.5.0's full run, which ran the four PDKs one after
-another and took 79 minutes. Each PDK's run included the unit and backend
-tests, the manifest check and the jobs step, and checked DRC and the GDS
-census against the committed baselines.
+the same time on a machine with 6 CPUs, started together; they took 84
+minutes of wall time. All 10,399 points passed, and the jobs step passed
+on sky130A, ihp-sg13g2 and ihp-sg13cmos5l. On gf180mcuD the jobs step
+failed one check, the generated-layer baseline of `CO10_cont_on_gate`,
+which Magic 8.3.706 writes back differently (see the 0.6.5 changes
+below). With that baseline updated, gf180mcuD's full jobs step passed on
+its own, and gf180mcuD's full run, repeated on its own while
+`scripts/test.sh` and `scripts/gaps.sh --check` ran beside it, passed
+its 2,590 points and the jobs step. `run_sweep.py --summary` then
+printed `PARITY PASS over 4 PDKs`. The time given for each PDK below is
+that PDK's own run, measured while other runs went on beside it, so it
+can't be compared with version 0.5.0's full run, which ran the four PDKs
+one after another and took 79 minutes. Each PDK's run included the unit
+and backend tests, the manifest check and the jobs step, and checked DRC
+and the GDS census against the committed baselines.
+
+The full run before it, on 2026-11-24 on version 0.6.0's code before the
+changes listed below, with Magic 8.3.681 and KLayout 0.30.11 in the
+2026.08 image, ran the same way. It printed `PARITY PASS over 4 PDKs`:
+10,399 of 10,399 points passed, the jobs step passed on every PDK, and
+the four runs took 66 minutes of wall time.
 
 After that run, the code changed in these ways. Before the 0.6.0
 release:
@@ -2941,13 +2972,80 @@ the parity sweep and the gap tables don't use the dialog. These ran on
 The gap-table check, the jobs step and the quick parity run were not
 run again; their last runs are 0.6.3's, above.
 
+Version 0.6.5 moves to the 2026.11 release of the image,
+`hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`
+(Magic 8.3.706, KLayout 0.30.14, netgen 1.5.332, open_pdks 1689ac3f, and
+IHP-Open-PDK 63b8b4c4 with tech version 1.0.2 on both IHP PDKs), in
+`scripts/in_image.sh`, the screenshot scripts and the CI workflow. With
+it come these changes:
+
+- the manifests and `data/pdk-<pdk>.json` were rebuilt with
+  `scripts/manifest.sh` in the new image. The manifests changed only in
+  their stamps (Magic's version, the tech version, the PDK commit and the
+  digests), except on ihp-sg13cmos5l, where the defaults of `inductor2`
+  and `inductor3` draw TopMetal1's fill blockage on 126/23 in place of
+  67/23, after IHP corrected that layer's GDS number. IHP tech 1.0.2 adds
+  six DRC statements on both IHP PDKs, an `edge4way` for pSD.e and pSD.f
+  and five Cnt.a widths of tap and varactor contacts, so ihp-sg13g2 has
+  373 and ihp-sg13cmos5l 268; a unit test counts them;
+- the gap tables were rebuilt with `scripts/gaps.sh`. On sky130A, met1.7
+  is now "both", since Magic 8.3.706 reports it (see
+  [docs/upstream-issues.md](docs/upstream-issues.md#fixed-upstream)).
+  gf180mcuD has a new KLayout-only rule, DCF.1a, from the deck's fill
+  checks, which brings it to 546 rules. The IHP tables have the new
+  statements and the decks' new line numbers, and their counts are
+  unchanged;
+- the parity harness's DRC baselines of the defaults
+  (`tests/parity/baseline/<pdk>/drc-defaults.json`) were rewritten from a
+  quick run in the new image. On both IHP PDKs, Magic now reports Act.e on
+  the defaults of `nwell`, `hvnwell`, `subconn_guard` and
+  `hvsubconn_guard`, whose guard rings hold a hole in Activ, as KLayout
+  does; Magic 8.3.681 missed it. On ihp-sg13g2, Magic no longer reports
+  MIM.e on the defaults of `cap_cmim` and `cap_rfcmim`, where KLayout
+  reports nothing, and KLayout's maximal deck now reports Rhi.b on the
+  default `rhigh`, whose guard ring's pSD Magic draws as one shape with
+  the resistor's (entry 19 of
+  [docs/upstream-issues.md](docs/upstream-issues.md));
+- in the jobs step's port baselines, P7 names the PCell variants it finds
+  texts in, and a variant's name ends in a hash of its stamp, which
+  changes with every image. The step now writes that hash as `*`, in its
+  findings and in `tests/jobs/expected-<pdk>.json`;
+- the jobs step's generated-layer baseline of gf180mcuD's
+  `CO10_cont_on_gate`, a contact drawn on a gate, has no F3 item. Magic
+  8.3.681 wrote that cell's poly back with a hole under the contact, which
+  the check reported as F3; Magic 8.3.706, with the same tech file, writes
+  the poly whole;
+- netgen 1.5.332 lists, in its pin table, the pins of the nets it could
+  not pair. For a schematic pin whose name a layout pin also has, `lvs`
+  said that Magic had made no port of it; it now says that the layout's
+  pin is on a net that netgen could not pair (see [LVS with
+  netgen](#lvs-with-netgen));
+- the transcripts whose output the new image changes, in this README,
+  [guide.md](guide.md) and [docs/design-0.6.md](docs/design-0.6.md), were
+  run again in it, and the versions these files and `NOTICE` name were
+  updated; the guide's screenshots are still those of the 2026.08 image.
+  `grain.xml` and `__version__` say 0.6.5.
+
+The image also installs the asap7 and ics55 PDKs, which this version
+doesn't support: the default selection of PDKs leaves them out, and
+`doctor` names them when `KMP_PDKS` lists them. These ran on 0.6.5's code
+on 2026-12-07 and passed:
+
+- `scripts/test.sh`: 410 unit tests (2 skipped), the gap table builder's
+  18 tests, and the 96 backend tests on each PDK, with 3, 11, 8 and 10
+  skipped as written for another PDK;
+- `scripts/manifest.sh --check`: `MANIFEST OK`, `PDK DATA OK` and
+  `KLAYOUT DRC PROFILE OK` on all four PDKs;
+- `scripts/gaps.sh --check`: `GAPS OK` on all four PDKs;
+- the full parity run described at the start of this section.
+
 Version 0.5.0's full run, on 2026-11-23, passed the same 10,399 points.
 It had neither the jobs step nor the checks it tests. The sweep's counts
 below (path A, the edit points, the round trips and the notes) are the
 same as in that run.
 
-Path D, the real dialog under Xvfb, ran for 1,215.1 s on sky130A, 648.7 s
-on gf180mcuD, 603.0 s on ihp-sg13g2 and 445.5 s on ihp-sg13cmos5l,
+Path D, the real dialog under Xvfb, ran for 1,539.2 s on sky130A, 587.5 s
+on gf180mcuD, 754.2 s on ihp-sg13g2 and 519.4 s on ihp-sg13cmos5l,
 alongside paths A and B, and didn't have to start Magic again after an X
 error. Path D agreed with the PCells on every device point. Path A
 (`magic::gencell` with the typed values) applies to 4,991 of the 6,537
@@ -2989,9 +3087,9 @@ devices whose dialog has no widget beyond their parameters, where path A is
 also Magic's dialog with the value typed and Create pressed without
 Return.
 
-**sky130A** (`sky130_magic`): `PARITY PASS 3718/3718` in 3,607 s; 372 unit tests (2 skipped) and 95 backend tests (3 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1. 2,771 points that aren't edit points and 947 edit points.
+**sky130A** (`sky130_magic`): `PARITY PASS 3718/3718` in 4,714 s; 410 unit tests (2 skipped) and 96 backend tests (3 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1. 2,771 points that aren't edit points and 947 edit points.
 
-Jobs step: PASS, 1,816 checks passed and none failed, in 454.6 s on 2 workers, 902.9 s summed. GDS read-back: 60 device defaults measured, and the 7 that differ (the four `sky130_fd_pr__cap_vpp_*` devices, `sky130_fd_pr__diode_pd2nw_05v5_hvt` and `_lvt`, and `sky130_fd_pr__npn_11v0_W1p00L1p00`) are the ones the file lists. Gap table: `GAPS OK sky130A`, 398 rules and 130 cases.
+Jobs step: PASS, 1,834 checks passed and none failed, in 444.8 s on 2 workers, 883.9 s summed. GDS read-back: 60 device defaults measured, and the 7 that differ (the four `sky130_fd_pr__cap_vpp_*` devices, `sky130_fd_pr__diode_pd2nw_05v5_hvt` and `_lvt`, and `sky130_fd_pr__npn_11v0_W1p00L1p00`) are the ones the file lists. Gap table: `GAPS OK sky130A`, 390 rules and 132 cases.
 
 | Family | Points | Pass | Fail |
 |---|---|---|---|
@@ -3015,9 +3113,9 @@ Jobs step: PASS, 1,816 checks passed and none failed, in 454.6 s on 2 workers, 9
 - typed with no Return: 1857 points; other checked values than with Return on 286, other shapes on 7
 - 115 points where Create's own `_check` changes the dialog's form (40 of them not edit points)
 
-**gf180mcuD** (`gf180mcu_magic`): `PARITY PASS 2590/2590` in 2,199 s; 372 unit tests (2 skipped) and 95 backend tests (11 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: gf180mcu.drc with decks=all,-density, run_mode=deep, threads=1, variant=D. 1,753 points that aren't edit points and 837 edit points.
+**gf180mcuD** (`gf180mcu_magic`): `PARITY PASS 2590/2590` in 2,146 s (the repeated run); 410 unit tests (2 skipped) and 96 backend tests (11 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: gf180mcu.drc with decks=all,-density, run_mode=deep, threads=1, variant=D. 1,753 points that aren't edit points and 837 edit points.
 
-Jobs step: PASS, 1,279 checks passed and none failed, in 306.2 s on 2 workers, 608.1 s summed. GDS read-back: 50 device defaults measured, and the 10 that differ (`nfet_10v0_asym`, `pfet_10v0_asym`, `nwell`, `pvaractor_3p3`, `pvaractor_6p0`, and `rm1` to `rm5`) are the ones the file lists. Gap table: `GAPS OK gf180mcuD`, 568 rules and 69 cases.
+Jobs step: PASS, 1,279 checks passed and none failed, in 301.1 s on 2 workers, 598.1 s summed. GDS read-back: 50 device defaults measured, and the 10 that differ (`nfet_10v0_asym`, `pfet_10v0_asym`, `nwell`, `pvaractor_3p3`, `pvaractor_6p0`, and `rm1` to `rm5`) are the ones the file lists. Gap table: `GAPS OK gf180mcuD`, 546 rules and 69 cases.
 
 | Family | Points | Pass | Fail |
 |---|---|---|---|
@@ -3040,9 +3138,9 @@ Jobs step: PASS, 1,279 checks passed and none failed, in 306.2 s on 2 workers, 6
 - typed with no Return: 1064 points; other checked values than with Return on 210, other shapes on 5
 - 89 points where Create's own `_check` changes the dialog's form (23 of them not edit points)
 
-**ihp-sg13g2** (`sg13g2_magic`): `PARITY PASS 2249/2249` in 3,930 s; 372 unit tests (2 skipped) and 95 backend tests (8 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: run_drc.py --no_density --mp=1 --density_thr=1. 1,643 points that aren't edit points and 606 edit points.
+**ihp-sg13g2** (`sg13g2_magic`): `PARITY PASS 2249/2249` in 5,040 s; 410 unit tests (2 skipped) and 96 backend tests (8 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: run_drc.py --no_density --mp=1 --density_thr=1. 1,643 points that aren't edit points and 606 edit points.
 
-Jobs step: PASS, 1,944 checks passed and none failed, in 249.8 s on 2 workers, 496.4 s summed. GDS read-back: 39 device defaults measured, none differ. Gap table: `GAPS OK ihp-sg13g2`, 383 rules and 151 cases.
+Jobs step: PASS, 1,944 checks passed and none failed, in 298.4 s on 2 workers, 593.5 s summed. GDS read-back: 39 device defaults measured, none differ. Gap table: `GAPS OK ihp-sg13g2`, 362 rules and 151 cases.
 
 | Family | Points | Pass | Fail |
 |---|---|---|---|
@@ -3070,9 +3168,9 @@ Jobs step: PASS, 1,944 checks passed and none failed, in 249.8 s on 2 workers, 4
 - 2 points with no DRC because their cell is longer than 10 mm on a side (`rm6` and `rm7` at the maximum `val`)
 - 45 points where Create's own `_check` changes the dialog's form (17 of them not edit points)
 
-**ihp-sg13cmos5l** (`sg13cmos5l_magic`): `PARITY PASS 1842/1842` in 2,630 s; 372 unit tests (2 skipped) and 95 backend tests (10 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: run_drc.py --no_density --mp=1 --density_thr=1. 1,359 points that aren't edit points and 483 edit points.
+**ihp-sg13cmos5l** (`sg13cmos5l_magic`): `PARITY PASS 1842/1842` in 3,979 s; 410 unit tests (2 skipped) and 96 backend tests (10 skipped as not for this PDK) passing; manifest check passing; KLayout DRC: run_drc.py --no_density --mp=1 --density_thr=1. 1,359 points that aren't edit points and 483 edit points.
 
-Jobs step: PASS, 1,006 checks passed and none failed, in 172.1 s on 2 workers, 340.5 s summed. GDS read-back: 31 device defaults measured, and the 2 that differ (`nmoscl_2`, `nmoscl_4`) are the ones the file lists. Gap table: `GAPS OK ihp-sg13cmos5l`, 297 rules and 49 cases.
+Jobs step: PASS, 1,006 checks passed and none failed, in 218.8 s on 2 workers, 433.0 s summed. GDS read-back: 31 device defaults measured, and the 2 that differ (`nmoscl_2`, `nmoscl_4`) are the ones the file lists. Gap table: `GAPS OK ihp-sg13cmos5l`, 282 rules and 49 cases.
 
 | Family | Points | Pass | Fail |
 |---|---|---|---|
@@ -3231,11 +3329,11 @@ the drawn values:
 
 - The NODE elements of five sky130A vendor cells (see [Why Magic is the
   backend](#why-magic-is-the-backend)).
-- A label's font. KLayout 0.30.11's GDS reader keeps no font (every text
-  reads back with font -1) and its writer writes font 0, so a font other
-  than 0 in Magic's GDS could not reach the PCell. Magic wrote font 0 on
-  every text of every swept point; the harness compares the fonts of both
-  files from the raw records, so a change would show.
+- A label's font. KLayout's GDS reader (0.30.11 and 0.30.14) keeps no
+  font (every text reads back with font -1) and its writer writes font 0,
+  so a font other than 0 in Magic's GDS could not reach the PCell. Magic
+  wrote font 0 on every text of every swept point; the harness compares
+  the fonts of both files from the raw records, so a change would show.
 - A label's size in the GDS file, in its last bits: KLayout writes the
   8-byte real of a text's magnification from its own value, so on
   ihp-sg13g2 `schottky` Magic's `0x4059999999999998` (0.35) becomes
@@ -3310,8 +3408,8 @@ the drawn values:
 - A design saved as OASIS without the library keeps the labels' strings and
   positions but not their size or justification, and keeps one of two
   identical labels at one position (the vendor texts of gf180mcuD's npn
-  devices): KLayout 0.30.11's OASIS files don't hold them. The harness's OASIS
-  round trips compare labels that way.
+  devices): KLayout's OASIS files (0.30.11 and 0.30.14) don't hold them.
+  The harness's OASIS round trips compare labels that way.
 - The child Magic is told to die with the KLayout thread that started it
   (`PR_SET_PDEATHSIG`); KLayout calls produce on its main thread. Linux only.
 - A host layout whose database unit doesn't divide 5 nm rounds Magic's
@@ -3550,10 +3648,10 @@ installed files say about their licence, in the image listed under
 
 | PDK | The manifest's data comes from | Licence the PDK states |
 |---|---|---|
-| sky130A | `sky130A.tcl`, installed by open_pdks 026824c7, by Tim Edwards | none in `sky130A.tcl`; the install has no licence file; its Magic tech file `sky130A.tech` says it "may be distributed under the terms of the Apache 2.0 license agreement" |
-| gf180mcuD | `gf180mcuD.tcl`, installed by open_pdks 026824c7, by Tim Edwards | none: neither the Tcl file, nor the tech file (which says "Copyright (c) 2022 Efabless, Inc."), nor a licence file in the install |
+| sky130A | `sky130A.tcl`, installed by open_pdks 1689ac3f, by Tim Edwards | none in `sky130A.tcl`; the install has no licence file; its Magic tech file `sky130A.tech` says it "may be distributed under the terms of the Apache 2.0 license agreement" |
+| gf180mcuD | `gf180mcuD.tcl`, installed by open_pdks 1689ac3f, by Tim Edwards | none: neither the Tcl file, nor the tech file (which says "Copyright (c) 2022 Efabless, Inc."), nor a licence file in the install |
 | ihp-sg13g2 | `ihp-sg13g2.tcl` and the `ihp-sg13g2-*.tcl` files it sources | Apache-2.0: every Tcl file but `read_sram_gds.tcl` carries the header "Copyright 2025 IHP PDK Authors, Licensed under the Apache License, Version 2.0"; the install has no top-level licence file |
-| ihp-sg13cmos5l | `ihp-sg13cmos5l.tcl` and its `ihp-sg13cmos5l-*.tcl` files | Apache-2.0: the same header with "Copyright 2026 IHP PDK Authors" (again not on `read_sram_gds.tcl`), and the Apache-2.0 text as `LICENSE` at the top of the install |
+| ihp-sg13cmos5l | `ihp-sg13cmos5l.tcl` and its `ihp-sg13cmos5l-*.tcl` files | Apache-2.0: the same header with "Copyright 2026 IHP PDK Authors" (again not on `read_sram_gds.tcl`); the install in the 2026.11 image has no top-level licence file, and the one in the 2026.08 image had the Apache-2.0 text as `LICENSE` at its top |
 
 The same folder holds four more data files per PDK, added in version 0.6
 and made from the same PDK installs:

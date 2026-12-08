@@ -744,6 +744,13 @@ def _reason(summary):
     return re.sub(r"/\S+", "<path>", summary or "")
 
 
+def _cell(name):
+    """A cell name without the hash of a PCell variant's ``__kmp_`` name.
+    The hash covers the variant's "Created with" stamp, which names the
+    Magic, the tech file and the PDK, so it changes with every image."""
+    return re.sub(r"__kmp_[0-9a-f]{8}", "__kmp_*", name or "")
+
+
 def run_layers(u, case, layout, path):
     """layers and ports findings, normalised for the baseline."""
     from klayout_magic_pcells import layercheck, portcheck
@@ -769,7 +776,7 @@ def run_layers(u, case, layout, path):
                                  {"magic": magic, "file": path})
         o = u.timed("ports", name, task.wait)
         rec["ports"] = {"status": o.status,
-                        "findings": sorted([f["check"], f["cell"], f["layer"]] + _box4(f["box"])
+                        "findings": sorted([f["check"], _cell(f["cell"]), f["layer"]] + _box4(f["box"])
                                            for f in o.findings.get("ports", [])),
                         "magic_ports": sorted(getattr(o, "magic_ports", None) or []) if magic else None}
         if o.status == 2:
@@ -1120,7 +1127,8 @@ def compare_baseline(pdk, layers, cases, quick, update, section):
         doc = {"schema": 1, "pdk": pdk,
                "comment": "Findings of the plugin's layers and ports checks on the case suite, per case "
                           "(F1 to F5 as [layer, l, b, r, t, information], boxes in um; ports as [check, cell, "
-                          "layer, l, b, r, t]). Written by tests/jobs/run_jobs.py --update-baseline "
+                          "layer, l, b, r, t], with the hash of a PCell variant's __kmp_ name written as *). "
+                          "Written by tests/jobs/run_jobs.py --update-baseline "
                           "(run_sweep.py --update-baseline). The negative controls' F1 to F4 lists are "
                           "asserted empty in code, and the GAPS F1 positives, the cells Magic reads nothing "
                           "in and cases.json's expect.ports are asserted there too; a case that fails one "

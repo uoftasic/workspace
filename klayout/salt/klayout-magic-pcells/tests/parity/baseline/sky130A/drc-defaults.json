@@ -1,9 +1,9 @@
 {
  "comment": "Rule IDs that each tool reports on each device's default point (Magic drc(full) with catchup; KLayout: sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1). Written by run_sweep.py --update-baseline.",
- "magic": "8.3.681",
- "tech": "1.0.588-56-g026824c",
- "open_pdks": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
- "klayout": "0.30.11",
+ "magic": "8.3.706",
+ "tech": "1.0.588-62-g1689ac3",
+ "open_pdks": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+ "klayout": "0.30.14",
  "devices": {
   "deep_nwell": {
    "klayout": [

@@ -3,18 +3,18 @@
  "pdk": "ihp-sg13cmos5l",
  "namespace": "sg13cmos5l",
  "built_with": {
-  "magic": "8.3.681",
-  "magic_banner": "Version 8.3 revision 681.  Compiled on Tue Aug 25 11:50:23 AM CEST 2026.",
-  "tech": "1.0.0",
+  "magic": "8.3.706",
+  "magic_banner": "Version 8.3 revision 706.  Compiled on Mon Nov 23 04:18:12 PM CET 2026.",
+  "tech": "1.0.2",
   "tech_name": "ihp-sg13cmos5l",
   "tcl": "8.6.14",
   "open_pdks": "",
-  "pdk_commit": "ff32f48c786afce89683767b120ac48adc76002b",
-  "klayout_module": "0.30.11"
+  "pdk_commit": "63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5",
+  "klayout_module": "0.30.14"
  },
  "defaults_digest": "5b61422c9fdf9899abcbfecb255ea99e4db5efc77d94fbd871410b3527038c14",
- "code_digest": "6c37ed14664924e4d0850597a69e92032056534af73a3a14d4f58036a1ab60df",
- "techfile_digest": "c7d8b4b716f5602e20905a1250a2d7d924fc8aff0a10a9b910535a6eb46c6404",
+ "code_digest": "c96f373102c6e7ee5392439148fd161453bfeed1a640b54c2241a4c0f0e938dd",
+ "techfile_digest": "99facdae5b37b587a40324e47f661851c3e8647566bf98848cf3a2c2019607e7",
  "counts": {
   "draw_proc_definitions_in_source": 47,
   "duplicate_draw_definitions": [],
@@ -3993,9 +3993,9 @@
      "50/23",
      "50/25",
      "63/0",
-     "67/23",
      "125/0",
      "126/0",
+     "126/23",
      "148/0"
     ],
     "texts": [
@@ -4277,10 +4277,10 @@
      "50/23",
      "50/25",
      "63/0",
-     "67/23",
      "125/0",
      "126/0",
      "126/2",
+     "126/23",
      "126/25",
      "148/0"
     ],

@@ -685,6 +685,7 @@ class Task:
                           db.DBox(x - 0.05, y - 0.05, x + 0.05, y + 0.05), text)
         top_ext = ext.cells.get(lay_cell)
         said_no_pins = False
+        lay_pins = {lp for lp, _sp in c.pin_pairs() if lp not in (netgen.NO_PIN, netgen.NO_PINS)}
         for lp, sp in c.pin_pairs():
             if lp == netgen.NO_PINS:
                 if not said_no_pins:
@@ -712,7 +713,18 @@ class Task:
             elif lp == netgen.NO_PIN and sp not in (netgen.NO_PIN, netgen.NO_PINS):
                 node = top_ext.nodes.get(sp) if top_ext else None
                 text = "schematic pin %s has no pin in the layout" % sp
-                if node is not None and node.point is not None:
+                if sp in lay_pins:
+                    # netgen 1.5.332 lists the pins of nets it could not pair: the
+                    # layout has a pin of that name, on a net that differs.
+                    port = top_ext.port(sp) if top_ext else None
+                    text = ("schematic pin %s has no partner among the layout's pins; the layout's "
+                            "pin %s is on a net that netgen could not pair with the schematic's" % (sp, sp))
+                    shape = None
+                    if port is not None:
+                        l, b, rr, t = ext.box_um(port.box)
+                        shape = db.DBox(l, b, max(rr, l + 0.01), max(t, b + 0.01))
+                    self._add(rdb, findings, CAT_PINS, self._kl_name(lay_cell), shape, text)
+                elif node is not None and node.point is not None:
                     text += ("; the layout has a net %s, but Magic made no port of it (a text on a "
                              "port layer, over a pin box, makes one)" % sp)
                     x, y = ext.um(node.x), ext.um(node.y)

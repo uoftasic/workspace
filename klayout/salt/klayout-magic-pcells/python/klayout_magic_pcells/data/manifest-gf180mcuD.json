@@ -3,18 +3,18 @@
  "pdk": "gf180mcuD",
  "namespace": "gf180mcu",
  "built_with": {
-  "magic": "8.3.681",
-  "magic_banner": "Version 8.3 revision 681.  Compiled on Tue Aug 25 11:50:23 AM CEST 2026.",
-  "tech": "1.0.588-56-g026824c",
+  "magic": "8.3.706",
+  "magic_banner": "Version 8.3 revision 706.  Compiled on Mon Nov 23 04:18:12 PM CET 2026.",
+  "tech": "1.0.588-62-g1689ac3",
   "tech_name": "gf180mcuD",
   "tcl": "8.6.14",
-  "open_pdks": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
-  "pdk_commit": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
-  "klayout_module": "0.30.11"
+  "open_pdks": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+  "pdk_commit": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+  "klayout_module": "0.30.14"
  },
  "defaults_digest": "3ed5994256f456716f8e51878037a00227805efd40725dd8b0530c1e8bf3b7be",
- "code_digest": "32ae3cfbf765f955776e52cb20755c2b0e7a5470ce7b1daec5c606ec9b92d39b",
- "techfile_digest": "c3028c24a4264987d97727bb06987d6b85783cbac5d5722ce540a5f3b9de202a",
+ "code_digest": "7eb1b59f3889cc38c158c63984e07bee23c2c6719c57969e49c5c0467084fff1",
+ "techfile_digest": "3393fd8c487b80926d0a0235694a3523df8a8d88614c773b814a02d8f2070a25",
  "counts": {
   "draw_proc_definitions_in_source": 64,
   "duplicate_draw_definitions": [],
