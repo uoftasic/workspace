@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
-# First-run check: tools, SKY130 PDK, and course-module helpers. Run inside the container.
+# First-run check: tools, a PDK, and course-module helpers. Run inside the container.
+#
+#   scripts/smoke_test.sh          checks sky130A, the PDK the courses use
+#   scripts/smoke_test.sh asap7    checks another PDK in /foss/pdks
 set -euo pipefail
+
+SMOKE_PDK="${1:-sky130A}"
+case "${SMOKE_PDK}" in
+  [!A-Za-z0-9]* | *[!A-Za-z0-9._-]*)
+    echo "Usage: $0 [PDK]   (a folder in ${PDK_ROOT:-/foss/pdks}; default sky130A)" >&2
+    exit 2 ;;
+esac
 
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)/.."
 REPO_ROOT="$(cd "${REPO_ROOT}" && pwd)"
@@ -23,11 +33,12 @@ INHERITED_KMP_PDKS="${KMP_PDKS:-unset}"
 INHERITED_KMP_DRC_MODE="${KMP_DRC_MODE:-unset}"
 INHERITED_ASIC_EDU_PDK="${ASIC_EDU_PDK:-}"
 
-# The checks below are for sky130A, the PDK the courses use. ASIC_EDU_PDK picks
-# the PDK that .designinit loads, and a terminal that the VS Code extension
-# opened for another PDK has it set, so set it to sky130A here. The caller's
-# shell keeps its own value.
-export ASIC_EDU_PDK=sky130A
+# The checks below are for SMOKE_PDK: sky130A, the PDK the courses use, unless
+# the first argument names another. ASIC_EDU_PDK picks the PDK that
+# .designinit loads, and a terminal that the VS Code extension opened for
+# another PDK has it set, so set it here. The caller's shell keeps its own
+# value.
+export ASIC_EDU_PDK="${SMOKE_PDK}"
 
 # shellcheck source=/dev/null
 [ -f "${REPO_ROOT}/common/.designinit" ] && . "${REPO_ROOT}/common/.designinit"
@@ -44,6 +55,13 @@ check() {
 
 echo "=== ASIC-EDU workspace smoke test ==="
 check ngspice
+# ngspice's banner opens with a row of asterisks and puts the version on the
+# SECOND line, so "head -1" printed a bare ****** - which, in the first command
+# a student ever runs, reads like something went wrong.
+if ngspice -v >/dev/null 2>&1; then
+  ver=$(ngspice -v 2>/dev/null | grep -m1 -oE 'ngspice-[0-9][0-9.]*' || true)
+  echo "    ${ver:-ngspice (version not reported)}"
+fi
 check xschem
 check magic
 check netgen
@@ -58,30 +76,68 @@ check klayout
 # not $PDK — so ngspice and KLayout can be reading IHP setup while this script
 # cheerfully reports sky130A. That is a false pass in the one check that is
 # supposed to gate the whole workbench.
-if [ ! -d "${PDK_ROOT:-/foss/pdks}/sky130A" ]; then
-  echo "FAIL  sky130A not present at ${PDK_ROOT:-/foss/pdks}/sky130A"
+if [ ! -d "${PDK_ROOT:-/foss/pdks}/${SMOKE_PDK}" ]; then
+  echo "FAIL  ${SMOKE_PDK} not present at ${PDK_ROOT:-/foss/pdks}/${SMOKE_PDK}"
   fail=1
-elif [ "${PDK:-}" != "sky130A" ]; then
-  echo "FAIL  PDK is '${PDK:-unset}', not sky130A — run: . ${DESIGNS:-/foss/designs}/.designinit"
+elif [ "${PDK:-}" != "${SMOKE_PDK}" ]; then
+  echo "FAIL  PDK is '${PDK:-unset}', not ${SMOKE_PDK} — run: . ${DESIGNS:-/foss/designs}/.designinit"
   fail=1
-elif [ "${PDKPATH:-}" != "${PDK_ROOT:-/foss/pdks}/sky130A" ]; then
+elif [ "${PDKPATH:-}" != "${PDK_ROOT:-/foss/pdks}/${SMOKE_PDK}" ]; then
   # This is the failure mode that used to slip through: $PDK says sky130A while
   # the derived paths still point at whichever PDK the image booted on.
-  echo "FAIL  PDKPATH is '${PDKPATH:-unset}', not ${PDK_ROOT:-/foss/pdks}/sky130A"
+  echo "FAIL  PDKPATH is '${PDKPATH:-unset}', not ${PDK_ROOT:-/foss/pdks}/${SMOKE_PDK}"
   echo "      run: . ${DESIGNS:-/foss/designs}/.designinit"
   fail=1
 else
-  echo "OK  PDK sky130A at ${PDKPATH}"
+  echo "OK  PDK ${SMOKE_PDK} at ${PDKPATH}"
+  # ics55 has no SPICE models, and the image's switcher unsets
+  # SPICE_USERINIT_DIR for it.
   for v in SPICE_USERINIT_DIR KLAYOUT_PATH; do
     case "${!v:-}" in
-      *sky130A*) : ;;
-      "")        echo "WARN  ${v} is unset" ;;
-      *)         echo "WARN  ${v} does not mention sky130A: ${!v}" ;;
+      *"${SMOKE_PDK}"*) : ;;
+      "") if [ "${v}" = KLAYOUT_PATH ] || [ -d "${PDKPATH}/libs.tech/ngspice" ]; then
+            echo "WARN  ${v} is unset"
+          fi ;;
+      *)  echo "WARN  ${v} does not mention ${SMOKE_PDK}: ${!v}" ;;
     esac
   done
+  if [ -n "${STD_CELL_LIBRARY:-}" ] && [ -d "${PDKPATH}/libs.ref/${STD_CELL_LIBRARY}" ]; then
+    echo "OK  standard cells ${STD_CELL_LIBRARY}"
+  else
+    echo "FAIL  STD_CELL_LIBRARY is '${STD_CELL_LIBRARY:-unset}', which is not a folder in ${PDKPATH}/libs.ref"
+    fail=1
+  fi
+  # What the PDK has for each tool. asap7 and ics55, new in the 2026.11 image,
+  # have no Magic or netgen setup, and ics55 has no SPICE models at all. An
+  # INFO line is a fact about the PDK, not a fault in the workspace.
+  if [ -d "${PDKPATH}/libs.tech/ngspice" ]; then
+    echo "OK  ngspice models of ${SMOKE_PDK}"
+  else
+    echo "INFO  ${SMOKE_PDK} has no SPICE models, so there is nothing to simulate with ngspice"
+  fi
+  if [ -f "${PDKPATH}/libs.tech/xschem/xschemrc" ]; then
+    echo "OK  XSchem symbols of ${SMOKE_PDK}"
+  else
+    echo "INFO  ${SMOKE_PDK} has no XSchem symbols"
+  fi
+  if [ -f "${PDKPATH}/libs.tech/magic/${SMOKE_PDK}.magicrc" ]; then
+    echo "OK  Magic technology ${SMOKE_PDK}"
+  else
+    echo "INFO  ${SMOKE_PDK} has no Magic technology; use KLayout for its layout, DRC and LVS"
+  fi
+  if [ -d "${PDKPATH}/libs.tech/netgen" ]; then
+    echo "OK  netgen setup of ${SMOKE_PDK}"
+  else
+    echo "INFO  ${SMOKE_PDK} has no netgen setup"
+  fi
   # Now report on the shell that called us, which we deliberately snapshotted
   # before sourcing anything.
-  if [ "${INHERITED_PDK}" != "sky130A" ] && [ -n "${INHERITED_ASIC_EDU_PDK}" ] &&
+  if [ "${SMOKE_PDK}" != "sky130A" ]; then
+    if [ "${INHERITED_PDK}" != "${SMOKE_PDK}" ]; then
+      echo "INFO  your shell is on PDK '${INHERITED_PDK}'. To put it on ${SMOKE_PDK}, run:"
+      echo "        export ASIC_EDU_PDK=${SMOKE_PDK}; . ${DESIGNS}/.designinit"
+    fi
+  elif [ "${INHERITED_PDK}" != "sky130A" ] && [ -n "${INHERITED_ASIC_EDU_PDK}" ] &&
      [ "${INHERITED_ASIC_EDU_PDK}" != "sky130A" ]; then
     echo "WARN  your shell is on PDK '${INHERITED_PDK}' and has ASIC_EDU_PDK='${INHERITED_ASIC_EDU_PDK}'."
     echo "      The VS Code extension sets ASIC_EDU_PDK to the PDK picked in its PDK"
@@ -98,34 +154,48 @@ else
   fi
 fi
 
-# ngspice's banner opens with a row of asterisks and puts the version on the
-# SECOND line, so "head -1" printed a bare ****** - which, in the first command
-# a student ever runs, reads like something went wrong.
-if ngspice -v >/dev/null 2>&1; then
-  ver=$(ngspice -v 2>/dev/null | grep -m1 -oE 'ngspice-[0-9][0-9.]*' || true)
-  echo "    ${ver:-ngspice (version not reported)}"
-fi
-
-# KLayout with the klayout-magic-pcells plugin, which common/.designinit puts
-# on KLAYOUT_PATH. A hidden KLayout runs scripts/klayout_check.py, which prints
-# what KLayout loaded and builds one PCell. Then the plugin's own doctor starts
-# Magic for sky130A and checks the running Magic against the device list the
-# plugin ships. The two take 5 to 10 s, most of it KLayout starting.
+# KLayout. A hidden KLayout runs scripts/klayout_check.py, which prints the
+# technologies and libraries KLayout loaded and the entries of the Magic menu.
+# The technology to look for is the one the PDK's .lyt file names (sg13g2 for
+# ihp-sg13g2, gf180mcu for gf180mcuD).
+#
+# For the four PDKs that klayout-magic-pcells supports, common/.designinit puts
+# the plugin on KLAYOUT_PATH. The script then builds one NMOS PCell from the
+# plugin's library, and the plugin's own doctor starts Magic for the PDK and
+# checks the running Magic against the device list the plugin ships. The two
+# take 5 to 10 s, most of it KLayout starting. .designinit leaves the plugin
+# out for any other PDK, such as asap7 and ics55, which have no Magic
+# technology, so for those there is nothing more to check.
 echo "--- KLayout ---"
 plugin_dir="${REPO_ROOT}/klayout/salt/klayout-magic-pcells"
 plugin_tag="$(awk '$1 == "tag" { print $2 }' "${REPO_ROOT}/klayout/PLUGIN_VERSION" 2>/dev/null || true)"
+kl_tech="$(sed -n 's:.*<name>\(.*\)</name>.*:\1:p' "${PDKPATH:-}"/libs.tech/klayout/tech/*.lyt 2>/dev/null | head -1 || true)"
+case "${SMOKE_PDK}" in
+  sky130A) kmp_lib=sky130_magic; kmp_cell=sky130_fd_pr__nfet_01v8 ;;
+  gf180mcuD) kmp_lib=gf180mcu_magic; kmp_cell=nfet_03v3 ;;
+  ihp-sg13g2) kmp_lib=sg13g2_magic; kmp_cell=sg13_lv_nmos ;;
+  ihp-sg13cmos5l) kmp_lib=sg13cmos5l_magic; kmp_cell=sg13_lv_nmos ;;
+  *) kmp_lib=""; kmp_cell="" ;;
+esac
 if command -v klayout >/dev/null 2>&1; then
-  kl_out="$(QT_QPA_PLATFORM=offscreen klayout -z -nc -r "${REPO_ROOT}/scripts/klayout_check.py" 2>&1 || true)"
-  if grep -qx 'TECH sky130A' <<<"${kl_out}"; then
-    echo "OK  KLayout technology sky130A"
+  kl_out="$(SMOKE_KMP_LIB="${kmp_lib}" SMOKE_KMP_CELL="${kmp_cell}" \
+    QT_QPA_PLATFORM=offscreen klayout -z -nc -r "${REPO_ROOT}/scripts/klayout_check.py" 2>&1 || true)"
+  if [ -n "${kl_tech}" ] && grep -qxF "TECH ${kl_tech}" <<<"${kl_out}"; then
+    echo "OK  KLayout technology ${kl_tech}"
   else
-    echo "FAIL  KLayout has no sky130A technology (KLAYOUT_PATH is '${KLAYOUT_PATH:-unset}')"
+    echo "FAIL  KLayout has no ${kl_tech:-${SMOKE_PDK}} technology (KLAYOUT_PATH is '${KLAYOUT_PATH:-unset}')"
     echo "      run: . ${DESIGNS}/.designinit"
     grep -v -e '^TECH' -e '^LIB' -e '^Loaded sky130' <<<"${kl_out}" | tail -5 | sed 's/^/      /' || true
     fail=1
   fi
-  if ! grep -qx 'LIB sky130_magic' <<<"${kl_out}"; then
-    echo "FAIL  KLayout has no sky130_magic library (klayout-magic-pcells)"
+
+  if [ -z "${kmp_lib}" ]; then
+    echo "INFO  klayout-magic-pcells doesn't support ${SMOKE_PDK}, so KLayout has no Magic menu for it"
+    if grep -q '^MENU ' <<<"${kl_out}"; then
+      echo "WARN  KLayout loaded klayout-magic-pcells anyway (KLAYOUT_PATH is '${KLAYOUT_PATH:-unset}')"
+    fi
+  elif ! grep -qxF "LIB ${kmp_lib}" <<<"${kl_out}"; then
+    echo "FAIL  KLayout has no ${kmp_lib} library (klayout-magic-pcells)"
     if [ ! -f "${plugin_dir}/grain.xml" ]; then
       echo "      ${plugin_dir} is missing: run git pull in the workspace"
     else
@@ -138,46 +208,48 @@ if command -v klayout >/dev/null 2>&1; then
     fi
     fail=1
   else
-    echo "OK  KLayout library sky130_magic (klayout-magic-pcells ${plugin_tag:-of unknown version})"
+    echo "OK  KLayout library ${kmp_lib} (klayout-magic-pcells ${plugin_tag:-of unknown version})"
     if grep -q '^MENUITEM Run Magic DRC' <<<"${kl_out}"; then
       echo "OK  KLayout Magic menu ($(grep -c '^MENUITEM ' <<<"${kl_out}") entries)"
     else
       echo "FAIL  KLayout has no Magic menu (KMP_MENU is '${KMP_MENU:-unset}'; KMP_MENU=0 leaves the menu out)"
       fail=1
     fi
-    if grep -q '^PCELL sky130_fd_pr__nfet_01v8 ' <<<"${kl_out}"; then
-      echo "OK  Magic built a sky130_fd_pr__nfet_01v8 for KLayout"
+    if grep -q "^PCELL ${kmp_cell} " <<<"${kl_out}"; then
+      echo "OK  Magic built a ${kmp_cell} for KLayout"
     else
-      echo "FAIL  sky130_magic could not build sky130_fd_pr__nfet_01v8"
+      echo "FAIL  ${kmp_lib} could not build ${kmp_cell}"
       grep -v -e '^TECH' -e '^LIB' -e '^MENU' -e '^Loaded sky130' <<<"${kl_out}" | tail -5 | sed 's/^/      /' || true
       fail=1
     fi
   fi
 
-  if doctor_out="$(PYTHONPATH="${plugin_dir}/python${PYTHONPATH:+:${PYTHONPATH}}" \
-      python3 -m klayout_magic_pcells doctor 2>&1)"; then
-    echo "OK  klayout-magic-pcells doctor"
-  else
-    echo "FAIL  klayout-magic-pcells doctor. Its findings:"
-    grep -E 'PROBLEM|MISMATCH|MISSING|ERROR|error' <<<"${doctor_out}" | sed 's/^/      /' ||
-      tail -5 <<<"${doctor_out}" | sed 's/^/      /'
-    echo "      For the whole report, run: PYTHONPATH=${plugin_dir}/python python3 -m klayout_magic_pcells doctor"
-    fail=1
+  if [ -n "${kmp_lib}" ]; then
+    if doctor_out="$(PYTHONPATH="${plugin_dir}/python${PYTHONPATH:+:${PYTHONPATH}}" \
+        python3 -m klayout_magic_pcells doctor 2>&1)"; then
+      echo "OK  klayout-magic-pcells doctor"
+    else
+      echo "FAIL  klayout-magic-pcells doctor. Its findings:"
+      grep -E 'PROBLEM|MISMATCH|MISSING|ERROR|error' <<<"${doctor_out}" | sed 's/^/      /' ||
+        tail -5 <<<"${doctor_out}" | sed 's/^/      /'
+      echo "      For the whole report, run: PYTHONPATH=${plugin_dir}/python python3 -m klayout_magic_pcells doctor"
+      fail=1
+    fi
   fi
 
-  # Check the caller's own terminal too, but only when its PDK is sky130A. If
-  # it is not, the PDK block above has already warned, and the same fix covers
-  # KLayout.
-  if [ "${INHERITED_PDK}" = "sky130A" ]; then
+  # Check the caller's own terminal too, but only when it is on the PDK
+  # checked here and the plugin supports that PDK. If it is on another PDK,
+  # the PDK block above has already said so, and the same fix covers KLayout.
+  if [ -n "${kmp_lib}" ] && [ "${INHERITED_PDK}" = "${SMOKE_PDK}" ]; then
     case ":${INHERITED_KLAYOUT_PATH}:" in
       *":${DESIGNS}/klayout:"*) ;;
       *) echo "WARN  your shell's KLAYOUT_PATH does not include ${DESIGNS}/klayout, so a"
-         echo "      KLayout started from it has no sky130_magic library and no Magic menu."
+         echo "      KLayout started from it has no ${kmp_lib} library and no Magic menu."
          echo "      Running sak-pdk-script.sh resets KLAYOUT_PATH. Open a new terminal, or run:"
          echo "        . ${DESIGNS}/.designinit" ;;
     esac
-    if [ "${INHERITED_KMP_PDKS}" != "sky130A" ]; then
-      echo "WARN  KMP_PDKS is '${INHERITED_KMP_PDKS}' in your shell, not sky130A; .designinit sets it"
+    if [ "${INHERITED_KMP_PDKS}" != "${SMOKE_PDK}" ]; then
+      echo "WARN  KMP_PDKS is '${INHERITED_KMP_PDKS}' in your shell, not ${SMOKE_PDK}; .designinit sets it"
     fi
     if [ "${INHERITED_KMP_DRC_MODE}" != "flat" ]; then
       echo "WARN  KMP_DRC_MODE is '${INHERITED_KMP_DRC_MODE}' in your shell, not flat. AD104-K's"
