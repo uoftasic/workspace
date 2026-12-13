@@ -31,7 +31,8 @@ ctr_exec() {
 # ctr_exec_root CMD...: run CMD as root in the container. Inside the container
 # this needs sudo without a password. The designer user of
 # hpretl/iic-osic-tools-devcontainer:2026.08 doesn't have that, so there the
-# function skips CMD and returns 1.
+# function skips CMD and returns 1. On 2026.11 the designer user has it, so
+# CMD runs.
 ctr_exec_root() {
   if [ "${IN_CONTAINER}" = 1 ]; then
     sudo -n true 2>/dev/null || return 1

@@ -1,26 +1,33 @@
 # Upstream issues
 
 This page lists problems in the PDKs' Magic tech files, in their KLayout DRC
-decks and in Magic itself. None of the 18 issues below has been filed yet.
-They were found for version 0.6.1, when the rows of the [gap
+decks and in Magic itself. None of the 19 issues below has been filed yet.
+Entries 1 to 18 were found for version 0.6.1, when the rows of the [gap
 tables](gaps/README.md) on which Magic and KLayout disagreed were checked
 against the foundries' published rules: SkyWater's rule pages in
 google/skywater-pdk at commit 7198cf6, GF's design rules in
 google/gf180mcu-pdk at commit de3240d, Rev. 0.4 of IHP's SG13G2 Layout Rules
 and Rev. 0.1 of IHP's SG13CMOS5L Layout Rules. Each entry gives the rule,
 the manual's value against the tool's where the two differ, the upstream
-file and line, and what goes wrong. Every entry has a drafted issue with a
-small repro; the drafts and their repros are not in this repository.
+file and line, and what goes wrong. Each of entries 1 to 18 has a drafted
+issue with a small repro; the drafts and their repros are not in this
+repository. Entry 19 was found for version 0.6.5, when the parity
+harness's DRC baseline changed with the move to the 2026.11 image, and has
+no draft yet.
 
-The problems were seen with Magic 8.3.681 and KLayout 0.30.11 in the pinned
-image (`hpretl/iic-osic-tools:2026.08`, with open_pdks 026824c7). No newer
-Magic was run. The Magic cases for the IHP PDKs were also run with the tech
+Entries 1 to 18 were seen with Magic 8.3.681 and KLayout 0.30.11 in the
+image that versions 0.6.1 to 0.6.4 pinned (`hpretl/iic-osic-tools:2026.08`,
+with open_pdks 026824c7). Version 0.6.5 pins the 2026.11 image (Magic
+8.3.706, KLayout 0.30.14, open_pdks 1689ac3f, IHP-Open-PDK 63b8b4c4), where
+entry 19 was found. Entries 1 to 18 were not run again there; the gap
+tables, which were rebuilt in that image, still show the rows that those
+entries cite as they were. The Magic cases for the IHP PDKs were also run with the tech
 files at IHP-Open-PDK e73adb4, with the same results as with the image's
 copies. Each entry was checked against one of the upstream commits below,
 and its line numbers and links are for that commit; if a branch has moved by
 the time an issue is filed, the lines need checking again. The Magic line
 numbers in the gap tables are not the ones given here: open_pdks 026824c7
-installs one `sky130A.tech` and one `gf180mcuD.tech`, and in open-pdks the
+and 1689ac3f install one `sky130A.tech` and one `gf180mcuD.tech`, and in open-pdks the
 Magic tech files were split into `-drc`, `-cifout` and `-cifin` files on
 2026-11-04 (bb8c82e).
 
@@ -512,6 +519,46 @@ The Seal.f rows of the [ihp-sg13g2](gaps/ihp-sg13g2.md#other-layers) and
 [ihp-sg13cmos5l](gaps/ihp-sg13cmos5l.md#other-layers) gap tables note that
 pSD is not in the layout rules' Seal.f list.
 
+### 19. sg13g2 KLayout maximal deck: Rhi.b flags Magic's `rhigh` with its default guard ring
+
+Kind: question. Status: not filed and not drafted. Found for version 0.6.5.
+
+The maximal deck's Rhi.b message reads "pSD and nSD are identical (nSD:drawing
+is only permitted within Rhigh resistors. Apart from that, nSD is generated
+automatically (see section 4.2).)". Until
+[4ce827f](https://github.com/IHP-GmbH/IHP-Open-PDK/commit/4ce827f30d04a633b363d88fddeb53a657eee75d)
+(2026-09-29) the deck computed only nSD minus pSD, so pSD that extended past
+the nSD of a resistor passed. Since that commit it builds both differences
+and flags the one whose edges coincide with the Rhigh recognition layer:
+[sg13g2_maximal.drc#L1563](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc#L1563),
+[#L1671](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc#L1671),
+[#L1829](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc#L1829),
+[#L1870](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc#L1870)
+and
+[#L2629-L2631](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc#L2629-L2631).
+
+Magic's `rhigh` has a substrate guard ring by default (`guard 1`), and
+Magic writes the ring's pSD and the resistor's pSD as one shape. In the
+default device, pSD (14/0) is a box from −0.99 to 0.99 µm by −2.17 to
+2.17 µm and nSD (7/0) a box from −0.43 to 0.43 µm by −1.61 to 1.61 µm, and
+the deck reports Rhi.b on the ring of pSD between the two. With `guard 0`
+it reports no Rhi.b. IHP's own `rhigh` PCell has no guard ring and draws
+pSD and nSD as the same rectangle (`rhigh_code.py`, lines 276 and 277). The
+question is whether pSD that belongs to a guard ring and touches the
+resistor's pSD breaks Rhi.b, in which case Magic's generator would have to
+keep the two apart, or whether the deck should compare pSD and nSD over the
+resistor only. `sg13cmos5l_maximal.drc` still has the old lines
+([#L1538](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13cmos5l/libs.tech/klayout/tech/drc/rule_decks/sg13cmos5l_maximal.drc#L1538),
+[#L1621](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5/ihp-sg13cmos5l/libs.tech/klayout/tech/drc/rule_decks/sg13cmos5l_maximal.drc#L1621)),
+and reports no Rhi.b on Magic's `rhigh` there.
+
+The parity harness's DRC baseline for ihp-sg13g2
+(`tests/parity/baseline/ihp-sg13g2/drc-defaults.json`) records Rhi.b from
+KLayout on the default `rhigh`; Magic has no Rhi.b check, and the Rhi.b row
+of the [ihp-sg13g2 gap
+table](gaps/ihp-sg13g2.md#front-end-metal1-via1-grid-pins) is KLayout
+only.
+
 ## RTimothyEdwards/magic
 
 ### 15. DRC tech: a `spacing` rule whose type lists span several planes creates the rule for the first plane pair only
@@ -625,16 +672,28 @@ as they were.
 
 ### Fixed upstream
 
-- **sky130 met1.7 and IHP Act.e.** Magic 8.3.681, in the pinned image,
+- **sky130 met1.7 and IHP Act.e.** Magic 8.3.681, in the 2026.08 image,
   misses met1.7 (metal1 holes, 0.14 µm²) and Act.e on holes in Activ,
   because Magic's CIF `close` operator filled nothing from 516c9d76 (January
   2026) until [RTimothyEdwards/magic
   490a7dfd35](https://github.com/RTimothyEdwards/magic/commit/490a7dfd35642ea5884a775857110dcbae9dc4e5)
   (2026-10-26, Magic 8.3.687), whose commit message names met1.7, met2.7 and
-  the two IHP PDKs. The rules in the tech files are right. Neither rule was
-  run on a Magic with the fix. The met1.7 row of the [sky130A gap
-  table](gaps/sky130A.md#front-end-li-mcon-met1-via1) notes that Magic
-  reported nothing on its two cases.
+  the two IHP PDKs. The rules in the tech files are right. Magic 8.3.706, in
+  the 2026.11 image, has the fix: it reports met1.7 on both of the met1.7
+  cases, and the [sky130A gap
+  table](gaps/sky130A.md#front-end-li-mcon-met1-via1) now lists met1.7 as
+  "both". It also reports Act.e on the defaults of the IHP `nwell`,
+  `hvnwell`, `subconn_guard` and `hvsubconn_guard` generators, whose guard
+  rings enclose a hole in Activ, as KLayout's maximal decks do; the parity
+  harness's DRC baselines record that for both IHP PDKs.
+- **IHP MIM.e on the MIM capacitors.** Magic 8.3.681 reports MIM.e
+  ("MiM cap spacing to unrelated metal6") on the default `cap_cmim` and
+  `cap_rfcmim` of ihp-sg13g2, where KLayout's decks report nothing. Magic
+  8.3.706 reports nothing either, with the same tech files: the 2026.11
+  image's Magic, run with the IHP tech files of the 2026.08 image, gives
+  the same result as with its own. The rule's CIF layer is built with `bloat-all`;
+  which change to Magic between the two versions removed the error was not
+  traced.
 - **sky130 licon.9 in the MR deck.** The maintained MR deck checks it as
   `MR_licon.SP.6`: sky130_klayout_pdk since 9af4c7c (2025-11-22, release
   2025.11.17_01.10), and cf-precheck in release 2026.03.30_01.00. The copy

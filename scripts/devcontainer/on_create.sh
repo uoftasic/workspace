@@ -3,38 +3,13 @@
 # (onCreateCommand in .devcontainer/devcontainer.json), before VS Code
 # connects. A rebuild creates the container again, so it runs again then.
 #
-# It sets up two things for the notebooks, in the designer user's home
-# directory:
-#
-#   - ipykernel 7.4.0, in ~/.local, which Python searches before the image's
-#     site-packages. The image, IIC-OSIC-TOOLS 2026.08, has ipykernel 7.3.0,
-#     which can leave a request from VS Code unread: the kernel sits idle and
-#     a cell stays running, most often during Run All in a notebook with
-#     ipympl plots. ipykernel 7.4.0 fixes that (ipython/ipykernel#1529).
-#     pip needs the network. If it fails, the script prints a warning, and
-#     the notebooks use the image's ipykernel.
-#
-#   - A print stylesheet for notebooks exported to HTML (see
-#     write_print_css). It needs no network.
+# It writes a print stylesheet for notebooks exported to HTML, in the
+# designer user's home directory (see write_print_css). It needs no network.
 #
 # The script always ends with status 0, so the container starts.
 set -u
 
-IPYKERNEL_VERSION=7.4.0
-
 say() { echo "[on-create $(date +%T)] $*"; }
-ipykernel_version() { python3 -c 'import ipykernel; print(ipykernel.__version__)' 2>/dev/null || echo "none"; }
-
-say "installing ipykernel ${IPYKERNEL_VERSION} for the notebooks"
-if python3 -m pip install --user --break-system-packages --quiet --no-input \
-    --disable-pip-version-check --no-warn-script-location \
-    --timeout 10 --retries 1 "ipykernel==${IPYKERNEL_VERSION}"; then
-  say "notebooks use ipykernel $(ipykernel_version)"
-else
-  say "WARNING: could not install ipykernel ${IPYKERNEL_VERSION} (pip failed; is the network up?)." \
-    "Notebooks use the image's ipykernel $(ipykernel_version), which can leave a cell running." \
-    "Once the network is up, run: bash /foss/designs/scripts/devcontainer/on_create.sh"
-fi
 
 # A notebook is made into a PDF by exporting it to HTML (Export -> HTML in
 # the notebook toolbar's menu, which runs "jupyter nbconvert --to html") and

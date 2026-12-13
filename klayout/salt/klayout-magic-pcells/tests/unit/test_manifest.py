@@ -169,8 +169,9 @@ class Formatting(unittest.TestCase):
         self.assertEqual(P(name="val", label="Value (ohms)", family="res").unit, "Ω")
 
 
-# Generators per PDK in the image's PDKs (open_pdks 026824c7; IHP 7e53c777
-# and ff32f48c): devices, box-paint generators, excluded helpers.
+# Generators per PDK in the image's PDKs (open_pdks 026824c7 and 1689ac3f;
+# IHP 7e53c777, ff32f48c and 63b8b4c4): devices, box-paint generators,
+# excluded helpers.
 COUNTS = {"sky130A": (60, 13, 7), "gf180mcuD": (53, 6, 5), "ihp-sg13g2": (39, 14, 7),
           "ihp-sg13cmos5l": (31, 10, 6)}
 MANS = {p: Manifest.load(shipped_manifest(p)) for p in SUPPORTED_PDKS}

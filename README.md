@@ -14,7 +14,7 @@ The tools run in a Docker container, and there are two ways to work in it. The m
    git clone https://github.com/uoftasic/workspace.git workspace
    cd workspace
    ```
-3. With Docker Desktop running, open the `workspace` folder in VS Code. When VS Code says the folder contains a Dev Container configuration file, click **Reopen in Container**. If you missed that message, run **Dev Containers: Reopen in Container** from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac). The first time, Docker downloads the image, `hpretl/iic-osic-tools-devcontainer:2026.08` (3.8 GB). VS Code then runs inside the container, with this folder at `/foss/designs`. Your files stay in this folder on your computer, so they survive when the container is replaced, for example by **Dev Containers: Rebuild Container**.
+3. With Docker Desktop running, open the `workspace` folder in VS Code. When VS Code says the folder contains a Dev Container configuration file, click **Reopen in Container**. If you missed that message, run **Dev Containers: Reopen in Container** from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac). The first time, Docker downloads the image, `hpretl/iic-osic-tools-devcontainer:2026.11` (3.8 GB). VS Code then runs inside the container, with this folder at `/foss/designs`. Your files stay in this folder on your computer, so they survive when the container is replaced, for example by **Dev Containers: Rebuild Container**.
 4. The EDA desktop starts with the container. VS Code installs the [UofT ASIC Workbench](https://github.com/uoftasic/asic-workspace) extension in the container, which shows the desktop in a VS Code tab (run **UofT ASIC: Open EDA Desktop** from the Command Palette) and adds tool and course commands. VS Code also forwards the desktop to http://localhost:6080/ on your computer, where a browser can open it (password `abc123`); if port 6080 was taken, VS Code's **Ports** panel shows the address it used instead.
 5. In a VS Code terminal (**Terminal > New Terminal**), check your tools:
    ```bash
@@ -29,7 +29,7 @@ New terminals load the environment, the SKY130 PDK and the `mod` command, on the
 
 `scripts/start_vnc.sh` starts the same tools and desktop without VS Code.
 
-1. With Docker Desktop running, on macOS or Linux, run `./scripts/start_vnc.sh` from the `workspace` folder. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.08`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
+1. With Docker Desktop running, on macOS or Linux, run `./scripts/start_vnc.sh` from the `workspace` folder. On Windows, double-click `scripts/start_vnc.bat`. The script pulls the IIC-OSIC-TOOLS image (`hpretl/iic-osic-tools:2026.11`) and starts a container named `asic-edu-osic`, with this repo mounted at `/foss/designs`. Running it again replaces the container with a fresh one. Your files under `/foss/designs` are kept, because they are the files in this folder on your computer; anything you saved elsewhere in the container is lost.
 2. Open http://localhost/ in your browser. You get the EDA desktop, a Linux desktop running in the browser through noVNC. If it asks for a password, it's `abc123`.
 3. In a terminal on the desktop, run the checks from Quick start step 5.
 
@@ -69,7 +69,7 @@ KLayout in the workspace loads the [klayout-magic-pcells](https://github.com/uof
 - the `sky130_magic` library in the Libraries panel. Magic draws the devices in this library, so a transistor you place from it in KLayout is the one Magic's Devices menu would draw.
 - a Magic menu, between Macros and Help, which runs Magic's design rule check (DRC), Magic's extraction, and a layout-versus-schematic check (LVS) with netgen on the layout you have open.
 
-The plugin is part of this repo, in `klayout/salt/klayout-magic-pcells/`, at the release named in `klayout/PLUGIN_VERSION`. `git pull` updates it with the rest of the workspace, and the container doesn't need GitHub to load it. `common/.designinit` adds the `klayout/` folder to `KLAYOUT_PATH`, the list of folders where KLayout looks for technologies and packages. The plugin keeps the cells it generates in `.cache/klayout-magic-pcells/` at the top of the repo. Git ignores that folder, and it survives a new container, like the rest of your files under `/foss/designs`.
+The plugin is part of this repo, in `klayout/salt/klayout-magic-pcells/`, at the release named in `klayout/PLUGIN_VERSION`. `git pull` updates it with the rest of the workspace, and the container doesn't need GitHub to load it. `common/.designinit` adds the `klayout/` folder to `KLAYOUT_PATH`, the list of folders where KLayout looks for technologies and packages. It does this for the four PDKs the plugin supports (sky130A, gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l) and not for asap7 or ics55, which have no Magic technology. The plugin keeps the cells it generates in `.cache/klayout-magic-pcells/` at the top of the repo. Git ignores that folder, and it survives a new container, like the rest of your files under `/foss/designs`.
 
 If you start KLayout with the KLayout icon on the desktop, a file you open with File > Open shows the sky130A layer names. From a terminal, name the technology and the file: `klayout -e -n sky130A my_cell.gds` (`-e` opens KLayout in edit mode, and `-n sky130A` applies the sky130A technology to the file you name). In a KLayout started from a terminal, a file opened later with File > Open can show bare layer numbers instead; open it from a KLayout started with the icon, or name it on the command line.
 
@@ -78,7 +78,7 @@ The smoke test checks the plugin. Its last KLayout check is `doctor`, the plugin
 ```
 --- KLayout ---
 OK  KLayout technology sky130A
-OK  KLayout library sky130_magic (klayout-magic-pcells v0.6.4)
+OK  KLayout library sky130_magic (klayout-magic-pcells v0.6.5)
 OK  KLayout Magic menu (8 entries)
 OK  Magic built a sky130_fd_pr__nfet_01v8 for KLayout
 OK  klayout-magic-pcells doctor
@@ -87,6 +87,34 @@ OK  klayout-magic-pcells doctor
 If KLayout has no Magic menu, the terminal you started it from didn't load `.designinit`, or you ran `sak-pdk-script.sh` (the image's script for switching PDKs) in that terminal afterwards; that script resets `KLAYOUT_PATH`. Open a new terminal, or run `. /foss/designs/common/.designinit` in that one, then start KLayout again from it.
 
 To move the workspace to a later release of the plugin, a maintainer runs `scripts/update_klayout_plugin.sh <tag>` on the host (your own machine, outside the container), runs the smoke test in the container, and commits.
+
+## Other PDKs: asap7 and ics55
+
+The courses use sky130A. The image has five more PDKs: gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l, and two that are new in 2026.11, asap7 and ics55. To put a terminal on one of them:
+
+```bash
+export ASIC_EDU_PDK=asap7
+. /foss/designs/.designinit
+```
+
+The VS Code extension's PDK picker sets `ASIC_EDU_PDK` the same way in the terminals and tools it starts. `scripts/smoke_test.sh asap7` checks a PDK other than sky130A. It prints an `INFO` line for each of ngspice, XSchem, Magic and netgen that the PDK has no setup for.
+
+- **asap7** is a 7 nm FinFET PDK from Arizona State University and Arm for teaching and research. It is predictive, so nothing drawn in it can be manufactured. It has XSchem symbols, ngspice models (corners `tt`, `ff` and `ss`), a KLayout technology with a PCell library named `ASAP7`, KLayout DRC and LVS decks, and a LibreLane setup. It has no Magic technology and no netgen setup.
+- **ics55** is the ICsprout 55 nm PDK, for digital design only. It has standard cells, a KLayout technology, KLayout DRC and LVS decks, and a LibreLane setup. ICsprout doesn't publish SPICE models, so ics55 has no ngspice or XSchem setup, and it has no Magic technology or netgen setup either.
+
+What works with each, as checked in the 2026.11 image:
+
+| | asap7 | ics55 |
+|---|---|---|
+| XSchem and ngspice | Yes. The inverter testbench in `/foss/pdks/asap7/libs.tech/xschem/asap7_tests` netlists and simulates. | No |
+| KLayout | Technology `asap7`, the `ASAP7` PCells, `drc/asap7.lydrc` and `lvs/asap7.lvs` | Technology `ics55`, `drc/ics55_full_mask.drc` and `lvs/ics55.lvs` |
+| Magic, netgen, klayout-magic-pcells | No | No |
+| LibreLane | Yes, without the Magic and netgen steps | Yes, without the Magic and netgen steps, and with timing checked on estimated wire parasitics, because ics55 has no extraction rules |
+
+`/foss/pdks/asap7/README.md` and `/foss/pdks/ics55/README.md` describe each PDK, and their LibreLane sections list the settings a design's `config.json` needs. `/foss/pdks/asap7/libs.tech/librelane/example` is a complete counter design: copy the folder, and run `librelane config.json` in the copy from a terminal on asap7. Two things to know before you start:
+
+- The asap7 Liberty files measure time in picoseconds, so `CLOCK_PERIOD` in an asap7 LibreLane config is in ps (`1000` is 1 GHz). If you run Yosys by hand, give `abc` a delay target in ps, as in `abc -D 1000 -liberty <lib>`. Without one, `abc -liberty` on an asap7 Liberty file stops with `ABC failed with status 8B`. LibreLane's own synthesis of the example counter needed no such option.
+- Both KLayout DRC decks report violations on a LibreLane counter whose routing and timing are clean: 26 on the asap7 example, 1767 on an ics55 counter. The PDK READMEs say which rules and cells they come from, and their LibreLane configs set `ERROR_ON_KLAYOUT_DRC` to `false` so that the flow finishes. KLayout LVS, with the commands in the PDK READMEs, matched both counters.
 
 ## What's in this repo
 

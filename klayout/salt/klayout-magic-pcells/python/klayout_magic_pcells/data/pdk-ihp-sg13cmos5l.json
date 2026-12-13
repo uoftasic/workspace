@@ -10,9 +10,9 @@
    "ihp-sg13cmos5l-drc.tech",
    "ihp-sg13cmos5l-extract.tech"
   ],
-  "tech_sha256": "c79fc5598a947bcfee33fda71101f89a32d2a5711769ea61e3321ca9f0869c0d",
-  "magic_tech_version": "1.0.0",
-  "open_pdks": "ff32f48c786afce89683767b120ac48adc76002b",
+  "tech_sha256": "5d961c32ba2acee63539d1aab2e90913cc20b7f133a6df192a3054ab6ce25a91",
+  "magic_tech_version": "1.0.2",
+  "open_pdks": "63b8b4c493f8822b3fd3c1797a21e2768e7a1ad5",
   "lyp": "libs.tech/klayout/tech/sg13cmos5l.lyp",
   "cifoutput_style": "gdsii",
   "cifinput_style": "sg13cmos5l",
@@ -27,12 +27,12 @@
   ],
   "magic_default_style": "drc(fast)",
   "counts": {
-   "rules": 262,
-   "with_why": 257,
+   "rules": 268,
+   "with_why": 263,
    "per_style": {
-    "drc(fast)": 224,
-    "drc(full)": 262,
-    "drc(routing)": 180
+    "drc(fast)": 230,
+    "drc(full)": 268,
+    "drc(routing)": 186
    }
   },
   "rules": [
@@ -1251,7 +1251,38 @@
     "whole_shape": true
    },
    {
-    "line": 150,
+    "line": 149,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "edge4way",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "(*pdiff,*hvpdiff,*ndiff,*hvpdiff)/a",
+     "(*nsd,*hvnsd,*psd,*hvpsd)/a"
+    ],
+    "value_um": 0.3,
+    "unit": "um",
+    "why": "Diff tap length < 0.30um (pSD.e/f)",
+    "id_text": "pSD.e/f",
+    "ids": [
+     "pSD.e/f"
+    ],
+    "block": null,
+    "args": [
+     "(*pdiff,*hvpdiff,*ndiff,*hvpdiff)/a",
+     "(*nsd,*hvnsd,*psd,*hvpsd)/a",
+     "300",
+     "~(*pdiff,*hvpdiff,*ndiff,*hvndiff)/a",
+     "0",
+     "0"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 153,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1284,7 +1315,7 @@
     "whole_shape": false
    },
    {
-    "line": 152,
+    "line": 155,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1313,7 +1344,7 @@
     "whole_shape": false
    },
    {
-    "line": 153,
+    "line": 156,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1346,7 +1377,7 @@
     "whole_shape": false
    },
    {
-    "line": 155,
+    "line": 158,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1375,7 +1406,7 @@
     "whole_shape": false
    },
    {
-    "line": 157,
+    "line": 160,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1408,7 +1439,7 @@
     "whole_shape": false
    },
    {
-    "line": 159,
+    "line": 162,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1437,7 +1468,7 @@
     "whole_shape": false
    },
    {
-    "line": 161,
+    "line": 164,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1469,7 +1500,7 @@
     "whole_shape": false
    },
    {
-    "line": 165,
+    "line": 168,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1500,7 +1531,7 @@
     "whole_shape": false
    },
    {
-    "line": 166,
+    "line": 169,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1531,7 +1562,7 @@
     "whole_shape": false
    },
    {
-    "line": 168,
+    "line": 171,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1562,7 +1593,7 @@
     "whole_shape": false
    },
    {
-    "line": 169,
+    "line": 172,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1593,7 +1624,7 @@
     "whole_shape": false
    },
    {
-    "line": 172,
+    "line": 175,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -1624,7 +1655,7 @@
     "whole_shape": false
    },
    {
-    "line": 180,
+    "line": 183,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -1650,7 +1681,7 @@
     "whole_shape": false
    },
    {
-    "line": 181,
+    "line": 184,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1679,7 +1710,7 @@
     "whole_shape": false
    },
    {
-    "line": 183,
+    "line": 186,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1709,7 +1740,7 @@
     "whole_shape": false
    },
    {
-    "line": 186,
+    "line": 189,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "rect_only",
     "styles": [
@@ -1734,7 +1765,7 @@
     "whole_shape": false
    },
    {
-    "line": 189,
+    "line": 192,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -1762,7 +1793,7 @@
     "whole_shape": false
    },
    {
-    "line": 191,
+    "line": 194,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -1790,7 +1821,7 @@
     "whole_shape": false
    },
    {
-    "line": 193,
+    "line": 196,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "overhang",
     "styles": [
@@ -1818,7 +1849,7 @@
     "whole_shape": false
    },
    {
-    "line": 197,
+    "line": 200,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -1844,7 +1875,7 @@
     "whole_shape": false
    },
    {
-    "line": 199,
+    "line": 202,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -1871,7 +1902,7 @@
     "whole_shape": false
    },
    {
-    "line": 201,
+    "line": 204,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "area",
     "styles": [
@@ -1898,7 +1929,7 @@
     "whole_shape": false
    },
    {
-    "line": 205,
+    "line": 208,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -1924,7 +1955,7 @@
     "whole_shape": false
    },
    {
-    "line": 206,
+    "line": 209,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -1951,7 +1982,7 @@
     "whole_shape": false
    },
    {
-    "line": 207,
+    "line": 210,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -1980,7 +2011,7 @@
     "whole_shape": false
    },
    {
-    "line": 210,
+    "line": 213,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2009,7 +2040,7 @@
     "whole_shape": false
    },
    {
-    "line": 212,
+    "line": 215,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2038,7 +2069,7 @@
     "whole_shape": false
    },
    {
-    "line": 214,
+    "line": 217,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2067,7 +2098,7 @@
     "whole_shape": false
    },
    {
-    "line": 216,
+    "line": 219,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2096,7 +2127,7 @@
     "whole_shape": false
    },
    {
-    "line": 218,
+    "line": 221,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -2124,7 +2155,7 @@
     "whole_shape": false
    },
    {
-    "line": 219,
+    "line": 222,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -2150,7 +2181,7 @@
     "whole_shape": false
    },
    {
-    "line": 227,
+    "line": 230,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2176,7 +2207,7 @@
     "whole_shape": false
    },
    {
-    "line": 228,
+    "line": 231,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2202,7 +2233,7 @@
     "whole_shape": false
    },
    {
-    "line": 229,
+    "line": 232,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2228,7 +2259,7 @@
     "whole_shape": false
    },
    {
-    "line": 230,
+    "line": 233,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2254,7 +2285,7 @@
     "whole_shape": false
    },
    {
-    "line": 231,
+    "line": 234,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2280,7 +2311,7 @@
     "whole_shape": false
    },
    {
-    "line": 232,
+    "line": 235,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2306,7 +2337,7 @@
     "whole_shape": false
    },
    {
-    "line": 233,
+    "line": 236,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2332,7 +2363,7 @@
     "whole_shape": false
    },
    {
-    "line": 235,
+    "line": 238,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2358,7 +2389,7 @@
     "whole_shape": false
    },
    {
-    "line": 236,
+    "line": 239,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2384,7 +2415,7 @@
     "whole_shape": false
    },
    {
-    "line": 237,
+    "line": 240,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2410,7 +2441,7 @@
     "whole_shape": false
    },
    {
-    "line": 238,
+    "line": 241,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2436,7 +2467,137 @@
     "whole_shape": false
    },
    {
-    "line": 240,
+    "line": 243,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ptapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "P-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "ptapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 244,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ntapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "N-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "ntapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 245,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "hvptapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "P-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "hvptapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 246,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "hvntapc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "N-tap (device) contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "hvntapc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 248,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "width",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "varc/m1"
+    ],
+    "value_um": 0.16,
+    "unit": "um",
+    "why": "Varactor contact width < %d (Cnt.a)",
+    "id_text": "Cnt.a",
+    "ids": [
+     "Cnt.a"
+    ],
+    "block": null,
+    "args": [
+     "varc/m1",
+     "160"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 250,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -2462,7 +2623,7 @@
     "whole_shape": false
    },
    {
-    "line": 242,
+    "line": 252,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2491,7 +2652,7 @@
     "whole_shape": false
    },
    {
-    "line": 249,
+    "line": 259,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2520,7 +2681,7 @@
     "whole_shape": false
    },
    {
-    "line": 251,
+    "line": 261,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2549,7 +2710,7 @@
     "whole_shape": false
    },
    {
-    "line": 253,
+    "line": 263,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2578,7 +2739,7 @@
     "whole_shape": false
    },
    {
-    "line": 255,
+    "line": 265,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2607,7 +2768,7 @@
     "whole_shape": false
    },
    {
-    "line": 258,
+    "line": 268,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -2638,7 +2799,7 @@
     "whole_shape": false
    },
    {
-    "line": 261,
+    "line": 271,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2667,7 +2828,7 @@
     "whole_shape": false
    },
    {
-    "line": 263,
+    "line": 273,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -2696,7 +2857,7 @@
     "whole_shape": false
    },
    {
-    "line": 267,
+    "line": 277,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2725,7 +2886,7 @@
     "whole_shape": false
    },
    {
-    "line": 269,
+    "line": 279,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2754,7 +2915,7 @@
     "whole_shape": false
    },
    {
-    "line": 271,
+    "line": 281,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2783,151 +2944,6 @@
     "whole_shape": false
    },
    {
-    "line": 274,
-    "file": "ihp-sg13cmos5l-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "ndc/a",
-     "*ndiff,nfet"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "ndc/a",
-     "*ndiff,nfet",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 276,
-    "file": "ihp-sg13cmos5l-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "pdc/a",
-     "*pdiff,pfet"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "pdc/a",
-     "*pdiff,pfet",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 278,
-    "file": "ihp-sg13cmos5l-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "nsc/a",
-     "*nsd,*ntap"
-    ],
-    "value_um": 0.02,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "nsc/a",
-     "*nsd,*ntap",
-     "20",
-     "absence_illegal"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 280,
-    "file": "ihp-sg13cmos5l-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "ndc/a",
-     "*ndiff,nfet"
-    ],
-    "value_um": 0.07,
-    "unit": "um",
-    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "ndc/a",
-     "*ndiff,nfet",
-     "70",
-     "directional"
-    ],
-    "whole_shape": false
-   },
-   {
-    "line": 282,
-    "file": "ihp-sg13cmos5l-drc.tech",
-    "keyword": "surround",
-    "styles": [
-     "drc(fast)",
-     "drc(full)",
-     "drc(routing)"
-    ],
-    "types": [
-     "pdc/a",
-     "*pdiff,pfet"
-    ],
-    "value_um": 0.07,
-    "unit": "um",
-    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
-    "id_text": "Cnt.c SRAM exception",
-    "ids": [
-     "Cnt.c"
-    ],
-    "block": "exception SRAMID",
-    "args": [
-     "pdc/a",
-     "*pdiff,pfet",
-     "70",
-     "directional"
-    ],
-    "whole_shape": false
-   },
-   {
     "line": 284,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
@@ -2937,6 +2953,151 @@
      "drc(routing)"
     ],
     "types": [
+     "ndc/a",
+     "*ndiff,nfet"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "ndc/a",
+     "*ndiff,nfet",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 286,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "pdc/a",
+     "*pdiff,pfet"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "pdc/a",
+     "*pdiff,pfet",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 288,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "nsc/a",
+     "*nsd,*ntap"
+    ],
+    "value_um": 0.02,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "nsc/a",
+     "*nsd,*ntap",
+     "20",
+     "absence_illegal"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 290,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "ndc/a",
+     "*ndiff,nfet"
+    ],
+    "value_um": 0.07,
+    "unit": "um",
+    "why": "N-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "ndc/a",
+     "*ndiff,nfet",
+     "70",
+     "directional"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 292,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
+     "pdc/a",
+     "*pdiff,pfet"
+    ],
+    "value_um": 0.07,
+    "unit": "um",
+    "why": "P-diffusion overlap of contact in SRAM < %d (Cnt.c SRAM exception)",
+    "id_text": "Cnt.c SRAM exception",
+    "ids": [
+     "Cnt.c"
+    ],
+    "block": "exception SRAMID",
+    "args": [
+     "pdc/a",
+     "*pdiff,pfet",
+     "70",
+     "directional"
+    ],
+    "whole_shape": false
+   },
+   {
+    "line": 294,
+    "file": "ihp-sg13cmos5l-drc.tech",
+    "keyword": "surround",
+    "styles": [
+     "drc(fast)",
+     "drc(full)",
+     "drc(routing)"
+    ],
+    "types": [
      "nsc/a",
      "*nsd,*ntap"
     ],
@@ -2957,7 +3118,7 @@
     "whole_shape": false
    },
    {
-    "line": 288,
+    "line": 298,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -2986,7 +3147,7 @@
     "whole_shape": false
    },
    {
-    "line": 290,
+    "line": 300,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3015,7 +3176,7 @@
     "whole_shape": false
    },
    {
-    "line": 292,
+    "line": 302,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3044,7 +3205,7 @@
     "whole_shape": false
    },
    {
-    "line": 295,
+    "line": 305,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3073,7 +3234,7 @@
     "whole_shape": false
    },
    {
-    "line": 297,
+    "line": 307,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3102,7 +3263,7 @@
     "whole_shape": false
    },
    {
-    "line": 299,
+    "line": 309,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3131,7 +3292,7 @@
     "whole_shape": false
    },
    {
-    "line": 301,
+    "line": 311,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3160,7 +3321,7 @@
     "whole_shape": false
    },
    {
-    "line": 304,
+    "line": 314,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3189,7 +3350,7 @@
     "whole_shape": false
    },
    {
-    "line": 307,
+    "line": 317,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3218,7 +3379,7 @@
     "whole_shape": false
    },
    {
-    "line": 309,
+    "line": 319,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3247,7 +3408,7 @@
     "whole_shape": false
    },
    {
-    "line": 311,
+    "line": 321,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3276,7 +3437,7 @@
     "whole_shape": false
    },
    {
-    "line": 313,
+    "line": 323,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3305,7 +3466,7 @@
     "whole_shape": false
    },
    {
-    "line": 315,
+    "line": 325,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -3334,7 +3495,7 @@
     "whole_shape": false
    },
    {
-    "line": 318,
+    "line": 328,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -3357,7 +3518,7 @@
     "whole_shape": false
    },
    {
-    "line": 320,
+    "line": 330,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3386,7 +3547,7 @@
     "whole_shape": false
    },
    {
-    "line": 322,
+    "line": 332,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -3417,7 +3578,7 @@
     "whole_shape": false
    },
    {
-    "line": 326,
+    "line": 336,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -3441,7 +3602,7 @@
     "whole_shape": true
    },
    {
-    "line": 327,
+    "line": 337,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -3468,7 +3629,7 @@
     "whole_shape": true
    },
    {
-    "line": 329,
+    "line": 339,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -3496,7 +3657,7 @@
     "whole_shape": true
    },
    {
-    "line": 338,
+    "line": 348,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -3521,7 +3682,7 @@
     "whole_shape": true
    },
    {
-    "line": 340,
+    "line": 350,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -3545,7 +3706,7 @@
     "whole_shape": false
    },
    {
-    "line": 341,
+    "line": 351,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifspacing",
     "styles": [
@@ -3572,7 +3733,7 @@
     "whole_shape": false
    },
    {
-    "line": 349,
+    "line": 359,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -3598,7 +3759,7 @@
     "whole_shape": false
    },
    {
-    "line": 350,
+    "line": 360,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3627,7 +3788,7 @@
     "whole_shape": false
    },
    {
-    "line": 352,
+    "line": 362,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "area",
     "styles": [
@@ -3654,7 +3815,7 @@
     "whole_shape": false
    },
    {
-    "line": 354,
+    "line": 364,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -3678,7 +3839,7 @@
     "whole_shape": false
    },
    {
-    "line": 356,
+    "line": 366,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -3705,7 +3866,7 @@
     "whole_shape": false
    },
    {
-    "line": 362,
+    "line": 372,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -3736,7 +3897,7 @@
     "whole_shape": false
    },
    {
-    "line": 364,
+    "line": 374,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -3767,7 +3928,7 @@
     "whole_shape": false
    },
    {
-    "line": 367,
+    "line": 377,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -3798,7 +3959,7 @@
     "whole_shape": false
    },
    {
-    "line": 369,
+    "line": 379,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -3829,7 +3990,7 @@
     "whole_shape": false
    },
    {
-    "line": 373,
+    "line": 383,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -3855,7 +4016,7 @@
     "whole_shape": false
    },
    {
-    "line": 374,
+    "line": 384,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -3882,7 +4043,7 @@
     "whole_shape": false
    },
    {
-    "line": 375,
+    "line": 385,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3911,7 +4072,7 @@
     "whole_shape": false
    },
    {
-    "line": 376,
+    "line": 386,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3940,7 +4101,7 @@
     "whole_shape": false
    },
    {
-    "line": 378,
+    "line": 388,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -3969,7 +4130,7 @@
     "whole_shape": false
    },
    {
-    "line": 380,
+    "line": 390,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -3995,7 +4156,7 @@
     "whole_shape": false
    },
    {
-    "line": 383,
+    "line": 393,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -4020,7 +4181,7 @@
     "whole_shape": false
    },
    {
-    "line": 384,
+    "line": 394,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -4044,7 +4205,7 @@
     "whole_shape": true
    },
    {
-    "line": 391,
+    "line": 401,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4071,7 +4232,7 @@
     "whole_shape": false
    },
    {
-    "line": 392,
+    "line": 402,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4101,7 +4262,7 @@
     "whole_shape": false
    },
    {
-    "line": 393,
+    "line": 403,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4131,7 +4292,7 @@
     "whole_shape": false
    },
    {
-    "line": 396,
+    "line": 406,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4161,7 +4322,7 @@
     "whole_shape": false
    },
    {
-    "line": 399,
+    "line": 409,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4191,7 +4352,7 @@
     "whole_shape": false
    },
    {
-    "line": 402,
+    "line": 412,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -4214,7 +4375,7 @@
     "whole_shape": false
    },
    {
-    "line": 404,
+    "line": 414,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4240,7 +4401,7 @@
     "whole_shape": false
    },
    {
-    "line": 410,
+    "line": 420,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4266,7 +4427,7 @@
     "whole_shape": false
    },
    {
-    "line": 411,
+    "line": 421,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4295,7 +4456,7 @@
     "whole_shape": false
    },
    {
-    "line": 412,
+    "line": 422,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "area",
     "styles": [
@@ -4322,7 +4483,7 @@
     "whole_shape": false
    },
    {
-    "line": 414,
+    "line": 424,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4346,7 +4507,7 @@
     "whole_shape": false
    },
    {
-    "line": 416,
+    "line": 426,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4373,7 +4534,7 @@
     "whole_shape": false
    },
    {
-    "line": 422,
+    "line": 432,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4404,7 +4565,7 @@
     "whole_shape": false
    },
    {
-    "line": 424,
+    "line": 434,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4435,7 +4596,7 @@
     "whole_shape": false
    },
    {
-    "line": 427,
+    "line": 437,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4466,7 +4627,7 @@
     "whole_shape": false
    },
    {
-    "line": 429,
+    "line": 439,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -4497,7 +4658,7 @@
     "whole_shape": false
    },
    {
-    "line": 433,
+    "line": 443,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4523,7 +4684,7 @@
     "whole_shape": false
    },
    {
-    "line": 434,
+    "line": 444,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -4550,7 +4711,7 @@
     "whole_shape": false
    },
    {
-    "line": 435,
+    "line": 445,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4579,7 +4740,7 @@
     "whole_shape": false
    },
    {
-    "line": 436,
+    "line": 446,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4608,7 +4769,7 @@
     "whole_shape": false
    },
    {
-    "line": 438,
+    "line": 448,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4637,7 +4798,7 @@
     "whole_shape": false
    },
    {
-    "line": 440,
+    "line": 450,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4663,7 +4824,7 @@
     "whole_shape": false
    },
    {
-    "line": 443,
+    "line": 453,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -4688,7 +4849,7 @@
     "whole_shape": false
    },
    {
-    "line": 444,
+    "line": 454,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -4712,7 +4873,7 @@
     "whole_shape": true
    },
    {
-    "line": 451,
+    "line": 461,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4739,7 +4900,7 @@
     "whole_shape": false
    },
    {
-    "line": 453,
+    "line": 463,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4769,7 +4930,7 @@
     "whole_shape": false
    },
    {
-    "line": 455,
+    "line": 465,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4799,7 +4960,7 @@
     "whole_shape": false
    },
    {
-    "line": 457,
+    "line": 467,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -4829,7 +4990,7 @@
     "whole_shape": false
    },
    {
-    "line": 460,
+    "line": 470,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -4852,7 +5013,7 @@
     "whole_shape": false
    },
    {
-    "line": 462,
+    "line": 472,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4878,7 +5039,7 @@
     "whole_shape": false
    },
    {
-    "line": 468,
+    "line": 478,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -4904,7 +5065,7 @@
     "whole_shape": false
    },
    {
-    "line": 469,
+    "line": 479,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -4933,7 +5094,7 @@
     "whole_shape": false
    },
    {
-    "line": 470,
+    "line": 480,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "area",
     "styles": [
@@ -4960,7 +5121,7 @@
     "whole_shape": false
    },
    {
-    "line": 472,
+    "line": 482,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -4984,7 +5145,7 @@
     "whole_shape": false
    },
    {
-    "line": 474,
+    "line": 484,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5011,7 +5172,7 @@
     "whole_shape": false
    },
    {
-    "line": 480,
+    "line": 490,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5042,7 +5203,7 @@
     "whole_shape": false
    },
    {
-    "line": 482,
+    "line": 492,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5073,7 +5234,7 @@
     "whole_shape": false
    },
    {
-    "line": 485,
+    "line": 495,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5104,7 +5265,7 @@
     "whole_shape": false
    },
    {
-    "line": 487,
+    "line": 497,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5135,7 +5296,7 @@
     "whole_shape": false
    },
    {
-    "line": 491,
+    "line": 501,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5161,7 +5322,7 @@
     "whole_shape": false
    },
    {
-    "line": 492,
+    "line": 502,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5188,7 +5349,7 @@
     "whole_shape": false
    },
    {
-    "line": 493,
+    "line": 503,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5217,7 +5378,7 @@
     "whole_shape": false
    },
    {
-    "line": 494,
+    "line": 504,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5246,7 +5407,7 @@
     "whole_shape": false
    },
    {
-    "line": 496,
+    "line": 506,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5275,7 +5436,7 @@
     "whole_shape": false
    },
    {
-    "line": 498,
+    "line": 508,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5301,7 +5462,7 @@
     "whole_shape": false
    },
    {
-    "line": 501,
+    "line": 511,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5326,7 +5487,7 @@
     "whole_shape": false
    },
    {
-    "line": 502,
+    "line": 512,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -5350,7 +5511,7 @@
     "whole_shape": true
    },
    {
-    "line": 509,
+    "line": 519,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5377,7 +5538,7 @@
     "whole_shape": false
    },
    {
-    "line": 511,
+    "line": 521,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5407,7 +5568,7 @@
     "whole_shape": false
    },
    {
-    "line": 513,
+    "line": 523,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5437,7 +5598,7 @@
     "whole_shape": false
    },
    {
-    "line": 515,
+    "line": 525,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -5467,7 +5628,7 @@
     "whole_shape": false
    },
    {
-    "line": 518,
+    "line": 528,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -5490,7 +5651,7 @@
     "whole_shape": false
    },
    {
-    "line": 520,
+    "line": 530,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5516,7 +5677,7 @@
     "whole_shape": false
    },
    {
-    "line": 526,
+    "line": 536,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5542,7 +5703,7 @@
     "whole_shape": false
    },
    {
-    "line": 527,
+    "line": 537,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5571,7 +5732,7 @@
     "whole_shape": false
    },
    {
-    "line": 528,
+    "line": 538,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "area",
     "styles": [
@@ -5598,7 +5759,7 @@
     "whole_shape": false
    },
    {
-    "line": 530,
+    "line": 540,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5622,7 +5783,7 @@
     "whole_shape": false
    },
    {
-    "line": 532,
+    "line": 542,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5649,7 +5810,7 @@
     "whole_shape": false
    },
    {
-    "line": 538,
+    "line": 548,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5680,7 +5841,7 @@
     "whole_shape": false
    },
    {
-    "line": 540,
+    "line": 550,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5711,7 +5872,7 @@
     "whole_shape": false
    },
    {
-    "line": 543,
+    "line": 553,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5742,7 +5903,7 @@
     "whole_shape": false
    },
    {
-    "line": 545,
+    "line": 555,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "widespacing",
     "styles": [
@@ -5773,7 +5934,7 @@
     "whole_shape": false
    },
    {
-    "line": 549,
+    "line": 559,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -5799,7 +5960,7 @@
     "whole_shape": false
    },
    {
-    "line": 550,
+    "line": 560,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5826,7 +5987,7 @@
     "whole_shape": false
    },
    {
-    "line": 551,
+    "line": 561,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5855,7 +6016,7 @@
     "whole_shape": false
    },
    {
-    "line": 552,
+    "line": 562,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5884,7 +6045,7 @@
     "whole_shape": false
    },
    {
-    "line": 554,
+    "line": 564,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -5913,7 +6074,7 @@
     "whole_shape": false
    },
    {
-    "line": 556,
+    "line": 566,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -5939,7 +6100,7 @@
     "whole_shape": false
    },
    {
-    "line": 559,
+    "line": 569,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -5964,7 +6125,7 @@
     "whole_shape": false
    },
    {
-    "line": 560,
+    "line": 570,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -5988,7 +6149,7 @@
     "whole_shape": true
    },
    {
-    "line": 567,
+    "line": 577,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6015,7 +6176,7 @@
     "whole_shape": false
    },
    {
-    "line": 569,
+    "line": 579,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6045,7 +6206,7 @@
     "whole_shape": false
    },
    {
-    "line": 571,
+    "line": 581,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "surround",
     "styles": [
@@ -6075,7 +6236,7 @@
     "whole_shape": false
    },
    {
-    "line": 574,
+    "line": 584,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "exact_overlap",
     "styles": [
@@ -6098,7 +6259,7 @@
     "whole_shape": false
    },
    {
-    "line": 576,
+    "line": 586,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6124,7 +6285,7 @@
     "whole_shape": false
    },
    {
-    "line": 582,
+    "line": 592,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6150,7 +6311,7 @@
     "whole_shape": false
    },
    {
-    "line": 583,
+    "line": 593,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6179,7 +6340,7 @@
     "whole_shape": false
    },
    {
-    "line": 585,
+    "line": 595,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -6203,7 +6364,7 @@
     "whole_shape": false
    },
    {
-    "line": 587,
+    "line": 597,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6229,7 +6390,7 @@
     "whole_shape": false
    },
    {
-    "line": 588,
+    "line": 598,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -6256,7 +6417,7 @@
     "whole_shape": false
    },
    {
-    "line": 589,
+    "line": 599,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6285,7 +6446,7 @@
     "whole_shape": false
    },
    {
-    "line": 590,
+    "line": 600,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6314,7 +6475,7 @@
     "whole_shape": false
    },
    {
-    "line": 592,
+    "line": 602,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6343,7 +6504,7 @@
     "whole_shape": false
    },
    {
-    "line": 594,
+    "line": 604,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "angles",
     "styles": [
@@ -6369,7 +6530,7 @@
     "whole_shape": false
    },
    {
-    "line": 597,
+    "line": 607,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -6394,7 +6555,7 @@
     "whole_shape": false
    },
    {
-    "line": 598,
+    "line": 608,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifwidth",
     "styles": [
@@ -6418,7 +6579,7 @@
     "whole_shape": false
    },
    {
-    "line": 608,
+    "line": 618,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6449,7 +6610,7 @@
     "whole_shape": false
    },
    {
-    "line": 611,
+    "line": 621,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -6478,7 +6639,7 @@
     "whole_shape": false
    },
    {
-    "line": 617,
+    "line": 627,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6509,7 +6670,7 @@
     "whole_shape": false
    },
    {
-    "line": 620,
+    "line": 630,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6540,7 +6701,7 @@
     "whole_shape": false
    },
    {
-    "line": 626,
+    "line": 636,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6571,7 +6732,7 @@
     "whole_shape": false
    },
    {
-    "line": 628,
+    "line": 638,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6602,7 +6763,7 @@
     "whole_shape": false
    },
    {
-    "line": 630,
+    "line": 640,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6633,7 +6794,7 @@
     "whole_shape": false
    },
    {
-    "line": 632,
+    "line": 642,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -6664,7 +6825,7 @@
     "whole_shape": false
    },
    {
-    "line": 639,
+    "line": 649,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6690,7 +6851,7 @@
     "whole_shape": false
    },
    {
-    "line": 640,
+    "line": 650,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6719,7 +6880,7 @@
     "whole_shape": false
    },
    {
-    "line": 642,
+    "line": 652,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -6747,7 +6908,7 @@
     "whole_shape": false
    },
    {
-    "line": 644,
+    "line": 654,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6778,7 +6939,7 @@
     "whole_shape": false
    },
    {
-    "line": 646,
+    "line": 656,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6809,7 +6970,7 @@
     "whole_shape": false
    },
    {
-    "line": 654,
+    "line": 664,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6835,7 +6996,7 @@
     "whole_shape": false
    },
    {
-    "line": 655,
+    "line": 665,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6864,7 +7025,7 @@
     "whole_shape": false
    },
    {
-    "line": 657,
+    "line": 667,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -6892,7 +7053,7 @@
     "whole_shape": false
    },
    {
-    "line": 659,
+    "line": 669,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -6918,7 +7079,7 @@
     "whole_shape": false
    },
    {
-    "line": 660,
+    "line": 670,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -6947,7 +7108,7 @@
     "whole_shape": false
    },
    {
-    "line": 662,
+    "line": 672,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "extend",
     "styles": [
@@ -6975,7 +7136,7 @@
     "whole_shape": false
    },
    {
-    "line": 664,
+    "line": 674,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7005,7 +7166,7 @@
     "whole_shape": false
    },
    {
-    "line": 666,
+    "line": 676,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "edge4way",
     "styles": [
@@ -7036,7 +7197,7 @@
     "whole_shape": false
    },
    {
-    "line": 672,
+    "line": 682,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "cifmaxwidth",
     "styles": [
@@ -7061,7 +7222,7 @@
     "whole_shape": true
    },
    {
-    "line": 683,
+    "line": 693,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7091,7 +7252,7 @@
     "whole_shape": false
    },
    {
-    "line": 685,
+    "line": 695,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7121,7 +7282,7 @@
     "whole_shape": false
    },
    {
-    "line": 688,
+    "line": 698,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7151,7 +7312,7 @@
     "whole_shape": false
    },
    {
-    "line": 690,
+    "line": 700,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7182,7 +7343,7 @@
     "whole_shape": false
    },
    {
-    "line": 698,
+    "line": 708,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7208,7 +7369,7 @@
     "whole_shape": false
    },
    {
-    "line": 699,
+    "line": 709,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7237,7 +7398,7 @@
     "whole_shape": false
    },
    {
-    "line": 703,
+    "line": 713,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "width",
     "styles": [
@@ -7261,7 +7422,7 @@
     "whole_shape": false
    },
    {
-    "line": 704,
+    "line": 714,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "maxwidth",
     "styles": [
@@ -7286,7 +7447,7 @@
     "whole_shape": false
    },
    {
-    "line": 705,
+    "line": 715,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7313,7 +7474,7 @@
     "whole_shape": false
    },
    {
-    "line": 706,
+    "line": 716,
     "file": "ihp-sg13cmos5l-drc.tech",
     "keyword": "spacing",
     "styles": [
@@ -7803,8 +7964,7 @@
    "decides": [
     "npolyres",
     "ppolyres",
-    "xpolyres",
-    "ndiodecont"
+    "xpolyres"
    ],
    "in_lyp": true,
    "line": "ihp-sg13cmos5l-cifin.tech:1107"
@@ -10817,7 +10977,7 @@
     23
    ],
    [
-    67,
+    126,
     23
    ],
    [
@@ -11059,7 +11219,7 @@
   ],
   "obsm5": [
    [
-    67,
+    126,
     23
    ]
   ],

@@ -6,8 +6,8 @@ In the table below, each status column counts the rules with that status, `rules
 
 | PDK | both | both, values differ | folded | measured on other shapes | same name for another check | in the deck, did not fire on its case | Magic only | KLayout only | rules | cases |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [sky130A](sky130A.md) | 76 | 1 | 5 | 0 | 3 | 7 | 93 | 205 | 390 | 132 |
-| [gf180mcuD](gf180mcuD.md) | 105 | 7 | 8 | 2 | 0 | 3 | 14 | 406 | 545 | 69 |
+| [sky130A](sky130A.md) | 77 | 1 | 5 | 0 | 3 | 6 | 93 | 205 | 390 | 132 |
+| [gf180mcuD](gf180mcuD.md) | 105 | 7 | 8 | 2 | 0 | 3 | 14 | 407 | 546 | 69 |
 | [ihp-sg13g2](ihp-sg13g2.md) | 203 | 0 | 12 | 0 | 1 | 4 | 12 | 130 | 362 | 151 |
 | [ihp-sg13cmos5l](ihp-sg13cmos5l.md) | 146 | 0 | 10 | 0 | 1 | 3 | 8 | 114 | 282 | 49 |
 

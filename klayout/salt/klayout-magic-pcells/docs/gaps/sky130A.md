@@ -4,7 +4,7 @@ This table compares Magic's DRC rules for sky130A with the PDK's KLayout DRC dec
 
 - **What a row is.** One rule, under the rule ID that Magic's why-text gives it (the why-text is the message Magic's DRC gives an error box, and the ID is the text in its last parentheses), under a name from `tests/gaps/aliases-sky130A.json` where the two tools name the rule differently, under the KLayout name where Magic has no such rule, or under Magic's whole message where the message has no ID. The row gives the statements of Magic's tech file that check the rule, each KLayout deck's outputs for it (the report categories the deck writes), and what both engines reported on the test cases that target it.
 - **How it is made.** Magic's rules come from `python/klayout_magic_pcells/data/pdk-sky130A.json`. Each KLayout run below checked a layout of one box. Its report has a category for every rule the deck ran under its switches, and those categories are the deck's side of the table; a text scan of the deck gives each output's line and the switches it sits under. The two sides are joined on rule ID, with the mappings made by hand in `tests/gaps/aliases-sky130A.json`. The test cases are the `gaps` set of the case suite (`tests/cases`): a clean control layout, and cases that each change one thing in it. Magic checked each case cell alone in all three styles, at most 15 cells per process; KLayout checked them on one sheet, 40 µm apart. A case's results are the rules reported on it and not on its control.
-- **Image.** The pinned Docker image `hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7`, with Magic 8.3.681 and KLayout 0.30.11; open_pdks 026824c7 (Magic tech 1.0.588-56-g026824c).
+- **Image.** The pinned Docker image `hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`, with Magic 8.3.706 and KLayout 0.30.14; open_pdks 1689ac3f (Magic tech 1.0.588-62-g1689ac3).
 - **Rebuild.** `scripts/gaps.sh --pdk sky130A` rewrites this page; `scripts/gaps.sh --pdk sky130A --check` fails if it would change.
 
 Each row has one status. The status and the value comparison take `sky130A_mr.drc` as the KLayout side; the other decks have their own columns.
@@ -25,8 +25,8 @@ In the Magic column each statement reads `value [styles] :line`, with the styles
 | Part | both | both, values differ | folded | same name for another check | in the deck, did not fire on its case | Magic only | KLayout only | total |
 |---|---|---|---|---|---|---|---|---|
 | via2 and up, MiM caps, rdl | 43 | 1 | 4 | 0 | 0 | 7 | 29 | 84 |
-| Front end, li, mcon, met1, via1 | 33 | 0 | 1 | 3 | 7 | 86 | 176 | 306 |
-| all | 76 | 1 | 5 | 3 | 7 | 93 | 205 | 390 |
+| Front end, li, mcon, met1, via1 | 34 | 0 | 1 | 3 | 6 | 86 | 176 | 306 |
+| all | 77 | 1 | 5 | 3 | 6 | 93 | 205 | 390 |
 
 ## KLayout runs
 
@@ -287,7 +287,7 @@ Cases: 132 in the `gaps` set.
 | met1.4a | KLayout only | – | m1.4a 0.005 [BEOL] :1025; m1.4a_a – [BEOL] :1030 | m1.4a 0.005 [BEOL] :484 |  |
 | met1.5 | both | 0.06 [FUR] :4607 | m1.5 0.06 [BEOL & backend_flow = AL] :1056 | m1.5 0.06 [BEOL & backend_flow = AL] :491 | s_m1_adj_mcon: Magic FUR, KLayout harness,menu |
 | met1.6 | both | 0.083 µm² [FUR] :4603 | m1.6 0.083 µm² [BEOL] :1035 | m1.6 0.083 µm² [BEOL] :485 | s_m1_area: Magic FUR, KLayout harness,lydrc,lydrc_feol,menu |
-| met1.7 | in the deck, did not fire on its case: Magic reported nothing on s_m1_hole, s_m1_hole_boxes | 0.14 µm² [U] :4619 | m1.7 0.14 µm² [BEOL] :1040 | m1.7 0.14 µm² [BEOL] :486 | s_m1_hole: Magic no, KLayout harness,lydrc,lydrc_feol,menu; s_m1_hole_boxes: Magic no, KLayout harness,lydrc,lydrc_feol,menu |
+| met1.7 | both | 0.14 µm² [U] :4619 | m1.7 0.14 µm² [BEOL] :1040 | m1.7 0.14 µm² [BEOL] :486 | s_m1_hole: Magic U, KLayout harness,lydrc,lydrc_feol,menu; s_m1_hole_boxes: Magic U, KLayout harness,lydrc,lydrc_feol,menu |
 | mf.1 | KLayout only | – | – | mf.1 0.8 [FEOL; only in lydrc_feol] :703 |  |
 | mf.2 | KLayout only | – | – | mf.2 7.2 [FEOL; only in lydrc_feol] :704 |  |
 | mf.3 | KLayout only | – | – | mf.3 2.76 [FEOL; only in lydrc_feol] :705 |  |
@@ -501,7 +501,6 @@ Each line gives a rule and the cases, controls left out, on which one engine rep
 - `lvtn.1a`: i_lvtn_straddle, s_lvtn_alone
 - `met1.1`: s_m1_30deg, s_m1_30deg_b
 - `met1.3a`: s_m1_huge_space
-- `met1.7`: s_m1_hole, s_m1_hole_boxes
 - `MR_lvtn.OVL.2`: i_lvtn_straddle
 - `npc.1`: c_npc_narrow, s_npc_alone
 - `nsdm.2`: i_nsdm_narrow, s_nsdm_alone

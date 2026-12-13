@@ -44,7 +44,7 @@ fi
 # Exporting PDK on its own is not enough. The image derives PDKPATH,
 # SPICE_USERINIT_DIR and KLAYOUT_PATH from the PDK that was selected when the
 # image was built (ihp-sg13g2), and nothing recomputes them when PDK changes.
-# Measured on 2026.04 AND re-confirmed on 2026.08, with only the exports below
+# Measured on 2026.04, re-confirmed on 2026.08 and 2026.11, with only the exports below
 # and no switcher:
 #
 #   PDK                sky130A
@@ -60,7 +60,7 @@ fi
 # Its name is a trap. The script's own usage line calls it "sak-pdk", and there
 # is no sak-pdk on PATH in this image - the file is sak-pdk-script.sh.
 #
-# Sourcing it must not be allowed to kill the caller. On 2026.08 the switcher
+# Sourcing it must not be allowed to kill the caller. On 2026.08 and 2026.11 the switcher
 # ends with:
 #
 #     [ -n "$KLAYOUT_PYTHONPATH" ] && echo ...
@@ -93,15 +93,17 @@ unset _asicedu_pdk
 # Leaving it set alongside PDK=sky130A is a combination that does not exist, and
 # LibreLane dies on it in about a second with a glob error naming a path under
 # sky130A/libs.ref/sg13g2_stdcell/. The table below is the one that the image's
-# login script and sak-pdk-script.sh use. Its rows for the four PDKs in the
-# 2026.08 image were checked against their libs.ref folders. For a PDK the table
-# doesn't know, the variable is unset rather than left naming another PDK's
-# library.
+# login script and sak-pdk-script.sh use. Its rows were checked against the
+# libs.ref folders of the four PDKs in the 2026.08 image and the six in the
+# 2026.11 image, which adds asap7 and ics55. For a PDK the table doesn't know,
+# the variable is unset rather than left naming another PDK's library.
 case "${PDK}" in
   sky130A | sky130B) export STD_CELL_LIBRARY=sky130_fd_sc_hd ;;
   ihp-sg13g2) export STD_CELL_LIBRARY=sg13g2_stdcell ;;
   ihp-sg13cmos5l) export STD_CELL_LIBRARY=sg13cmos5l_stdcell ;;
   gf180mcuC | gf180mcuD) export STD_CELL_LIBRARY=gf180mcu_fd_sc_mcu7t5v0 ;;
+  ics55) export STD_CELL_LIBRARY=ICsprout55_SC9T_BASIC_SVT ;;
+  asap7) export STD_CELL_LIBRARY=asap7sc7p5t ;;
   *) unset STD_CELL_LIBRARY ;;
 esac
 # KLayout's gf180mcu technology reads GF_PDK_OPTION. The switcher sets it for
@@ -133,20 +135,29 @@ export XSCHEMRC="${DESIGNS}/common/xschemrc"
 # where KLayout finds the sky130A technology and the skywater130 library. The
 # case statement skips the append when the folder is already on the path, as
 # it is when this file is sourced a second time.
-case ":${KLAYOUT_PATH:-}:" in
-  *":${DESIGNS}/klayout:"*) ;;
-  *) export KLAYOUT_PATH="${KLAYOUT_PATH:+${KLAYOUT_PATH}:}${DESIGNS}/klayout" ;;
-esac
-# Register only the library of the PDK loaded above (sky130_magic for sky130A).
-# With KMP_PDKS unset, the plugin starts a Magic process for each of the
-# image's four PDKs, and KLayout takes longer to start.
 #
-# The plugin supports sky130A, gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l. For
-# any other PDK, KMP_PDKS is unset, so the plugin registers every supported PDK
-# the image has. Set to a name it doesn't support, the plugin would register no
-# library and log an error each time KLayout starts.
+# With KMP_PDKS set to the PDK loaded above, the plugin registers only that
+# PDK's library (sky130_magic for sky130A). With KMP_PDKS unset, the plugin
+# starts a Magic process for each of the four PDKs it supports, and KLayout
+# takes longer to start.
+#
+# The plugin supports sky130A, gf180mcuD, ihp-sg13g2 and ihp-sg13cmos5l, the
+# four PDKs in the 2026.11 image with a Magic technology. For any other PDK, such as asap7 and ics55 (new
+# in 2026.11), the plugin stays off KLAYOUT_PATH. Loaded there, it would add
+# the libraries of all four PDKs it supports, and a Magic menu that can't work
+# on the loaded PDK's layouts. Set to a name it doesn't support, KMP_PDKS would
+# make the plugin log an error each time KLayout starts, so it is unset. This
+# file doesn't take the folder off KLAYOUT_PATH: sak-pdk-script.sh, sourced
+# above, resets KLAYOUT_PATH, so a shell that moves from sky130A to asap7 loses
+# the folder there.
 case "${PDK}" in
-  sky130A | gf180mcuD | ihp-sg13g2 | ihp-sg13cmos5l) export KMP_PDKS="${PDK}" ;;
+  sky130A | gf180mcuD | ihp-sg13g2 | ihp-sg13cmos5l)
+    case ":${KLAYOUT_PATH:-}:" in
+      *":${DESIGNS}/klayout:"*) ;;
+      *) export KLAYOUT_PATH="${KLAYOUT_PATH:+${KLAYOUT_PATH}:}${DESIGNS}/klayout" ;;
+    esac
+    export KMP_PDKS="${PDK}"
+    ;;
   *) unset KMP_PDKS ;;
 esac
 # The plugin's cache of generated cells. Its default folder is under
@@ -258,4 +269,10 @@ case ";${QT_LOGGING_RULES:-};" in
 esac
 
 echo "ASIC-EDU: PDK=${PDK:-unset}  PDK_ROOT=${PDK_ROOT:-unset}  designs=${DESIGNS}"
+# What the two PDKs new in 2026.11 can't do, from the files the image ships
+# for them (smoke_test.sh asap7 and smoke_test.sh ics55 list them).
+case "${PDK}" in
+  asap7) echo "          asap7 has no Magic technology or netgen setup; use KLayout for layout, DRC and LVS." ;;
+  ics55) echo "          ics55 is digital only: no SPICE models, XSchem symbols, Magic or netgen." ;;
+esac
 echo "          run 'mod' to list course modules, or 'mod <name>' to enter one."

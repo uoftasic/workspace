@@ -588,14 +588,17 @@ class Shipped(unittest.TestCase):
 
     def test_rule_counts_per_style(self):
         # GAPS section 1 tables (sky130A's text says 287; its own TSV has 286 rows)
+        # IHP tech 1.0.2 (2026.11 image) adds six statements to 1.0.1's: an
+        # edge4way for pSD.e/f and five Cnt.a widths of tap and varactor contacts.
         want = {"sky130A": (249, 283, 110), "gf180mcuD": (181, 202, 172),
-                "ihp-sg13g2": (307, 367, 281)}
+                "ihp-sg13g2": (313, 373, 287)}
         for pdk, (fast, full, routing) in want.items():
             c = pdkdata.load(pdk).drc["counts"]["per_style"]
             self.assertEqual((c["drc(fast)"], c["drc(full)"], c["drc(routing)"]), (fast, full, routing), pdk)
-        # ihp-sg13cmos5l's table counts the 257 statements with a why-text
+        # ihp-sg13cmos5l's table counts the 257 statements with a why-text;
+        # tech 1.0.2 adds the same six as on ihp-sg13g2
         rules = [r for r in pdkdata.load("ihp-sg13cmos5l").rules() if r["why"]]
-        self.assertEqual(len(rules), 257)
+        self.assertEqual(len(rules), 263)
         self.assertEqual(sum(1 for r in rules if r["styles"] == ["drc(full)"]), 38)
 
     def test_layers_magic_ignores(self):

@@ -4,11 +4,11 @@
 # scripts/start_vnc.sh) is what selects it. This file records which build
 # that tag ships, so a new tag can be checked against it.
 #
-# Read from hpretl/iic-osic-tools:2026.08 on 2026-11-15. That image has no
-# volare; it ships ciel 2.6.1, which names a PDK build by its open_pdks
+# Read from hpretl/iic-osic-tools:2026.11 on 2026-12-07. That image has no
+# volare; it ships ciel 3.3.0, which names a PDK build by its open_pdks
 # commit, the same hash volare uses:
-#   ciel output --pdk-family sky130   ->  026824c7969ce6f4fc9678e6ca04b0a06a596c4b
-#   cat /foss/pdks/sky130A/SOURCES    ->  open_pdks 026824c7969ce6f4fc9678e6ca04b0a06a596c4b
+#   ciel output --pdk-family sky130   ->  1689ac3f2dc763876eaf967227c7dfe831b031ae
+#   cat /foss/pdks/sky130A/SOURCES    ->  open_pdks 1689ac3f2dc763876eaf967227c7dfe831b031ae
 #
 # When IMAGE_TAG changes, run those two in the new image, update
 # VOLARE_BUILD, and run scripts/smoke_test.sh again.
@@ -16,5 +16,5 @@
 # See: https://github.com/fossi-foundation/volare
 
 PDK=sky130A
-VOLARE_BUILD=026824c7969ce6f4fc9678e6ca04b0a06a596c4b
-IMAGE_TAG=2026.08
+VOLARE_BUILD=1689ac3f2dc763876eaf967227c7dfe831b031ae
+IMAGE_TAG=2026.11

@@ -264,6 +264,10 @@ class LvsTest(unittest.TestCase):
             self.assertAlmostEqual(x, 1.50, 3)
             self.assertAlmostEqual(y, 1.30, 3)
         self.assertGreater(out.rdb.count(lvsjob_cat("CAT_LAYOUT_ONLY")), 0)
+        # netgen 1.5.332 also lists Y's pins, which it could not pair: the layout
+        # has a port Y, so no item may say that Magic made no port of it.
+        pins = [f["text"] for f in out.findings if f["category"] == lvsjob_cat("CAT_PINS")]
+        self.assertFalse([t for t in pins if "Magic made no port" in t], pins)
 
     def test_texts_only_fails_pin_matching(self):
         path, sch, top = case_paths("inv")

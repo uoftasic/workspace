@@ -11,13 +11,16 @@ whose own documentation says how to start it with a desktop.
 [README.md](README.md) describes the package in full; this guide links to
 it where the details are.
 
-The transcripts below were run on 2026-11-24 with version 0.6.0, and
-those whose output version 0.6.2 changes were run again with 0.6.2 on the
-same day; those whose output version 0.6.3 changes were run again with
-0.6.3 on 2026-11-25. They and the screenshots come from the image
+The transcripts below were run on 2026-12-07 with version 0.6.5, in the
+image that version pins,
+`hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380`
+(the 2026.11 release: KLayout 0.30.14, Magic 8.3.706, netgen 1.5.332,
+sky130A from open_pdks 1689ac3f). The screenshots were taken with earlier versions, in the
+image that those versions pinned,
 `hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7`
-(KLayout 0.30.11, Magic 8.3.681, netgen 1.5.323, sky130A from open_pdks
-026824c7), with the image's `PDK` variable set to `sky130A`. The repository
+(the 2026.08 release: KLayout 0.30.11, Magic 8.3.681, netgen 1.5.323,
+sky130A from open_pdks 026824c7), so the versions they show are those.
+Both ran with the image's `PDK` variable set to `sky130A`. The repository
 was mounted into the container at `/foss/designs/klayout-magic-pcells`, as
 `tools/screenshots/take.sh` mounts it, except where a section says
 otherwise. In your own setup, use the folder you cloned the repository into
@@ -74,7 +77,7 @@ package under Current Packages:
 ![KLayout's Salt Package Manager, Current Packages tab, with klayout-magic-pcells 0.5.0 selected: its title, description and the licence Apache-2.0](docs/img/guide/salt-package.png)
 
 The screenshot was taken at version 0.5.0. The list shows the version that
-the package's `grain.xml` gives, which is 0.6.4 for this version.
+the package's `grain.xml` gives, which is 0.6.5 for this version.
 
 For this guide the package was installed with the link above and checked
 only in this list. Installing through the Package Manager's Install tab, or
@@ -105,16 +108,16 @@ configuration (config file: none)
   job_timeout    1800.0                                                       default
   netgen         /foss/tools/bin/netgen                                       default (netgen on PATH)
   menu           True                                                         default
-klayout module 0.30.11
+klayout module 0.30.14
 
 sky130A -> library sky130_magic
   magicrc        /foss/pdks/sky130A/libs.tech/magic/sky130A.magicrc           default ($PDK_ROOT/<pdk>/libs.tech/magic/<pdk>.magicrc)
   manifest       /foss/designs/klayout-magic-pcells/python/klayout_magic_pcells/data/manifest-sky130A.json default (shipped)
   netgen_setup   /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl        default ($PDK_ROOT/<pdk>/libs.tech/netgen/<pdk>_setup.tcl)
-  Magic started in 0.38 s: Version 8.3 revision 681.  Compiled on Tue Aug 25 11:50:23 AM CEST 2026.
-  magic 8.3.681, tech 1.0.588-56-g026824c (sky130A), PDK commit 026824c7969ce6f4fc9678e6ca04b0a06a596c4b, namespace sky130, Tcl 8.6.14
+  Magic started in 0.44 s: Version 8.3 revision 706.  Compiled on Mon Nov 23 04:18:12 PM CET 2026.
+  magic 8.3.706, tech 1.0.588-62-g1689ac3 (sky130A), PDK commit 1689ac3f2dc763876eaf967227c7dfe831b031ae, namespace sky130, Tcl 8.6.14
   manifest matches the running Magic (60 devices, 13 box-paint generators)
-  sky130_fd_bs_flash__special_sonosfet_star defaults generated in 29.6 ms (sky130_fd_bs_flash__special_sonosfet_star_BXHNFL)
+  sky130_fd_bs_flash__special_sonosfet_star defaults generated in 26.7 ms (sky130_fd_bs_flash__special_sonosfet_star_BXHNFL)
 ```
 
 `doctor` also looks for netgen and each PDK's netgen setup file, which
@@ -329,6 +332,10 @@ as GDS or OASIS.
 The second stamp is a hidden PCell parameter, `kmp_created`, which KLayout
 saves with the other parameters. For the nfet above it holds
 `kmp1;magic=8.3.681;tech=1.0.588-56-g026824c;pdk=sky130A;digest=0a8dc874da95`.
+The screenshot comes from the 2026.08 image; in the 2026.11 image that
+version 0.6.5 pins, an nfet's stamps read
+`kmp1;magic=8.3.706;tech=1.0.588-62-g1689ac3;pdk=sky130A;digest=2f80616d629c`,
+followed in the GDS property by the key and `grid=5`.
 When a file is opened again under another Magic, another PDK version or
 edited generator code, the PCell logs a warning that the instance was
 created with one stamp and regenerated with another. A third hidden
@@ -447,11 +454,8 @@ The examples below use layouts of the case suite, the test layouts that
 `tests/cases/build.py` draws for each PDK, in sets such as `hier`, `gaps`
 and `inverters`; a case is the file `<set>/<case>.gds`. The screenshots
 show them open in KLayout under the sky130A technology. The command-line
-transcripts of these sections were run on 2026-11-24 with version 0.6.0,
-and those of `drc` on hierarchical cases and of `layers` on `a_no_nsdm`
-again with version 0.6.2; those of `drc` and `extract` that mention the
-export, and the transcript under [Job directories](#job-directories),
-ran again with version 0.6.3 on 2026-11-25. All ran through
+transcripts of these sections were run on 2026-12-07 with version 0.6.5,
+like the others. All ran through
 `scripts/in_image.sh`, which mounts the
 repository at `/repo` and sets `KMP_CACHE_DIR=/repo/out/cache`. The cases
 were built with
@@ -577,7 +581,7 @@ Magic DRC (drc(full), hierarchical) of inv_pcell on sky130A: no errors. inv_pcel
 
 It exits 0. The two transistor cells, checked on their own, have three
 met1.6 boxes each. One of the six items, under "met1.6/only when
-sky130_fd_pr__nfet_01v8__kmp_e044c2db is checked on its own", reads:
+sky130_fd_pr__nfet_01v8__kmp_f9acc57e is checked on its own", reads:
 
 ```
 Metal1 minimum area < 0.083um^2 (met1.6); Magic types: allm1, obsm1; GDS layers: 68/20 (met1.drawing), 68/13 (met1.res), 68/98 (MET1BLOCK); information only
@@ -651,11 +655,11 @@ Magic DRC (drc(full), hierarchical) of inv_base_all_h on sky130A: 36 error boxes
 $ time python3 -m klayout_magic_pcells drc inv_base_all_h.gds --box -0.592,0,1.592,1.5
 Magic DRC (drc(full), hierarchical) of inv_base_all_h on sky130A in the area -0.592,0,1.592,1.5 um: 11 error boxes, 4 rules, in 1 cell. inv_base_all_h: 11 error boxes; Magic's drc list count total 5 in the top cell, 7 over the 2 cells checked; of the 9 boxes the subcells' own checks list, 1 is in the top cell's check (reported there), 0 only in the flattened layout's check, 8 only when the subcell is checked on its own (information, not counted). The report has 9 notes about the export (category Export, information).
 
-real	0m0.158s
+real	0m0.196s
 ```
 
 The area is the one that the view of the screenshot showed. The second
-command took 0.16 s, since it read the first command's results from the
+command took 0.20 s, since it read the first command's results from the
 job cache.
 
 ## LVS with netgen
@@ -692,9 +696,11 @@ again. From the command line:
 
 ```
 $ python3 -m klayout_magic_pcells lvs inv_open_drain.gds --schematic inv_open_drain.spice -o inv_open_drain.lyrdb --report inv_open_drain.lvs.txt
-lvs: inv_open_drain against inv_open_drain in inv_open_drain.spice (sky130A): netgen: Netlists do not match. The layout does not match. 2 markers in the report.
+lvs: inv_open_drain against inv_open_drain in inv_open_drain.spice (sky130A): netgen: Netlists do not match. The layout does not match. 4 markers in the report.
   netgen/net only in the layout: a_300_260#, Magic type ndif at (1.500, 1.300): layout sky130_fd_pr__nfet_01v8 pin 1|3 x1; netgen found no schematic net to pair it with
   netgen/nets that differ: Y, Magic type li at (2.250, 2.600): layout sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1; schematic sky130_fd_pr__nfet_01v8 pin 1|3 x1, sky130_fd_pr__pfet_01v8_hvt pin 1|3 x1
+  netgen/pins: layout pin Y has no partner among the pins of inv_open_drain
+  netgen/pins: schematic pin Y has no partner among the layout's pins; the layout's pin Y is on a net that netgen could not pair with the schematic's
   Export/Magic does not read this layer: 1 item
 $ python3 -m klayout_magic_pcells lvs inv.gds --schematic inv.spice
 lvs: inv against inv in inv.spice (sky130A): netgen: Circuits match uniquely. The layout matches.
@@ -704,7 +710,10 @@ lvs: inv against inv in inv.spice (sky130A): netgen: Circuits match uniquely. Th
 The first exits 1, the second 0. `lvs` reports a match only when netgen's
 final result says the circuits match and no property, pin or port error
 follows. `--report` copies netgen's report, and `--json` writes the
-verdict and the findings. The netgen in the image is 1.5.323.
+verdict and the findings. The netgen in the image is 1.5.332, which also
+lists the pins of the nets it could not pair, so the open drain's report
+has two `netgen/pins` items for Y after its two net items; with netgen
+1.5.323 it had the net items only.
 
 ## Extract with Magic
 
@@ -734,7 +743,7 @@ extract: Magic extracted inv_open_drain (with parasitic capacitance, sky130A) in
 netlist: /repo/out/cases/sky130A/inverters/inv_open_drain.magic.pex.spice
   Export/Magic does not read this layer: 1 item
 $ head -3 inv_open_drain.magic.pex.spice
-* Written by klayout_magic_pcells 0.6.3: Magic's netlist of inv_open_drain (with parasitic capacitance, sky130A) from /repo/out/cases/sky130A/inverters/inv_open_drain.gds
+* Written by klayout_magic_pcells 0.6.5: Magic's netlist of inv_open_drain (with parasitic capacitance, sky130A) from /repo/out/cases/sky130A/inverters/inv_open_drain.gds
 * NGSPICE file created from inv_open_drain.ext - technology: sky130A
 $ printf "* my own netlist\n" > inv_open_drain.magic.spice
 $ python3 -m klayout_magic_pcells extract inv_open_drain.gds --rdb inv_open_drain.extract.lyrdb
@@ -976,10 +985,10 @@ dialog's correction as a warning:
 
 ```
 $ python3 -m klayout_magic_pcells generate sky130_fd_pr__nfet_01v8 w=1.5 l=0.5 nf=3 -o nfet.gds
-wrote nfet.gds: sky130_fd_pr__nfet_01v8__kmp_43604ed3 (sky130_magic.nfet_01v8(w=1.5 l=0.5 nf=3)), bbox (-1.965,-1.745;1.965,1.745) um
+wrote nfet.gds: sky130_fd_pr__nfet_01v8__kmp_7c5ac5b3 (sky130_magic.nfet_01v8(w=1.5 l=0.5 nf=3)), bbox (-1.965,-1.745;1.965,1.745) um
 $ python3 -m klayout_magic_pcells generate sky130_fd_pr__nfet_01v8 l=0.1 -o nfet_short.gds
 Warning: sky130_magic nfet_01v8: Magic's dialog shows l=0.15 (entered 0.1): Mos length must be >= 0.15 um
-wrote nfet_short.gds: sky130_fd_pr__nfet_01v8__kmp_7fef7f47 (sky130_magic.nfet_01v8(w=0.420 l=0.150 nf=1)), bbox (-1,-1.205;1,1.205) um
+wrote nfet_short.gds: sky130_fd_pr__nfet_01v8__kmp_256217cc (sky130_magic.nfet_01v8(w=0.420 l=0.150 nf=1)), bbox (-1,-1.205;1,1.205) um
 ```
 
 `audit` reads a file without registering a library and reports the cells
@@ -992,11 +1001,11 @@ geometry. It exits 1 when it finds a problem.
 ```
 $ python3 -m klayout_magic_pcells audit nfet.gds
 nfet.gds: dbu 0.001 um
-  sky130_fd_pr__nfet_01v8__kmp_43604ed3  ok
+  sky130_fd_pr__nfet_01v8__kmp_7c5ac5b3  ok
 1 sky130_magic cells, 0 with problems
 $ python3 -m klayout_magic_pcells audit nfet.gds --regen
 nfet.gds: dbu 0.001 um
-  sky130_fd_pr__nfet_01v8__kmp_43604ed3  ok
+  sky130_fd_pr__nfet_01v8__kmp_7c5ac5b3  ok
       regenerated: same as stored
 1 sky130_magic cells, 0 with problems
 ```
@@ -1013,16 +1022,16 @@ PDKs, and `cache clear` deletes every entry and every job directory:
 $ python3 -m klayout_magic_pcells cache stats
 {
  "entries": 2,
- "bytes": 20305,
+ "bytes": 20303,
  "versions": 1,
  "current": {
-  "sky130A": "3341d4166cfc",
-  "gf180mcuD": "6f871b6afc95",
-  "ihp-sg13g2": "93c824bbab27",
-  "ihp-sg13cmos5l": "e84b87de276f"
+  "sky130A": "5ec52257f20e",
+  "gf180mcuD": "db30c9b47826",
+  "ihp-sg13g2": "690b9acc6b58",
+  "ihp-sg13cmos5l": "7d96214052a0"
  },
  "pdk_of": {
-  "3341d4166cfc": "sky130A"
+  "5ec52257f20e": "sky130A"
  },
  "jobs": 0,
  "jobs_bytes": 0,
@@ -1031,13 +1040,13 @@ $ python3 -m klayout_magic_pcells cache stats
 $ python3 -m klayout_magic_pcells cache prune --pdk sky130A
 {
  "entries": 2,
- "bytes": 20305,
+ "bytes": 20303,
  "versions": 1,
  "current": {
-  "sky130A": "3341d4166cfc"
+  "sky130A": "5ec52257f20e"
  },
  "pdk_of": {
-  "3341d4166cfc": "sky130A"
+  "5ec52257f20e": "sky130A"
  },
  "jobs": 0,
  "jobs_bytes": 0,
@@ -1123,20 +1132,20 @@ until `cache prune` removed them:
 $ KMP_JOB_KEEP=1 python3 -m klayout_magic_pcells drc inv_base_all_h.gds --no-cache
 Magic DRC (drc(full), hierarchical) of inv_base_all_h on sky130A: 36 error boxes, 7 rules, in 1 cell. inv_base_all_h: 36 error boxes; Magic's drc list count total 5 in the top cell, 7 over the 2 cells checked; of the 47 boxes the subcells' own checks list, 7 are in the top cell's check (reported there), 0 only in the flattened layout's check, 40 only when the subcell is checked on its own (information, not counted). The report has 9 notes about the export (category Export, information).
 $ ls /repo/out/cache/jobs/sky130A/drc
-00691910f49428b2fb8df80ffa39e10642720d2db972b4fd9c1fd0f7887aea27
-15441814466ae6669fb2605227ab39cd48393fe03e1923192e2795b73c70626d
-20fef35b3847ff3a641c659a3937708f4422748e09e891476fd4822ad8d82684
-451bfb5f3185f9dd5193d061a7026516f81370db49c01b213dfc754935fc6888
-a528f940a965124032f4cd940f9c5984ff5d2b72a5a79fe538f6939a2ca5cb32
-tmp-ky4l6ug8
-tmp-vbil_rs5
+3d6a08470166c60b857ec4df04f85364b63b86f321d052c91ec323dfdd948d5a
+70a51ba5fee3b17c13a3c03ebac8de1ab8e1e489060af721f43c54422dba46a2
+9b6f84d49b6eb5735ac9f6c03ca155d7394819491d00198962177e2c9cfe9162
+a6d9c657f32c5152f612317ed23aad360ca92c0a9ace388dc2bbcce6d91fd364
+be384375c4924b80246e4f73638bb3826b1a20aeb9f28b9ab349dc978507e4d0
+tmp-atmj09sw
+tmp-w_o_0j7t
 $ python3 -m klayout_magic_pcells cache prune --pdk sky130A
-removed /repo/out/cache/jobs/sky130A/drc/tmp-ky4l6ug8
-removed /repo/out/cache/jobs/sky130A/drc/tmp-vbil_rs5
+removed /repo/out/cache/jobs/sky130A/drc/tmp-atmj09sw
+removed /repo/out/cache/jobs/sky130A/drc/tmp-w_o_0j7t
 {
  ...
- "jobs": 10,
- "jobs_bytes": 53742,
+ "jobs": 11,
+ "jobs_bytes": 58991,
  "root": "/repo/out/cache"
 }
 ```
@@ -1168,42 +1177,39 @@ Without options, the script runs the full sweep on all four PDKs. `--pdk`
 picks one PDK, `--quick` sweeps only each generator's defaults, and
 `--devices` takes a pattern of device names; the README's
 [Tests](README.md#tests) section lists the options. The quick run on
-sky130A below, on 2026-11-24 with version 0.6.0, took 6 minutes 57
-seconds, 3 minutes 7 seconds of them in the DRC step. This is its console
+sky130A below, on 2026-12-07 with version 0.6.5, took 9 minutes 3
+seconds, 4 minutes 11 seconds of them in the DRC step. This is its console
 output, without the `[INFO]` lines the image prints when a container
-starts. Version 0.6.4 has 410 unit tests, 96 backend tests and 132
-sky130A gaps cases, so a run of it prints `'ran': 410`, `'ran': 96` and
-`gaps=132` where this one prints 378, 95 and 130; the README's [Last full run](README.md#last-full-run) lists the
-checks that passed on 0.6.1 to 0.6.4:
+starts:
 
 ```
 $ scripts/parity.sh --pdk sky130A --quick
-[10:09:56] step 0: unit and backend tests
-[10:10:07] tests/unit: {'rc': 0, 'ran': 378, 'failures': 0, 'errors': 0, 'skipped': 2, 'ok': True, 'log': 'test_unit.log'}
-[10:12:36] tests/backend: {'rc': 0, 'ran': 95, 'failures': 0, 'errors': 0, 'skipped': 3, 'ok': True, 'log': 'test_backend.log'}
-[10:12:36] step 1: versions and the manifest check
-[10:12:39]   MANIFEST OK: /repo/python/klayout_magic_pcells/data/manifest-sky130A.json matches the installed Magic and sky130A (60 devices, 13 box-paint generators)
-[10:12:39] step 2: sweep
-[10:12:39]   73 points
-[10:12:39] step 3+4: path A, path D (Magic's dialog, under Xvfb) and path B (cold) in parallel
-[10:12:48]   path A 1.5 s, path D 9.2 s, path B 4.5 s {'memo': 240, 'disk': 0, 'magic': 73, 'evicted': 0, 'dialog_memo': 0, 'dialog_disk': 0, 'dialog_magic': 0}
-[10:12:48] step 4: path B (warm)
-[10:12:51]   warm 3.1 s {'memo': 240, 'disk': 73, 'magic': 0, 'evicted': 0, 'dialog_memo': 0, 'dialog_disk': 0, 'dialog_magic': 0}
-[10:12:51] step 5: per-point checks
-[10:12:52] step 5b: the dialog's bindings against the server's
-[10:12:52]   60 devices (60 records), 60 records with the same bindings
-[10:12:52] step 5c: box-paint generators through Magic's menu, under Xvfb
-[10:13:13]   13 points through the menu entries (deep n-well region (1.8V), deep n-well region (5.0V), mcon, n-well region with guard ring (1.8V), n-well region with guard ring (5.0V), substrate contact (1.8V), substrate contact (5.0V), substrate guard ring (1.8V), substrate guard ring (5.0V), via1, via2, via3, via4)
-[10:13:13] step 6: round trips
-[10:13:19] building DRC sheets
-[10:13:19] step 7: DRC (219 sheets; KLayout: sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1)
-[10:16:26]   DRC 186.9 s, 0 unassigned markers
-[10:16:26] step 8: extraction of MOSFET points
-[10:16:28] step 9: jobs, the plugin's Magic jobs against their references (tests/jobs)
-[10:16:28] jobs: building the case suite (inverters, gaps and controls sets)
-[10:16:28]   CASES sky130A controls=10 gaps=130 inverters=8
-[10:16:28] jobs: 11 units of work on 6 workers
-[10:16:53] jobs: PASS in 25.5 s (127.7 s of jobs)
+[01:01:12] step 0: unit and backend tests
+[01:01:26] tests/unit: {'rc': 0, 'ran': 410, 'failures': 0, 'errors': 0, 'skipped': 2, 'ok': True, 'log': 'test_unit.log'}
+[01:04:43] tests/backend: {'rc': 0, 'ran': 96, 'failures': 0, 'errors': 0, 'skipped': 3, 'ok': True, 'log': 'test_backend.log'}
+[01:04:43] step 1: versions and the manifest check
+[01:04:46]   MANIFEST OK: /repo/python/klayout_magic_pcells/data/manifest-sky130A.json matches the installed Magic and sky130A (60 devices, 13 box-paint generators)
+[01:04:46] step 2: sweep
+[01:04:47]   73 points
+[01:04:47] step 3+4: path A, path D (Magic's dialog, under Xvfb) and path B (cold) in parallel
+[01:04:57]   path A 1.7 s, path D 10.6 s, path B 5.1 s {'memo': 240, 'disk': 0, 'magic': 73, 'evicted': 0, 'dialog_memo': 0, 'dialog_disk': 0, 'dialog_magic': 0}
+[01:04:57] step 4: path B (warm)
+[01:05:00]   warm 3.3 s {'memo': 240, 'disk': 73, 'magic': 0, 'evicted': 0, 'dialog_memo': 0, 'dialog_disk': 0, 'dialog_magic': 0}
+[01:05:00] step 5: per-point checks
+[01:05:01] step 5b: the dialog's bindings against the server's
+[01:05:01]   60 devices (60 records), 60 records with the same bindings
+[01:05:01] step 5c: box-paint generators through Magic's menu, under Xvfb
+[01:05:24]   13 points through the menu entries (deep n-well region (1.8V), deep n-well region (5.0V), mcon, n-well region with guard ring (1.8V), n-well region with guard ring (5.0V), substrate contact (1.8V), substrate contact (5.0V), substrate guard ring (1.8V), substrate guard ring (5.0V), via1, via2, via3, via4)
+[01:05:24] step 6: round trips
+[01:05:30] building DRC sheets
+[01:05:31] step 7: DRC (219 sheets; KLayout: sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1)
+[01:09:42]   DRC 251.4 s, 0 unassigned markers
+[01:09:42] step 8: extraction of MOSFET points
+[01:09:44] step 9: jobs, the plugin's Magic jobs against their references (tests/jobs)
+[01:09:44] jobs: building the case suite (inverters, gaps and controls sets)
+[01:09:44]   CASES sky130A controls=10 gaps=132 inverters=8
+[01:09:44] jobs: 11 units of work on 6 workers
+[01:10:14] jobs: PASS in 30.0 s (148.8 s of jobs)
 PARITY PASS 73/73
 ```
 
@@ -1227,20 +1233,22 @@ starts with the versions it ran with:
 |---|---|
 | pdk | `sky130A` |
 | library | `sky130_magic` |
-| image | `hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7` |
-| magic | `8.3.681` |
-| tech | `1.0.588-56-g026824c` |
-| pdk_commit | `026824c7969ce6f4fc9678e6ca04b0a06a596c4b` |
-| klayout | `0.30.11` |
+| image | `hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380` |
+| magic | `8.3.706` |
+| tech | `1.0.588-62-g1689ac3` |
+| pdk_commit | `1689ac3f2dc763876eaf967227c7dfe831b031ae` |
+| klayout | `0.30.14` |
 | klayout_drc | `sky130A_mr.drc with beol=true, feol=true, floating_met=false, offgrid=true, seal=false, thr=1` |
-| repo | `65fb768c44c7fb8a8cebf9539c7c752ad002ea6d-dirty` |
+| repo | `unknown` |
 | seed | `1121` |
 | points | `73` |
-| seconds | `417.4` |
+| seconds | `541.5` |
 ```
 
-`repo` is the commit the run used; `-dirty` means that the working tree
-had changes that weren't committed, here to the documentation only. Then
+`repo` is the commit the run used, with `-dirty` when the working tree
+had changes that weren't committed; it is `unknown` here because the run
+was made from a git worktree, whose repository the container doesn't
+see. Then
 come the test results, the jobs step (below), and the results per device
 family and per device; a failed check shows its name in the last column:
 
@@ -1288,7 +1296,7 @@ sky130A --out out/jobs/sky130A`).
 quick run above, the report's "Jobs step" section starts:
 
 ```
-PASS in 25.5 s on 6 workers; the jobs' own times add up to 128.4 s, the estimate for one CPU (measured with the workers running at once); 11 units of work; cases: controls 10, gaps 130, inverters 8
+PASS in 30.0 s on 6 workers; the jobs' own times add up to 149.6 s, the estimate for one CPU (measured with the workers running at once); 11 units of work; cases: controls 10, gaps 132, inverters 8
 ```
 
 A table of the checks with their passes and failures follows. A quick run
@@ -1312,13 +1320,13 @@ lists them.
 Without `--pdk`, the script runs the four PDKs one after another and also
 writes `out/parity/summary.md`. The README's [Last full
 run](README.md#last-full-run) section has the results of the latest full
-run over the four PDKs, and says what changed in the code after it. That
-run, on 2026-11-24 on version 0.6.0's code before those changes, ran
-`scripts/parity.sh --pdk <pdk> --jobs 2` for each PDK, the four in their own
-containers at the same time, and then wrote the summary with
-`run_sweep.py --summary`. The summary said `PARITY PASS over 4 PDKs`:
-10,399 of 10,399 points passed, and the jobs step passed on every PDK. The
-run took 66 minutes.
+run over the four PDKs, and the changes of each version. That run, on
+2026-12-07 on version 0.6.5's code, ran `scripts/parity.sh --pdk <pdk>
+--jobs 2` for each PDK, the four in their own containers at the same
+time, and took 84 minutes. All 10,399 points passed; on gf180mcuD the
+jobs step failed one baseline that Magic 8.3.706 changes, and after that
+baseline was updated, gf180mcuD's full run was repeated and passed.
+`run_sweep.py --summary` then said `PARITY PASS over 4 PDKs`.
 
 ## How the screenshots were made
 

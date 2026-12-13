@@ -3,10 +3,17 @@
 # -z gives KLayout a hidden main window, which the plugin needs for its Magic
 # menu; under -zz or -b KLayout has no main window. The offscreen platform lets
 # it run without a display. The script prints the technologies, the libraries
-# and the Magic menu's entries, one per line, then builds a
-# sky130_fd_pr__nfet_01v8 PCell from the plugin's sky130_magic library. The
-# plugin asks Magic for that cell.
+# and the Magic menu's entries, one per line. Then it builds the PCell named in
+# SMOKE_KMP_CELL from the klayout-magic-pcells library named in SMOKE_KMP_LIB
+# (sky130_fd_pr__nfet_01v8 from sky130_magic when they are unset). The plugin
+# asks Magic for that cell. smoke_test.sh sets SMOKE_KMP_LIB to "" for a PDK
+# that the plugin doesn't support, and nothing is built.
+import os
+
 import pya
+
+kmp_lib = os.environ.get("SMOKE_KMP_LIB", "sky130_magic")
+kmp_cell = os.environ.get("SMOKE_KMP_CELL", "sky130_fd_pr__nfet_01v8")
 
 for name in pya.Technology.technology_names():
     print("TECH " + name)
@@ -23,10 +30,10 @@ if mw is not None and mw.menu().is_menu("kmp_magic_menu"):
         if title:
             print("MENUITEM " + title)
 
-if pya.Library.library_by_name("sky130_magic") is not None:
+if kmp_lib and pya.Library.library_by_name(kmp_lib) is not None:
     layout = pya.Layout()
-    cell = layout.create_cell("sky130_fd_pr__nfet_01v8", "sky130_magic", {})
+    cell = layout.create_cell(kmp_cell, kmp_lib, {})
     if cell is not None and not cell.bbox().empty():
-        print("PCELL sky130_fd_pr__nfet_01v8 %s" % cell.dbbox())
+        print("PCELL %s %s" % (kmp_cell, cell.dbbox()))
     else:
         print("PCELL none")

@@ -10,10 +10,10 @@
   "Front end, li, mcon, met1, via1": {
    "KLayout only": 176,
    "Magic only": 86,
-   "both": 33,
+   "both": 34,
    "both, values differ": 0,
    "folded": 1,
-   "in the deck, did not fire on its case": 7,
+   "in the deck, did not fire on its case": 6,
    "measured on other shapes": 0,
    "same name for another check": 3
   },
@@ -28,7 +28,7 @@
    "same name for another check": 0
   }
  },
- "image": "hpretl/iic-osic-tools@sha256:3c371645b19c6f6564dc8c7b21e39ad1c1833d274fe5b85639afe1ba9d7987e7",
+ "image": "hpretl/iic-osic-tools@sha256:bc8a36ad88a3c9a8edf24cb4fa97141aaa570e1243be50b28eb90f980498e380",
  "one_side": {
   "klayout": {
    "MR_lvtn.OVL.2": [
@@ -61,10 +61,6 @@
    ],
    "met1.3a": [
     "s_m1_huge_space"
-   ],
-   "met1.7": [
-    "s_m1_hole",
-    "s_m1_hole_boxes"
    ],
    "npc.1": [
     "c_npc_narrow",
@@ -246,9 +242,9 @@
  },
  "pdk": "sky130A",
  "pdk_source": {
-  "magic_tech_version": "1.0.588-56-g026824c",
-  "open_pdks": "026824c7969ce6f4fc9678e6ca04b0a06a596c4b",
-  "tech_sha256": "1883e688dfa20e92ad0c33d74b21cd5def056688ad389de5cb81ab6961464cbd"
+  "magic_tech_version": "1.0.588-62-g1689ac3",
+  "open_pdks": "1689ac3f2dc763876eaf967227c7dfe831b031ae",
+  "tech_sha256": "55fdebfa329544c1cb1e22a3817461603f1dea9a41638b26af8c7751b3e0cc6a"
  },
  "runs": [
   {
@@ -279,8 +275,8 @@
  "schema": 1,
  "tested": true,
  "tools": {
-  "klayout": "KLayout 0.30.11",
-  "magic": "8.3.681"
+  "klayout": "KLayout 0.30.14",
+  "magic": "8.3.706"
  },
  "rows": [
   {"key":"cap2m.1","klayout":[{"deck":"sky130A_mr.drc","name":"cap2m.1","runs":["harness","menu"],"unit":"um","value":1.0,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":845,"switch":"FEOL","tags":[]}]}],"magic":[{"file":"sky130A.tech","id":"cap2m.1","id_text":"cap2m.1","line":4914,"operand":false,"styles":["drc(fast)","drc(full)"],"unit":"um","value":1.0}],"note":"","part":"via2 and up, MiM caps, rdl","status":"both","tested":[]},
@@ -518,7 +514,7 @@
   {"key":"met1.4a","klayout":[{"deck":"sky130A_mr.drc","name":"m1.4a","runs":["harness","menu"],"unit":"um","value":0.005,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1025,"switch":"BEOL","tags":[]}]},{"deck":"sky130A_mr.drc","name":"m1.4a_a","runs":["harness","menu"],"unit":null,"value":null,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1030,"switch":"BEOL","tags":[]}]},{"deck":"sky130A.lydrc","name":"m1.4a","runs":["lydrc","lydrc_feol"],"unit":"um","value":0.005,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":484,"switch":"BEOL","tags":[]}]}],"magic":[],"note":"","part":"Front end, li, mcon, met1, via1","status":"KLayout only","tested":[]},
   {"key":"met1.5","klayout":[{"deck":"sky130A_mr.drc","name":"m1.5","runs":["harness","menu"],"unit":"um","value":0.06,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1056,"switch":"BEOL & backend_flow = AL","tags":[]}]},{"deck":"sky130A.lydrc","name":"m1.5","runs":["lydrc","lydrc_feol"],"unit":"um","value":0.06,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":491,"switch":"BEOL & backend_flow = AL","tags":[]}]}],"magic":[{"file":"sky130A.tech","id":"met1.5","id_text":"met1.5","line":4607,"operand":false,"styles":["drc(fast)","drc(full)","drc(routing)"],"unit":"um","value":0.06}],"note":"","part":"Front end, li, mcon, met1, via1","status":"both","tested":[{"case":"s_m1_adj_mcon","klayout":["harness","menu"],"magic":"FUR"}]},
   {"key":"met1.6","klayout":[{"deck":"sky130A_mr.drc","name":"m1.6","runs":["harness","menu"],"unit":"um2","value":0.083,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1035,"switch":"BEOL","tags":[]}]},{"deck":"sky130A.lydrc","name":"m1.6","runs":["lydrc","lydrc_feol"],"unit":"um2","value":0.083,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":485,"switch":"BEOL","tags":[]}]}],"magic":[{"file":"sky130A.tech","id":"met1.6","id_text":"met1.6","line":4603,"operand":false,"styles":["drc(fast)","drc(full)","drc(routing)"],"unit":"um2","value":0.083}],"note":"","part":"Front end, li, mcon, met1, via1","status":"both","tested":[{"case":"s_m1_area","klayout":["harness","lydrc","lydrc_feol","menu"],"magic":"FUR"}]},
-  {"key":"met1.7","klayout":[{"deck":"sky130A_mr.drc","name":"m1.7","runs":["harness","menu"],"unit":"um2","value":0.14,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1040,"switch":"BEOL","tags":[]}]},{"deck":"sky130A.lydrc","name":"m1.7","runs":["lydrc","lydrc_feol"],"unit":"um2","value":0.14,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":486,"switch":"BEOL","tags":[]}]}],"magic":[{"file":"sky130A.tech","id":"met1.7","id_text":"met1.7","line":4619,"operand":false,"styles":["drc(full)"],"unit":"um2","value":0.14}],"note":"Magic reported nothing on s_m1_hole, s_m1_hole_boxes","part":"Front end, li, mcon, met1, via1","status":"in the deck, did not fire on its case","tested":[{"case":"s_m1_hole","klayout":["harness","lydrc","lydrc_feol","menu"],"magic":""},{"case":"s_m1_hole_boxes","klayout":["harness","lydrc","lydrc_feol","menu"],"magic":""}]},
+  {"key":"met1.7","klayout":[{"deck":"sky130A_mr.drc","name":"m1.7","runs":["harness","menu"],"unit":"um2","value":0.14,"where":[{"file":"libs.tech/klayout/drc/sky130A_mr.drc","line":1040,"switch":"BEOL","tags":[]}]},{"deck":"sky130A.lydrc","name":"m1.7","runs":["lydrc","lydrc_feol"],"unit":"um2","value":0.14,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":486,"switch":"BEOL","tags":[]}]}],"magic":[{"file":"sky130A.tech","id":"met1.7","id_text":"met1.7","line":4619,"operand":false,"styles":["drc(full)"],"unit":"um2","value":0.14}],"note":"","part":"Front end, li, mcon, met1, via1","status":"both","tested":[{"case":"s_m1_hole","klayout":["harness","lydrc","lydrc_feol","menu"],"magic":"U"},{"case":"s_m1_hole_boxes","klayout":["harness","lydrc","lydrc_feol","menu"],"magic":"U"}]},
   {"key":"mf.1","klayout":[{"deck":"sky130A.lydrc","name":"mf.1","runs":["lydrc_feol"],"unit":"um","value":0.8,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":703,"switch":"FEOL","tags":[]}]}],"magic":[],"note":"","part":"Front end, li, mcon, met1, via1","status":"KLayout only","tested":[]},
   {"key":"mf.2","klayout":[{"deck":"sky130A.lydrc","name":"mf.2","runs":["lydrc_feol"],"unit":"um","value":7.2,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":704,"switch":"FEOL","tags":[]}]}],"magic":[],"note":"","part":"Front end, li, mcon, met1, via1","status":"KLayout only","tested":[]},
   {"key":"mf.3","klayout":[{"deck":"sky130A.lydrc","name":"mf.3","runs":["lydrc_feol"],"unit":"um","value":2.76,"where":[{"file":"libs.tech/klayout/drc/sky130A.lydrc","line":705,"switch":"FEOL","tags":[]}]}],"magic":[],"note":"","part":"Front end, li, mcon, met1, via1","status":"KLayout only","tested":[]},
